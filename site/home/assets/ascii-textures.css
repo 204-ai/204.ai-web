@@ -30,7 +30,8 @@
 }
 
 [data-ascii="yin-yang"] {
-  overflow-x: clip;
+  position: absolute;
+  overflow: clip;
 }
 
 [data-ascii="yin-yang"]::before {
@@ -79,7 +80,7 @@
     animation: ascii-drift var(--ascii-tempo) ease-in-out infinite alternate paused;
   }
   [data-ascii="yin-yang"]::before {
-    animation: ascii-rotate 42s linear infinite paused;
+    animation: ascii-rotate 86s linear infinite paused;
   }
   [data-ascii].ascii-in-view::before {
     animation-play-state: running;

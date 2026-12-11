@@ -40,12 +40,16 @@ Actions tab (workflow_dispatch) while the deploy hold of 2026-07-21 stands;
 restore its push trigger to deploy on every push to `main`. Pull requests get
 a Firebase preview channel from `firebase-hosting-pull-request.yml`.
 
-- **Firebase Hosting** (primary, canonical) — https://studio204-web.web.app.
+- **Firebase Hosting** (primary) serves the canonical site at https://204.ai/.
   `firebase.json` carries the cache headers and the 301s for retired URLs;
   `npm run build` regenerates the redirect list, so commit it after content
   changes that add aliases or redirects.
 - **GitHub Pages** (secondary) — https://204-ai.github.io/204.ai-web/, built
-  with `VITE_BASE=/204.ai-web/`. Retired URLs get small stub pages there.
+  with `VITE_BASE=/204.ai-web/`. The base prefixes local links and assets.
+  Search metadata and the sitemap point to 204.ai. Retired URLs get redirect stubs.
+
+Firebase pull-request previews and the Vercel review build add `noindex`
+and omit the sitemap. Both production hosts return a custom 404 for unknown paths.
 
 ## Editing content (no code required)
 

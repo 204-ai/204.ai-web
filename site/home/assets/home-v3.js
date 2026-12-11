@@ -34,29 +34,57 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' })
   document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el) })
 
-  /* Productions: both strips start thin; the one under the pointer opens to the whole frame and plays its clip */
+  /* Productions: follow the pointer on desktop and the scroll position on touch screens. */
   var strips = [].slice.call(document.querySelectorAll('[data-strips] .hv-strip'))
+  var stripWrapEl = document.querySelector('[data-strips]')
+  var scrollStrips = matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)')
+  var activeStrip = null
   function openStrip(s) {
+    activeStrip = s
     strips.forEach(function (o) {
       var on = o === s
       o.classList.toggle('is-open', on)
       if (on) play(o.querySelector('video')); else stop(o.querySelector('video'))
     })
   }
-  strips.forEach(function (s) {
-    s.addEventListener('mouseenter', function () { openStrip(s) })
-    s.addEventListener('focus', function () { openStrip(s) })
-    s.addEventListener('blur', function () { if (!stripWrapEl.contains(document.activeElement)) openStrip(null) })
-  })
-  var stripWrapEl = document.querySelector('[data-strips]')
-  if (stripWrapEl) stripWrapEl.addEventListener('mouseleave', function () { openStrip(null) })
-  var stripsSeen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var cur = document.querySelector('.hv-strip.is-open')
-      if (e.isIntersecting) play(cur && cur.querySelector('video')); else strips.forEach(function (o) { stop(o.querySelector('video')) })
+  function followStrips() {
+    if (!scrollStrips.matches || reduce || navigator.connection?.saveData) return
+    var middle = innerHeight / 2
+    var closest = null
+    var distance = Infinity
+    if (!document.hidden) strips.forEach(function (strip) {
+      var rect = strip.getBoundingClientRect()
+      if (rect.bottom < innerHeight * .18 || rect.top > innerHeight * .82) return
+      var delta = Math.abs(rect.top + rect.height / 2 - middle)
+      if (delta < distance) {
+        closest = strip
+        distance = delta
+      }
     })
-  }, { threshold: 0.2 })
-  var stripWrap = document.querySelector('[data-strips]'); if (stripWrap) stripsSeen.observe(stripWrap)
+    if (closest !== activeStrip) openStrip(closest)
+  }
+  strips.forEach(function (s) {
+    s.addEventListener('mouseenter', function () { if (!scrollStrips.matches) openStrip(s) })
+    s.addEventListener('focus', function () { openStrip(s) })
+    s.addEventListener('blur', function () {
+      if (scrollStrips.matches) followStrips()
+      else if (!stripWrapEl.contains(document.activeElement)) openStrip(null)
+    })
+  })
+  if (stripWrapEl) {
+    stripWrapEl.addEventListener('mouseleave', function () { if (!scrollStrips.matches) openStrip(null) })
+    scrollStrips.addEventListener('change', function () { openStrip(null); followStrips() })
+    addEventListener('scroll', followStrips, { passive: true })
+    addEventListener('resize', followStrips)
+    document.addEventListener('visibilitychange', followStrips)
+    new IntersectionObserver(function (entries) {
+      if (scrollStrips.matches) followStrips()
+      else if (activeStrip) {
+        var video = activeStrip.querySelector('video')
+        if (entries[0].isIntersecting) play(video); else stop(video)
+      }
+    }).observe(stripWrapEl)
+  }
 
   /* Experiences: scrolling through the section turns the drum of names and swings the picture */
   var exp = document.querySelector('[data-exp]')
@@ -119,23 +147,23 @@
   /* Experiences doors: on a wide screen pointing at a door opens it; on a phone each plays when it is on screen */
   var doors = [].slice.call(document.querySelectorAll('[data-door]'))
   if (doors.length) {
-    var doorWide = matchMedia('(min-width: 601px)'), doorTimer
+    var stackedDoors = matchMedia('(max-width: 600px), (max-width: 1024px) and (orientation: portrait)'), doorTimer
     var openDoor = function (d) {
       doors.forEach(function (o) { o.classList.toggle('is-open', o === d); if (o !== d) stop(o.querySelector('video')) })
       play(d.querySelector('video'))
     }
     doors.forEach(function (d) {
       /* a short pause before opening, so sweeping the mouse across the row doesn't make the doors flicker */
-      d.addEventListener('mouseenter', function () { if (!doorWide.matches) return; clearTimeout(doorTimer); doorTimer = setTimeout(function () { openDoor(d) }, 140) })
+      d.addEventListener('mouseenter', function () { if (stackedDoors.matches) return; clearTimeout(doorTimer); doorTimer = setTimeout(function () { openDoor(d) }, 140) })
       d.addEventListener('mouseleave', function () { clearTimeout(doorTimer) })
-      d.addEventListener('focus', function () { if (doorWide.matches) openDoor(d) })
+      d.addEventListener('focus', function () { if (!stackedDoors.matches) openDoor(d) })
       /* on a touch screen the first tap opens a closed door, the second follows it */
-      d.addEventListener('click', function (e) { if (doorWide.matches && !d.classList.contains('is-open')) { e.preventDefault(); openDoor(d) } })
+      d.addEventListener('click', function (e) { if (!stackedDoors.matches && !d.classList.contains('is-open')) { e.preventDefault(); openDoor(d) } })
     })
     var doorSeen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var d = e.target
-        if (doorWide.matches) { if (e.isIntersecting && d.classList.contains('is-open')) play(d.querySelector('video')); else if (!e.isIntersecting) stop(d.querySelector('video')) }
+        if (!stackedDoors.matches) { if (e.isIntersecting && d.classList.contains('is-open')) play(d.querySelector('video')); else if (!e.isIntersecting) stop(d.querySelector('video')) }
         else if (e.isIntersecting) play(d.querySelector('video')); else stop(d.querySelector('video'))
       })
     }, { threshold: 0.45 })

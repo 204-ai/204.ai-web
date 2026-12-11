@@ -418,6 +418,8 @@ export function formatReport(res, { estimate = false, seconds } = {}) {
 /* ---------------- audit (V22 / V15) ---------------- */
 
 const MEDIA_REF = /(?:^|[^A-Za-z0-9_-])\/?media\/([A-Za-z0-9._-]+\.(?:webp|jpe?g|png|gif|avif|svg|mp4|webm))/g
+// Interactive service components also pass pipeline basenames to their media() helper.
+const MEDIA_BASENAME = /["'`]([a-z0-9][a-z0-9._-]*-[0-9a-f]{6}(?:-p-\d+)?\.(?:webp|jpe?g|png|avif|svg|mp4|webm))["'`]/g
 const TEXT_FILE = /\.(json|ts|tsx|js|jsx|mjs|css|html)$/
 // test fixtures never ship, so their media paths are not references
 const TEST_FILE = /\.test\.[cm]?[jt]sx?$/
@@ -442,7 +444,15 @@ export const mediaBase = (name) => name.replace(/\.[a-z0-9]+$/i, '').replace(/-p
 
 export function auditMedia({ root, outDir = join(root, 'public', 'media'), scan = AUDIT_SCAN, manifest = { local: {} } }) {
   const refs = new Set()
-  for (const s of scan) for (const f of walkText(join(root, s))) for (const m of readFileSync(f, 'utf8').matchAll(MEDIA_REF)) refs.add(m[1])
+  for (const entry of scan) {
+    for (const file of walkText(join(root, entry))) {
+      const text = readFileSync(file, 'utf8')
+      for (const match of text.matchAll(MEDIA_REF)) refs.add(match[1])
+      if (/\.[jt]sx?$/.test(file)) {
+        for (const match of text.matchAll(MEDIA_BASENAME)) refs.add(match[1])
+      }
+    }
+  }
   const sizes = {}
   if (existsSync(outDir)) for (const f of readdirSync(outDir)) if (!f.startsWith('.')) sizes[f] = statSync(join(outDir, f)).size
   const bases = new Set([...refs].map(mediaBase))

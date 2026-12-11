@@ -2,13 +2,14 @@
 // live route or as an alias / content/redirects.json entry that lands on one (C20, V28).
 //   node scripts/url-check.mjs                         static diff of the two route sets
 //   node scripts/url-check.mjs --base http://localhost:4573
-//                                                      also fetch every v1 URL from a running
-//                                                      `npm run preview` (stub → live page)
+//                                                      also fetch v1 URLs and every alias from
+//                                                      a static preview or Firebase emulator
 import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildContent, liveRoutes, slugify } from '../src/data/content.ts'
+import { canonicalUrl, slashPath } from '../src/lib/seo.ts'
 
 const V1 = '5fceafb' // last v1 content commit (SPEC C20)
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -47,26 +48,32 @@ let failed = lost.length + dangling.length
 const at = process.argv.indexOf('--base')
 if (at > 0) {
   const base = process.argv[at + 1].replace(/\/$/, '')
-  for (const p of v1) {
-    const url = `${base}${p === '/' ? '/' : `${p}/`}`
-    const res = await fetch(url)
-    const html = await res.text()
-    if (!res.ok) {
-      console.error(`  HTTP ${res.status} ${url}`)
-      failed++
-      continue
-    }
-    if (redirects[p]) {
-      const to = html.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1]
-      const want = redirects[p] === '/' ? '/' : `${redirects[p]}/`
-      const landed = to && (await fetch(new URL(to, `${base}/`))).ok // refresh URL is base-prefixed
-      if (!to || !to.endsWith(want) || !landed) {
-        console.error(`  BAD STUB ${p}: refresh=${to} want …${want}`)
+  const paths = new Set([...v1, ...Object.keys(redirects)])
+  for (const p of paths) {
+    const url = `${base}${slashPath(p)}`
+    const res = await fetch(url, { redirect: 'manual' })
+    const to = redirects[p]
+    let dest = res
+    if (to) {
+      const location = res.status === 301
+        ? res.headers.get('location')
+        : res.ok && (await res.text()).match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1]
+      const wanted = `${base}${slashPath(to)}`
+      if (!location || new URL(location, url).href !== wanted) {
+        console.error(`  BAD REDIRECT ${p}: HTTP ${res.status}, location=${location}, expected ${wanted}`)
         failed++
+        continue
       }
+      dest = await fetch(wanted, { redirect: 'manual' })
+    }
+    const html = await dest.text()
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+    if (dest.status !== 200 || canonical !== canonicalUrl(to ?? p)) {
+      console.error(`  BAD LANDING ${to ?? p}: HTTP ${dest.status}, canonical=${canonical}`)
+      failed++
     }
   }
-  console.log(`url-check: fetched ${v1.length} v1 URLs from ${base}`)
+  console.log(`url-check: fetched ${paths.size} legacy routes and aliases from ${base}`)
 }
 console.log(failed ? `URL_CHECK_FAIL ${failed}` : 'URL_CHECK_PASS')
 process.exit(failed ? 1 : 0)

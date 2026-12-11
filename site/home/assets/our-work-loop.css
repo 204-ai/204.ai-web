@@ -1,6 +1,6 @@
 /* Our Work, loop version (test): endless strip, the centre picture large with its details. */
 .owl-page{overflow:hidden}
-.owl{--sw:clamp(140px,16vw,240px);--big:clamp(240px,26.8vw,400px);position:relative;min-height:calc(100svh - var(--chrome-h,88px));padding:clamp(24px,3.5vw,52px) 0 clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:center;user-select:none}
+.owl{--sw:clamp(140px,16vw,240px);--big:clamp(240px,26.8vw,400px);position:relative;overflow:clip;min-height:calc(100svh - var(--chrome-h,88px));padding:clamp(24px,3.5vw,52px) 0 clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:center;user-select:none}
 
 /* the giant word sits behind; the strip covers its lower part */
 .owl-word{position:relative;z-index:0;margin:0;width:100%;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:0;line-height:.8;font-size:22vw;color:rgb(239 239 239 / .4);pointer-events:none}

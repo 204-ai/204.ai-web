@@ -1,115 +1,137 @@
-// Home hero rotator probe (SPEC V24, V29, B5). Run against the preview build:
-//   npm run build && npm run preview -- --port 4573 &
-//   node scripts/player-probe.mjs [screenshot.png]
-// Prints one PASS/FAIL line per check and exits 1 if any check fails.
-import puppeteer from 'puppeteer-core'
+// Home showreel (SPEC V24, V29). Run against npm run preview -- --port 4573.
+import puppeteer, { KnownDevices } from 'puppeteer-core'
 
 const URL = 'http://localhost:4573/'
-const HERO = 'section[aria-label$="showreel"]'
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const b = await puppeteer.launch({
+const HERO = '.full-hero'
+const VIDEO = '#home-hero-video'
+const TOGGLE = '.full-hero-toggle'
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+const browser = await puppeteer.launch({
   executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  headless: 'new',
+  headless: true,
 })
 
 let failed = 0
-function check(name, ok, info = '') {
+function check(name, ok) {
   if (!ok) failed++
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? `  (${info})` : ''}`)
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`)
 }
 
-async function open({ width = 1914, height = 915, reduced = false, saveData = false } = {}) {
-  const pg = await b.newPage()
-  await pg.setViewport({ width, height, deviceScaleFactor: 1 })
-  if (reduced) await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
-  await pg.evaluateOnNewDocument(
-    (saveData, HERO) => {
-      if (saveData) Object.defineProperty(navigator, 'connection', { value: { saveData: true } })
-      // flip document.hidden the way a background tab does
-      let hidden = false
-      Object.defineProperty(document, 'hidden', { get: () => hidden })
-      Object.defineProperty(document, 'visibilityState', { get: () => (hidden ? 'hidden' : 'visible') })
-      window.__setHidden = (h) => {
-        hidden = h
-        document.dispatchEvent(new Event('visibilitychange'))
-      }
-      // the most <video> elements the hero ever held at once
-      window.__maxVideos = 0
-      new MutationObserver(() => {
-        const hero = document.querySelector(HERO)
-        if (hero) window.__maxVideos = Math.max(window.__maxVideos, hero.querySelectorAll('video').length)
-      }).observe(document, { subtree: true, childList: true })
-    },
-    saveData,
-    HERO,
-  )
-  await pg.goto(URL, { waitUntil: 'networkidle2' })
-  await pg.waitForSelector(`${HERO} button`)
-  return pg
-}
-
-const state = (pg) =>
-  pg.evaluate((HERO) => {
-    const hero = document.querySelector(HERO)
-    const v = hero.querySelector('video')
-    const fill = hero.querySelector('[class*=_progress_] span')
-    return {
-      videos: hero.querySelectorAll('video').length,
-      src: v?.getAttribute('src') ?? null,
-      playing: Boolean(v && !v.paused),
-      on: Number(hero.querySelector('output').textContent.split('/')[0].trim()) - 1,
-      progress: fill ? Number(new DOMMatrix(getComputedStyle(fill).transform).a.toFixed(3)) : null,
-      poster: Boolean(hero.querySelector('img')),
+async function open({ device, reduced = false, saveData = false } = {}) {
+  const page = await browser.newPage()
+  if (device) await page.emulate(KnownDevices[device])
+  else await page.setViewport({ width: 1914, height: 915 })
+  if (reduced) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
+  await page.evaluateOnNewDocument((saveData, hero) => {
+    if (saveData) Object.defineProperty(navigator, 'connection', { value: { saveData: true } })
+    let hidden = false
+    Object.defineProperty(document, 'hidden', { get: () => hidden })
+    Object.defineProperty(document, 'visibilityState', { get: () => hidden ? 'hidden' : 'visible' })
+    window.setProbeHidden = (value) => {
+      hidden = value
+      document.dispatchEvent(new Event('visibilitychange'))
     }
-  }, HERO)
-const setHidden = (pg, h) => pg.evaluate((h) => window.__setHidden(h), h)
-const maxVideos = (pg) => pg.evaluate(() => window.__maxVideos)
-
-// desktop: one keyed <video>, progress, arrows, 'ended', hidden tab
-{
-  const pg = await open()
-  await sleep(2500)
-  let s = await state(pg)
-  console.log('initial:', JSON.stringify(s))
-  check('one <video>, playing, progress moving', s.videos === 1 && s.playing && s.progress > 0)
-  await setHidden(pg, true)
-  await sleep(400)
-  check('hidden tab pauses the video (V24)', !(await state(pg)).playing)
-  await setHidden(pg, false)
-  await sleep(800)
-  check('visible tab resumes the video', (await state(pg)).playing)
-  const before = s
-  await pg.click(`${HERO} button[aria-label="Next film"]`)
-  await pg.click(`${HERO} button[aria-label="Next film"]`)
-  await sleep(800)
-  s = await state(pg)
-  check('next arrow switches footage via keyed <video> (B5)', s.on === 2 && s.src !== before.src && s.videos === 1, `${before.src} → ${s.src}`)
-  await pg.evaluate((HERO) => document.querySelector(`${HERO} video`).dispatchEvent(new Event('ended')), HERO)
-  await sleep(500)
-  const after = await state(pg)
-  check("'ended' advances to the next clip", after.on === 3 && after.src !== s.src)
-  await pg.click(`${HERO} button[aria-label="Previous film"]`)
-  check('previous arrow returns to the preceding clip', (await state(pg)).on === 2)
-  check('never more than one <video> (V29)', (await maxVideos(pg)) === 1)
-  if (process.argv[2]) await pg.screenshot({ path: process.argv[2] })
-  await pg.close()
+    window.maxProbeVideos = 0
+    new MutationObserver(() => {
+      const section = document.querySelector(hero)
+      if (section) window.maxProbeVideos = Math.max(window.maxProbeVideos, section.querySelectorAll('video').length)
+    }).observe(document, { subtree: true, childList: true })
+  }, saveData, HERO)
+  await page.goto(URL, { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector(TOGGLE, { visible: true })
+  const reject = 'button[data-choice="denied"]'
+  if (await page.$eval(reject, (button) => !button.closest('[hidden]')).catch(() => false)) {
+    await page.click(reject)
+  }
+  return page
 }
 
-// V29: phones, reduced motion and Save-Data get posters, never a <video>
-for (const [name, opts, advances] of [
-  ['≤900px', { width: 390, height: 844 }, true],
-  ['reduced motion', { reduced: true }, false],
-  ['Save-Data', { saveData: true }, true],
-]) {
-  const pg = await open(opts)
-  const a = await state(pg)
-  await sleep(6800)
-  const z = await state(pg)
-  check(`${name}: poster, no <video>`, a.poster && (await maxVideos(pg)) === 0)
-  check(`${name}: ${advances ? 'still-timer advances (V29)' : 'static frame (V7)'}`, advances ? z.on === 1 : z.on === 0)
-  await pg.close()
+const state = (page) => page.evaluate((selector) => {
+  const video = document.querySelector(selector)
+  const poster = document.querySelector('#home-hero-poster')
+  return {
+    active: Number(document.querySelector('#home-hero-count').textContent.split('/')[0]),
+    src: video.getAttribute('src'),
+    paused: video.paused,
+    time: video.currentTime,
+    mutedInline: video.muted && video.playsInline,
+    posterVisible: video.hidden && poster.complete && poster.naturalWidth > 0,
+    maxVideos: window.maxProbeVideos,
+  }
+}, VIDEO)
+const waitForPlayback = (page) => page.waitForFunction(
+  (selector) => {
+    const video = document.querySelector(selector)
+    return !video.paused && video.currentTime > .15
+  }, { timeout: 8000 }, VIDEO,
+)
+const setHidden = (page, hidden) => page.evaluate((value) => window.setProbeHidden(value), hidden)
+
+try {
+  const page = await open()
+  await waitForPlayback(page)
+  const first = await state(page)
+  check('desktop starts muted, inline playback with advancing time', first.time > 0 && first.mutedInline)
+  await setHidden(page, true)
+  check('background tab pauses the showreel', (await state(page)).paused)
+  await setHidden(page, false)
+  await waitForPlayback(page)
+  check('returning to the tab resumes playback', !(await state(page)).paused)
+
+  await page.evaluate(() => scrollTo(0, innerHeight * 2))
+  await page.waitForFunction((selector) => document.querySelector(selector).paused, {}, VIDEO)
+  check('offscreen showreel pauses', (await state(page)).paused)
+  await page.evaluate(() => scrollTo(0, 0))
+  await waitForPlayback(page)
+  check('returning to the showreel resumes playback', !(await state(page)).paused)
+
+  await page.focus(TOGGLE)
+  await page.keyboard.press('Space')
+  check('Space on the showreel surface pauses playback', (await state(page)).paused)
+  await page.keyboard.press('Enter')
+  await waitForPlayback(page)
+  check('Enter on the showreel surface resumes playback', !(await state(page)).paused)
+  await page.keyboard.press('ArrowRight')
+  const second = await state(page)
+  check('Right Arrow switches to the next film source', second.active === 2 && second.src !== first.src)
+  await page.evaluate((selector) => document.querySelector(selector).dispatchEvent(new Event('ended')), VIDEO)
+  const third = await state(page)
+  check('a finished film advances the showreel', third.active === 3 && third.src !== second.src)
+  await page.click('#home-hero-prev')
+  check('previous button returns to the preceding film', (await state(page)).active === 2)
+  await page.click('#home-hero-next')
+  check('next button advances the film and the hero holds one video', (await state(page)).active === 3 && (await state(page)).maxVideos === 1)
+  if (process.argv[2]) await page.screenshot({ path: process.argv[2] })
+  await page.close()
+
+  for (const device of ['iPhone 14', 'Pixel 5', 'iPad Pro 11']) {
+    const touch = await open({ device })
+    await waitForPlayback(touch)
+    const initial = await state(touch)
+    check(`${device} emulation starts muted, inline playback`, initial.time > 0 && initial.mutedInline)
+    await touch.tap('#home-hero-next')
+    const next = await state(touch)
+    check(`${device} emulation advances with a tap`, next.active === 2 && next.src !== initial.src)
+    await touch.close()
+  }
+
+  for (const [label, opts, active] of [
+    ['reduced motion', { reduced: true }, 1],
+    ['Save-Data', { saveData: true }, 2],
+  ]) {
+    const posterPage = await open(opts)
+    await posterPage.waitForFunction(() => document.querySelector('#home-hero-poster').naturalWidth > 0)
+    const initial = await state(posterPage)
+    await sleep(6600)
+    const current = await state(posterPage)
+    check(`${label} uses posters without a video source`, initial.posterVisible && initial.paused && !initial.src &&
+      current.posterVisible && current.paused && !current.src)
+    check(`${label} ${active === 1 ? 'stays on the initial poster' : 'advances the poster'}`, current.active === active)
+    await posterPage.close()
+  }
+} finally {
+  await browser.close()
 }
 
-await b.close()
 console.log(failed ? `PLAYER_PROBE_FAIL ${failed}` : 'PLAYER_PROBE_PASS')
-process.exit(failed ? 1 : 0)
+process.exitCode = failed ? 1 : 0

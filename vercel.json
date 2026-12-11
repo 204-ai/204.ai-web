@@ -1,3 +1,4 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "buildCommand": "SITE_NOINDEX=1 npm run build",
+  "trailingSlash": true
 }

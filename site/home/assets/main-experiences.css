@@ -427,6 +427,8 @@
 }
 .experience-chapter{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:32px;border-top:1px solid var(--line);padding-top:50px}.experience-chapter h3{font-size:clamp(40px,4.8vw,72px)}.experience-chapter p{max-width:40ch;color:var(--dim);font-size:14px}
 .sentient-discover{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:60px;border-top:1px solid var(--line);padding-block:55px 80px}
+.sentient-discover .rna-logo,.xp-rna .rna-logo,.xp-slide-copy .rna-logo{display:block;aspect-ratio:auto;object-fit:contain;width:clamp(170px,17vw,260px);height:auto}
+.xp-slide-copy .rna-logo{width:clamp(96px,9vw,140px);margin-bottom:14px}
 .sentient-discover img{aspect-ratio:1.6;height:auto;object-fit:cover}.sentient-discover h3{font-size:clamp(38px,4.3vw,64px);margin-block:15px 22px}.sentient-discover p{font-size:var(--t-body);color:var(--dim);margin-bottom:15px;max-width:44ch;line-height:var(--lh-body);letter-spacing:0;font-weight:300}
 @media(max-width:900px){.experience-doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.experience-doors>a{padding:18px;aspect-ratio:1.1}.experience-doors span{line-height:var(--lh-display);letter-spacing:0;font-weight:400}.experience-title{gap:30px}.experience-tail{display:block}.experience-tail .pill{margin-top:20px}.sentient-discover{gap:30px}}
 @media(max-width:620px){

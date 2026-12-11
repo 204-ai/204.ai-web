@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: https://studio204-web.web.app
+          SITE_NOINDEX: "1"
           VITE_ORGANISM: off  # experiment gated until explicit go (user 2026-07-21)
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

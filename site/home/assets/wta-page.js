@@ -1,7 +1,24 @@
 /* Working Title page: reveals, the two cut-out animations (Clarissa walking in, Jack sledding while the village
    slides in) which replay every time their section comes back into view, and the Whatnot button. */
 ;(function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  var motion = matchMedia('(prefers-reduced-motion: reduce)')
+  var reduce = motion.matches
+  var opener = document.querySelector('.wta-hero-img')
+  var openerVisible = false
+  function syncOpener() {
+    if (!openerVisible || motion.matches || document.hidden || navigator.connection?.saveData) {
+      opener.pause()
+      return
+    }
+    if (!opener.hasAttribute('src')) opener.src = opener.dataset.src
+    opener.play().catch(function () {})
+  }
+  new IntersectionObserver(function (entries) {
+    openerVisible = entries[0].isIntersecting
+    syncOpener()
+  }).observe(opener)
+  motion.addEventListener('change', syncOpener)
+  document.addEventListener('visibilitychange', syncOpener)
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
@@ -30,7 +47,7 @@
       box.classList.remove('is-still')
       void box.offsetWidth
       box.classList.add('is-in')
-      if (canAlpha) { try { video.currentTime = 0 } catch (e) {} var p = video.play(); if (p && p.catch) p.catch(function () { box.classList.add('is-still') }) }
+      if (canAlpha && !document.hidden) { try { video.currentTime = 0 } catch (e) {} var p = video.play(); if (p && p.catch) p.catch(function () { box.classList.add('is-still') }) }
     }
     function reset() {
       sec.classList.remove('is-pop')
