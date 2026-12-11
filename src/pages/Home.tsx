@@ -26,7 +26,7 @@ export function Home() {
         <p data-organism-obstacle data-organism-padding="24">
           <Rich text={studio.copy.home.who} />
         </p>
-        <Pill to="/contact" onClick={() => trackCta('work_with_us')}>Work with us</Pill>
+        <Pill to="/contact" onClick={() => trackCta('work_with_us')}>Work with us →</Pill>
       </section>
       <FeaturedBands pillar="content" />
       <FeaturedBands pillar="interactive" />

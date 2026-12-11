@@ -18,11 +18,13 @@
 .head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(30px, 3.4vw, 52px);
-  line-height: 0.95;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   text-align: center;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .head h2 em {
@@ -33,10 +35,12 @@
 
 .lab {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.2em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .stage {
@@ -107,12 +111,14 @@
 .cap {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink-30);
   transition: color 0.3s ease;
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .q0 .cap {
@@ -166,27 +172,33 @@
 
 .idx {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.24em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   color: var(--signal);
+  line-height: var(--lh-mono);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .ttl {
   font-family: var(--font-display);
-  font-size: clamp(24px, 2.6vw, 38px);
-  line-height: 1;
+  font-size: var(--t-display-s);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .dsc {
   max-width: 30ch;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(14 * var(--px));
-  line-height: 1.5;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--ink-30);
   text-wrap: pretty;
+  letter-spacing: 0;
 }
 
 .foot {
@@ -202,10 +214,12 @@
 
 .tick {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 @media (max-width: 760px) {

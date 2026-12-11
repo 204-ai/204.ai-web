@@ -1,0 +1,61 @@
+// Experiences band: the page pins one curved screen; as you scroll, the current experience is pulled
+// off to the left (its text first, the video a beat behind) and the next one slides in from the right.
+;(()=>{
+ const band=document.querySelector('.xp-band')
+ if(!band)return
+ const slides=[...band.querySelectorAll('.xp-slide')],n=slides.length
+ const copy=slides.map(s=>s.querySelector('.xp-slide-copy')),vids=slides.map(s=>s.querySelector('video'))
+ const now=band.querySelector('.xp-band-now'),bar=band.querySelector('.xp-band-count')
+ const links=[...document.querySelectorAll('.xp-onpage [data-go]')]
+ const flat=matchMedia('(prefers-reduced-motion: reduce)')
+ const load=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='auto'}}
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
+ let active=-1,raf=0
+ const range=()=>{const r=band.getBoundingClientRect();return{top:r.top+scrollY,span:Math.max(1,band.offsetHeight-innerHeight)}}
+ const setActive=i=>{
+  if(i===active)return;active=i
+  vids.forEach((v,k)=>{if(Math.abs(k-i)<=1)load(v);if(k===i){v&&v.play().catch(()=>{})}else v&&v.pause()})
+  if(now)now.textContent=String(i+1).padStart(2,'0')
+  links.forEach((a,k)=>a.classList.toggle('is-on',k===i))
+ }
+ // the band moves a whole step at a time: once you scroll past the middle of a stretch the next experience
+ // is pulled all the way in (never left half way), and scrolling back pulls the previous one back
+ let shown=-1
+ const place=i=>{
+  slides.forEach((s,k)=>{
+   const d=k-i,a=Math.abs(d)
+   s.style.transform=`translate3d(${d*100}%,0,0)`
+   s.style.visibility=a>1?'hidden':''
+   if(copy[k]){copy[k].style.transform=`translate3d(${d*38}%,0,0)`;copy[k].style.opacity=a?'0':'1'}
+   if(vids[k])vids[k].style.transform=`translate3d(${-d*9}%,0,0) scale(${1+a*.06})`
+  })
+ }
+ const frame=()=>{
+  raf=0
+  if(flat.matches){slides.forEach(s=>s.style.transform='');return}
+  const {top,span}=range(),t=Math.min(1,Math.max(0,(scrollY-top)/span))
+  const i=Math.min(n-1,Math.max(0,Math.round(t*(n-1))))
+  if(bar)bar.style.setProperty('--p',String(i/(n-1)))
+  if(i!==shown){
+   // the slides in between stay visible while they travel
+   const from=shown<0?i:shown;shown=i
+   slides.forEach((s,k)=>{if(k>=Math.min(from,i)-0&&k<=Math.max(from,i))s.style.visibility=''})
+   place(i)
+  }
+  setActive(i)
+ }
+ const req=()=>{if(!raf)raf=requestAnimationFrame(frame)}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);flat.addEventListener('change',req)
+ // on phones each video plays only while on screen
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!flat.matches)return;const v=e.target.querySelector('video');if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.35})
+ slides.forEach(s=>io.observe(s))
+ // the links under the hero go to the matching experience on the band
+ links.forEach(a=>a.addEventListener('click',e=>{
+  if(flat.matches)return
+  e.preventDefault();const {top,span}=range(),i=+a.dataset.go
+  scrollTo({top:top+span*(i/(n-1)),behavior:'smooth'})
+ }))
+ if(location.hash){const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>0&&!flat.matches){const {top,span}=range();scrollTo(0,top+span*(i/(n-1)))}}
+ document.addEventListener('visibilitychange',()=>{const v=vids[active];if(!v)return;document.hidden?v.pause():v.play().catch(()=>{})})
+ load(vids[0]);frame()
+})()

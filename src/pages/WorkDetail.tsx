@@ -1,9 +1,8 @@
-import { useCallback, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { CaseGallery } from '../components/case/CaseGallery'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { CaseFrames } from '../components/case/CaseFrames'
 import { VideoLightbox } from '../components/case/VideoLightbox'
 import { ChatCloser } from '../components/ui/ChatCloser'
-import { CineCard, CineGrid } from '../components/ui/CineCard'
 import { Pill } from '../components/ui/Pill'
 import { Rich } from '../components/ui/Rich'
 import { TitleCard } from '../components/ui/TitleCard'
@@ -12,12 +11,14 @@ import { CONTENT } from '../data/studio'
 import { useAmbientVideo, usePauseWhenHidden } from '../hooks/useAmbientVideo'
 import { useHead } from '../hooks/useHead'
 import { trackVideoOpen } from '../lib/analytics'
+import { caseChapters } from '../lib/caseChapters'
 import { imgDims } from '../lib/dims'
 import { rendition } from '../lib/media'
 import { NotFound } from './NotFound'
 import styles from './WorkDetail.module.css'
 
 const DOT = ' \u00a0·\u00a0 ' // prototype: `{year} &nbsp;·&nbsp; {kind}`
+const CHAPTERS = ['Brief', 'Idea', 'The moment']
 
 /** /work/:slug — unknown slugs fall through to redirects, then 404 (NotFound owns the head then). */
 export function WorkDetail() {
@@ -47,10 +48,19 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
     setReel(id)
     trackVideoOpen(w.title, id)
   }
-  const next = [works[(i + 1) % works.length], works[(i + 2) % works.length]].filter((x) => x && x !== w)
+  const next = [1, 2, 3].map((k) => works[(i + k) % works.length]).filter((x, k, a) => x && x !== w && a.indexOf(x) === k)
+  const story = w.story
+  const isCase = Boolean(w.caseStudy)
+  const chapters = isCase ? caseChapters(body) : []
+  const gallery = w.gallery ?? []
+  // the long layout shows two photos beside "the moment"; the frames strip gets the rest
+  const momentImgs = isCase ? (story?.momentImages ?? (gallery.length >= 5 ? gallery.slice(0, 2) : [])) : []
+  const frames = gallery.filter((g) => !momentImgs.includes(g))
+  const page = useRef<HTMLDivElement>(null)
+  useReveal(page)
 
   return (
-    <div className="v2">
+    <div className="v2" ref={page}>
       <section className={styles.hero}>
         {still && (
           <img
@@ -101,11 +111,16 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
           </div>
           <div className={styles.metaTr}>{`// ${w.note}`}</div>
         </div>
-        <h1 className={styles.title}>{w.title}</h1>
+        <div className={styles.titleWrap}>
+          <span className={styles.kicker}>Case study</span>
+          <h1 className={styles.title}>
+            <span>{w.title}</span>
+          </h1>
+        </div>
       </section>
 
-      <section className={styles.meta}>
-        <div className={styles.left}>
+      <section className={`${styles.meta} ${isCase ? styles.metaStory : ''}`}>
+        <div className={styles.left} data-reveal>
           <div className={styles.row}>
             <span className={styles.lab}>Client</span>
             <span className={styles.val}>
@@ -155,7 +170,26 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
             </div>
           )}
         </div>
-        <div className={styles.body}>
+        {isCase ? (
+          <div className={styles.side} data-reveal>
+            {story?.stats && (
+              <div className={styles.stats}>
+                {story.stats.map((st) => (
+                  <div key={st.label} className={styles.stat}>
+                    <span className={styles.statN}>{st.n}</span>
+                    <span className={styles.lab}>{st.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {w.lede && (
+              <blockquote className={styles.quote}>
+                <p>{w.lede}</p>
+              </blockquote>
+            )}
+          </div>
+        ) : (
+        <div className={styles.body} data-reveal>
           {body.map((p, k) => (
             <p key={k}>
               <Rich text={p} />
@@ -189,32 +223,108 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
             </div>
           )}
         </div>
+        )}
       </section>
 
-      {w.gallery && w.gallery.length > 0 && (
+      {isCase && (
+        <section className={styles.chapters}>
+          {chapters.map((paras, k) => (
+            <div key={k} className={`${styles.chapter} ${k === 1 ? styles.chapterRight : ''}`} data-reveal>
+              <span className={styles.chapN}>{String(k + 1).padStart(2, '0')}</span>
+              <span className={styles.lab}>{CHAPTERS[k]}</span>
+              <div className={styles.chapText}>
+                {paras.map((p, j) => (
+                  <p key={j}>
+                    <Rich text={p} />
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
+          {momentImgs.length > 0 && (
+            <div className={styles.momentImgs} data-reveal>
+              {momentImgs.map((src) => (
+                <img key={src} src={rendition(src, 800)} srcSet={`${rendition(src, 800)} 800w, ${src} 1600w`} sizes="50vw" {...imgDims(src)} alt="" loading="lazy" decoding="async" />
+              ))}
+            </div>
+          )}
+          {moreReels.length > 0 && (
+            <div className={`${styles.reels} ${styles.caseReels}`} data-reveal>
+              {moreReels.map((id, k) => (
+                <Pill key={id} sm onClick={() => open(id)}>
+                  Play reel {String(k + 2).padStart(2, '0')}
+                </Pill>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {frames.length > 0 && (
         <>
-          <TitleCard chapter="01. // chapter" name="The frames" tail={'tight crops\nhard contrast'} />
-          <CaseGallery srcs={w.gallery} />
+          <TitleCard chapter={isCase ? '04. // chapter' : '01. // chapter'} name="The frames" tail={'tight crops\nhard contrast'} />
+          <CaseFrames srcs={frames} />
         </>
       )}
 
-      <TitleCard chapter="03. // chapter" name="Up next" tail={'continue the reel\nor skip back'} />
-      <section className={styles.next}>
-        <CineGrid>
+      {isCase && ((w.credits && w.credits.length > 0) || w.collab) && (
+        <section className={styles.creditList} data-reveal>
+          <span className={styles.lab}>Credits</span>
+          <div>
+            {w.credits && w.credits.length > 0 && (
+              <div className={styles.credits}>
+                <div className={styles.creditsLab}>Artists involved</div>
+                {w.credits.map((c) => (
+                  <div key={c.name} className={styles.crow}>
+                    <span className={styles.n}>{c.name}</span>
+                    <span className={styles.r}>{c.role}</span>
+                    {c.handle && <span className={styles.h}>{c.handle}</span>}
+                  </div>
+                ))}
+              </div>
+            )}
+            {w.collab && (
+              <div className={styles.collab}>
+                <span className={styles.collabLab}>{w.collab.label}</span>
+                <span className={styles.who}>{w.collab.name}</span>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section className={styles.next} aria-labelledby="up-next-title">
+        <div className={styles.upHead}>
+          <h2 className={styles.upNextH} id="up-next-title">Up next</h2>
+          <Pill to="/work">Explore other works</Pill>
+        </div>
+        <div className={styles.upGrid}>
           {next.map((n) => (
-            <CineCard
-              key={n.slug}
-              to={`/work/${n.slug}`}
-              title={n.title}
-              metaTl={`${n.year} · ${n.format.toLowerCase()}`}
-              metaTr={`dir. ${studio.name}`}
-              sub={n.note}
-              img={n.media?.still}
-            />
+            <Link key={n.slug} className={styles.upCard} to={`/work/${n.slug}`}>
+              {n.media?.still ? (
+                <img
+                  className={styles.upImg}
+                  src={rendition(n.media.still, 800)}
+                  srcSet={`${rendition(n.media.still, 500)} 500w, ${rendition(n.media.still, 800)} 800w, ${n.media.still} 1920w`}
+                  sizes="(max-width: 700px) 100vw, 34vw"
+                  {...imgDims(n.media.still)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span className={styles.upImg} />
+              )}
+              <span className={styles.upShade} aria-hidden="true" />
+              <span className={styles.upText}>
+                <strong>{n.title}</strong>
+                <span>{n.lede ?? n.note}</span>
+              </span>
+              <span className={styles.upArrow} aria-hidden="true">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17.5" /><path d="M12 24 24 12M24.1 21.2V11.9H14.8" /></svg>
+              </span>
+            </Link>
           ))}
-        </CineGrid>
-        <div className={styles.back}>
-          <Pill to="/work">Back to all work</Pill>
         </div>
       </section>
 
@@ -223,4 +333,23 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
       {reel && <VideoLightbox youtubeId={reel} title={w.title} meta={`${w.year} · ${w.format}`} onClose={closeReel} />}
     </div>
   )
+}
+
+/** fades sections in as they scroll into view ([data-reveal] → .is-in) */
+function useReveal(root: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const els = root.current?.querySelectorAll<HTMLElement>('[data-reveal]') ?? []
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            io.unobserve(e.target)
+          }
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [root])
 }

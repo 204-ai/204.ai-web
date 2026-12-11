@@ -12,16 +12,22 @@
 
 .heading h2 {
   font-family: var(--font-display);
-  font-size: clamp(40px, 5.4vw, 78px);
-  line-height: 1;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .heading p {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
+  font-size: var(--t-label);
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-label);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 @media (max-width: 600px) {

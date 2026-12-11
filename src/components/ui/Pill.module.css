@@ -1,49 +1,68 @@
-/* prototype .btn-pill (design/cinematic/styles.css) */
+/* 204 buttons — see site/home/assets/tokens.css.
+   .pill = button-secondary (outline), .pill.solid = button-primary (one per screen),
+   .pill.sm = chip. Arrows go after the label: → on site, ↗ elsewhere, ↓ down the page. */
 .pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(8 * var(--px));
+  gap: 10px;
+  min-height: var(--h-button);
+  padding: 0 24px;
   font-family: var(--font-mono);
-  font-size: calc(13 * var(--px));
-  letter-spacing: 0.06em;
+  font-size: var(--t-button);
+  font-weight: 400;
+  letter-spacing: var(--ls-button);
+  line-height: 1.2;
   text-transform: uppercase;
-  padding: calc(14 * var(--px)) calc(30 * var(--px));
   background: transparent;
-  color: var(--paper);
-  border: 1px solid var(--paper);
-  border-radius: 999px;
+  color: var(--c-text-1);
+  border: 1px solid var(--c-paper);
+  border-radius: var(--r-pill);
   max-width: 100%;
-  line-height: 1.4;
   white-space: normal;
   text-align: center;
   cursor: pointer;
-  transition: background 0.25s, color 0.25s, letter-spacing 0.25s;
+  transition: background 0.25s, color 0.25s;
 }
 
 .pill:hover {
-  background: var(--paper);
-  color: var(--ink);
-  letter-spacing: 0.1em;
+  background: var(--c-paper);
+  color: var(--c-on-paper);
 }
 
 .pill.solid {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--c-paper);
+  color: var(--c-on-paper);
 }
 
 .pill.solid:hover {
   background: transparent;
-  color: var(--paper);
+  color: var(--c-text-1);
 }
 
 .pill.wide {
   display: flex;
   width: 100%;
-  padding: calc(18 * var(--px)) calc(30 * var(--px));
 }
 
 .pill.sm {
-  padding: calc(9 * var(--px)) calc(20 * var(--px));
-  font-size: calc(11 * var(--px));
+  gap: 8px;
+  min-height: var(--h-chip);
+  padding: 0 14px;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
+  border-color: var(--c-line-strong);
+  color: var(--c-text-2);
+}
+
+.pill.sm:hover {
+  border-color: var(--c-paper);
+  background: transparent;
+  color: var(--c-text-1);
+}
+
+.pill:disabled,
+.pill[aria-disabled='true'] {
+  opacity: 0.4;
+  pointer-events: none;
 }

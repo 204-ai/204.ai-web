@@ -3,9 +3,12 @@
   padding: 0 var(--side-pad);
   font-family: var(--font-display);
   text-transform: uppercase;
-  font-size: calc(22 * var(--px));
+  font-size: var(--t-display-xs);
   color: var(--mono-label);
   margin-bottom: calc(26 * var(--px));
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .wrap {
@@ -28,11 +31,13 @@
   place-items: center;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(20 * var(--px));
+  font-size: var(--t-lead);
   color: var(--paper);
   opacity: 0.55;
   transition: opacity 0.3s;
   text-align: center;
+  line-height: var(--lh-lead);
+  letter-spacing: 0;
 }
 
 .slot:hover,

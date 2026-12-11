@@ -1,0 +1,132 @@
+/* six ways to play (from the Experiences page), scoped under .mm-modes */
+.mm-modes .mirror-guide-symbols {position:absolute}
+.mm-modes .mirror-guide-scenes {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(24px,3vw,42px) clamp(16px,2vw,30px);
+ margin:0;
+ padding:0;
+ list-style:none;
+}
+.mm-modes .mirror-guide-scenes li {color:var(--c-text-2);min-width:0}
+.mm-modes .mirror-guide-scenes li:nth-child(3n + 2) {color:var(--c-text-2)}
+.mm-modes .mirror-guide-scenes li:nth-child(3n) {color:var(--c-text-2)}
+.mm-modes .mirror-guide-scenes svg {
+ display:block;
+ width:100%;
+ height:auto;
+ margin:0 0 13px;
+ border-radius:5px;
+ overflow:clip;
+}
+.mm-modes .mirror-guide-scenes h5 {margin:0 0 4px;color:var(--paper);font-family:var(--body);font-size:var(--t-body);line-height:var(--lh-body);letter-spacing:0;font-weight:300}
+.mm-modes .mirror-guide-scenes p {max-width:40ch}
+.mg-limb {fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.mg-original,.mg-flash,.mg-touch-ripple {opacity:0}
+.mg-glow {opacity:.65}
+.mg-touch-signal {opacity:.55}
+@media (max-width:760px) {
+ .mm-modes .mirror-guide-scenes {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px) {
+ .mm-modes .mirror-guide-scenes {grid-template-columns:1fr;gap:23px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .mm-modes .mirror-guide-scenes li {
+  --mg-beat:6.4s;
+  --mg-offset:0s;
+  --mg-play:paused;
+ }
+ .mm-modes .mirror-guide-scenes li:nth-child(even) {--mg-offset:-2.1s}
+ .mm-modes .mirror-guide-scenes li:nth-child(3n) {--mg-offset:-3.6s}
+ /* calmer: each scene only moves while you point at it */
+ .mm-modes .mirror-guide-scenes li:hover, .mm-modes .mirror-guide-scenes li:focus-within {--mg-play:running}
+ .mm-modes .mirror-guide-scenes :is(.mg-actor,.mg-arm,.mg-wave,.mg-painting-sun,.mg-touch,.mg-touch-signal,.mg-touch-ripple,.mg-lean,.mg-surf-rider,.mg-surf-wave,.mg-signal,.mg-glow,.mg-brain,.mg-original,.mg-result,.mg-flash,.mg-print) {
+  animation:var(--mg-name) var(--mg-beat) ease-in-out var(--mg-offset) infinite;
+  animation-play-state:var(--mg-play);
+ }
+ .mg-actor {--mg-name:mg-shift}
+ .mg-arm {
+  --mg-name:mg-gesture;
+  --mg-rest:rotate(44deg);
+  --mg-raised:rotate(-26deg);
+  --mg-return:rotate(13deg);
+ }
+ .mg-wave {
+  --mg-name:mg-gesture;
+  --mg-rest:translateY(4px);
+  --mg-raised:translateY(-9px);
+  --mg-return:translateY(0);
+ }
+ .mg-painting-sun {
+  --mg-name:mg-gesture;
+  --mg-rest:translate(0,3px);
+  --mg-raised:translate(-8px,-5px);
+  --mg-return:translate(-3px,0);
+ }
+ .mg-touch {--mg-name:mg-touch}
+ .mg-touch-signal {--mg-name:mg-touch-signal}
+ .mg-touch-ripple {--mg-name:mg-touch-ripple}
+ .mg-lean,.mg-surf-rider,.mg-surf-wave {--mg-name:mg-steer}
+ .mg-surf-rider {--mg-travel:14px}
+ .mg-surf-wave {--mg-travel:-9px;--mg-bank:0deg}
+ .mg-signal,.mg-glow {--mg-name:mg-signal}
+ .mg-brain {--mg-name:mg-brain}
+ .mg-original {--mg-name:mg-switch}
+ .mg-result {--mg-name:mg-character}
+ .mg-flash {--mg-name:mg-capture}
+ .mg-print {--mg-name:mg-print}
+ @keyframes mg-shift {
+  0%, 100% {transform:translate(0,0)}
+  35%, 60% {transform:translate(5px,-2px)}
+ }
+ @keyframes mg-gesture {
+  0%, 100% {transform:var(--mg-rest)}
+  28%, 68% {transform:var(--mg-raised)}
+  48% {transform:var(--mg-return)}
+ }
+ @keyframes mg-touch {
+  0%, 12%, 86%, 100% {transform:translateX(0)}
+  38%, 52% {transform:translateX(14px)}
+ }
+ @keyframes mg-touch-signal {
+  0%, 25%, 85%, 100% {opacity:.27}
+  40%, 58% {opacity:1}
+ }
+ @keyframes mg-touch-ripple {
+  0%, 34% {opacity:0;transform:scale(.15)}
+  42% {opacity:.9}
+  70%, 100% {opacity:0;transform:scale(1.65)}
+ }
+ @keyframes mg-steer {
+  0%, 50%, 100% {transform:translateX(0) rotate(0deg)}
+  24% {transform:translateX(var(--mg-travel,0px)) rotate(var(--mg-bank,14deg))}
+  76% {transform:translateX(calc(-1 * var(--mg-travel,0px))) rotate(calc(-1 * var(--mg-bank,14deg)))}
+ }
+ @keyframes mg-signal {
+  0%, 100% {opacity:.3}
+  42%, 64% {opacity:.93}
+ }
+ @keyframes mg-brain {
+  0%, 100% {transform:rotate(-16deg) scale(.82)}
+  48%, 61% {transform:rotate(22deg) scale(1.1)}
+ }
+ @keyframes mg-switch {
+  0%, 20%, 86%, 100% {opacity:1}
+  39%, 69% {opacity:0}
+ }
+ @keyframes mg-character {
+  0%, 20%, 86%, 100% {opacity:0}
+  39%, 69% {opacity:1}
+ }
+ @keyframes mg-capture {
+  0%, 31%, 46%, 100% {opacity:0}
+  36% {opacity:.85}
+ }
+ @keyframes mg-print {
+  0%, 39% {transform:translateY(-19px);opacity:0}
+  40% {opacity:1}
+  68%, 86% {transform:translateY(8px);opacity:1}
+  100% {transform:translateY(8px);opacity:0}
+ }
+}

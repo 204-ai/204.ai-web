@@ -3,5 +3,7 @@
   "/work/zuzalu-grimes": "/work",
   "/technology": "/services",
   "/sentient-space": "/sentient-studio",
-  "/sentient-space/presentation": "/sentient-studio/presentation"
+  "/sentient-space/presentation": "/sentient-studio/presentation",
+  "/experiences/magic-mirror": "/services/magic-mirror",
+  "/experiences/magic-booth": "/services/magic-booth"
 }

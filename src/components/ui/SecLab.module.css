@@ -1,8 +1,10 @@
 /* prototype .sec-lab (contact, colophon, service detail; colour from the legibility pass) */
 .lab {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.24em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }

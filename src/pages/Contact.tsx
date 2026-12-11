@@ -236,7 +236,7 @@ export function Contact() {
                   </div>
                 )}
                 <Pill wide solid type="submit" disabled={state === 'sending'}>
-                  {state === 'sending' ? '● sending…' : '→ send brief'}
+                  {state === 'sending' ? '● sending…' : 'send brief →'}
                 </Pill>
                 {RECAPTCHA_KEY && (
                   // required attribution: the floating badge is hidden, so the notice is inline (C15)

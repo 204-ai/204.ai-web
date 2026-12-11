@@ -44,10 +44,12 @@
   top: calc(14 * var(--px));
   z-index: 2;
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.14em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--paper);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .metaTl {
@@ -67,19 +69,22 @@
   bottom: calc(64 * var(--px));
   z-index: 2;
   font-family: var(--font-display);
-  font-size: calc(54 * var(--px));
-  line-height: 0.92;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .title.poppins {
   font-family: var(--font-body);
-  font-weight: 400;
-  font-size: calc(36 * var(--px));
-  letter-spacing: -0.005em;
+  font-weight: 300;
+  font-size: var(--t-lead);
+  letter-spacing: 0;
   text-transform: none;
+  line-height: var(--lh-lead);
 }
 
 .sub {
@@ -92,11 +97,13 @@
   align-items: center;
   gap: calc(14 * var(--px));
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.14em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--paper);
   opacity: 0.7;
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .arrow {
@@ -133,7 +140,9 @@
 
 @media (max-width: 760px) {
   .title {
-    font-size: 36px;
+    line-height: var(--lh-display);
+    letter-spacing: 0;
+    font-weight: 400;
   }
 }
 

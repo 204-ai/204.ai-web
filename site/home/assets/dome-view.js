@@ -131,3 +131,31 @@ new ResizeObserver(schedule).observe(stage)
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule();else{video.pause();clearTimeout(renderTimer);renderTimer=0}},{threshold:.01}).observe(stage)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){video.pause();clearTimeout(renderTimer);renderTimer=0}else schedule()})
 stage.dataset.view='dome';loadPoster();announceView()
+
+// Intro: the globe spins for a moment, then opens up and offers the domes to explore.
+if(!reduced&&!flat&&stage){
+  const pick=document.createElement('div');pick.className='dome-pick';pick.setAttribute('role','dialog');pick.setAttribute('aria-label','Choose a dome to explore')
+  pick.innerHTML='<p class="dome-pick-title">Choose a dome to explore</p><div class="dome-pick-list"></div><button type="button" class="dome-pick-skip">Just look around</button>'
+  const list=pick.querySelector('.dome-pick-list')
+  scenes.forEach((item,i)=>{
+    const b=document.createElement('button');b.type='button';b.style.setProperty('--i',i)
+    const img=document.createElement('img');img.src=item.poster;img.alt=''
+    const t=document.createElement('strong');t.textContent=item.title
+    const s=document.createElement('small');s.textContent='204 original · 360°'
+    b.append(img,t,s)
+    b.addEventListener('click',()=>{selectScene(item);close();setInside(true)})
+    list.append(b)
+  })
+  const close=()=>{stage.classList.remove('is-picking');stage.classList.add('is-picked')}
+  pick.querySelector('.dome-pick-skip').addEventListener('click',close)
+  stage.append(pick)
+  let started=false
+  const run=()=>{
+    if(started)return;started=true
+    stage.classList.add('is-intro')
+    const t0=performance.now(),spin=t=>{const k=Math.min(1,(t-t0)/1700);yaw=(1-Math.pow(1-k,3))*Math.PI*2;schedule();if(k<1)requestAnimationFrame(spin);else{yaw=0;schedule()}}
+    requestAnimationFrame(spin)
+    setTimeout(()=>{stage.classList.remove('is-intro');stage.classList.add('is-picking');list.querySelector('button')?.focus({preventScroll:true})},1750)
+  }
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(run,250)}},{threshold:.4}).observe(stage)
+}

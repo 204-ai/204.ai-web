@@ -2,7 +2,7 @@
 .screen>.play.video-surface-toggle{inset:0;z-index:3;display:grid;place-items:center;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;cursor:pointer}
 .screen.has-video>.play.video-surface-toggle{bottom:64px}
 .screen>.play.video-surface-toggle[hidden]{display:none}
-.screen>.play.video-surface-toggle>.video-toggle-icon{display:grid;place-items:center;width:60px;height:60px;padding:0 0 0 2px;border:1px solid #ffffffaa;border-radius:50%;background:#151515aa;backdrop-filter:blur(6px);font:20px/1 var(--body);color:var(--paper);opacity:1}
+.screen>.play.video-surface-toggle>.video-toggle-icon{display:grid;place-items:center;width:60px;height:60px;padding:0 0 0 2px;border:1px solid #ffffffaa;border-radius:50%;background:#151515aa;backdrop-filter:blur(6px);font-family:var(--body);color:var(--paper);opacity:1;font-size:var(--t-lead);line-height:var(--lh-lead);letter-spacing:0;font-weight:300}
 .screen>.play.video-surface-toggle.is-playing>.video-toggle-icon{opacity:0;padding:0}
 .screen>.play.video-surface-toggle.is-playing:hover>.video-toggle-icon,.screen>.play.video-surface-toggle:focus-visible>.video-toggle-icon{opacity:1}
 .screen>.play.video-surface-toggle:focus-visible{outline:2px solid var(--signal);outline-offset:-5px}

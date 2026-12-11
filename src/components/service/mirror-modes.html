@@ -1,0 +1,211 @@
+<svg class="mirror-guide-symbols" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="mg-back" x2="0" y2="1">
+        <stop stop-color="#24272a"/><stop offset="1" stop-color="#141719"/>
+      </linearGradient>
+      <linearGradient id="mg-deck" x2="1" y2="1">
+        <stop stop-color="#3b4143"/><stop offset="1" stop-color="#24282a"/>
+      </linearGradient>
+      <linearGradient id="mg-clay" x2="1" y2=".5">
+        <stop stop-color="#ddd7c9"/><stop offset=".57" stop-color="#b1aba0"/><stop offset="1" stop-color="#6f726f"/>
+      </linearGradient>
+      <linearGradient id="mg-metal" x2="1" y2="1">
+        <stop stop-color="#a5aaa7"/><stop offset=".55" stop-color="#696f70"/><stop offset="1" stop-color="#414849"/>
+      </linearGradient>
+      <linearGradient id="mg-glass" x2="1" y2="1">
+        <stop stop-color="#3c494c"/><stop offset=".55" stop-color="#273032"/><stop offset="1" stop-color="#171b1d"/>
+      </linearGradient>
+      <radialGradient id="mg-light">
+        <stop stop-color="white" stop-opacity=".34"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="mg-shadow">
+        <stop stop-color="#101213" stop-opacity=".9"/><stop offset="1" stop-color="#101213" stop-opacity="0"/>
+      </radialGradient>
+      <g id="mg-stage">
+        <rect width="320" height="154" fill="url(#mg-back)"/>
+        <path d="m37 117 139-49 108 36v5l-139 40-108-28Z" fill="#191c1e"/>
+        <path d="m37 117 139-49 108 36-139 40Z" fill="url(#mg-deck)" stroke="#51585a" stroke-opacity=".36"/>
+        <path d="m74 104 107 30m-72-42 109 31m-73-44 109 34M69 126l140-47M103 134l142-43" fill="none" stroke="#9ca5a4" stroke-opacity=".10"/>
+        <ellipse cx="106" cy="117" rx="45" ry="12" fill="url(#mg-shadow)"/>
+        <ellipse cx="216" cy="111" rx="59" ry="15" fill="url(#mg-shadow)"/>
+      </g>
+      <g id="mg-person">
+        <circle cx="0" cy="-66" r="9.5" fill="url(#mg-clay)"/>
+        <path d="M-6-49Q-3-54 3-53Q10-52 10-42L8-29Q6-23-2-25Q-10-27-9-36Z" fill="url(#mg-clay)"/>
+        <path d="M-4-29-9-13-13-2M4-28l2 15L9 0" stroke="url(#mg-clay)" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="m-17 0 5-2m20 3h5" stroke="#96958c" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g id="mg-screen">
+        <path d="m181 29 68-13 7 4v78l-70 16-5-5Z" fill="url(#mg-metal)"/>
+        <path d="m186 32 70-12v78l-70 16Z" fill="#1a1e20"/>
+        <path d="m191 36 60-10v68l-60 13Z" fill="url(#mg-glass)" stroke="#616e6d" stroke-width=".7"/>
+        <path d="m192 37 35-6-35 34Z" fill="#cbd5ce" opacity=".08"/>
+      </g>
+      <clipPath id="mg-paper-slot"><rect x="-1" width="31" height="28"/></clipPath>
+      <clipPath id="mg-mirror-window"><rect width="60" height="68"/></clipPath>
+      <clipPath id="mg-painting-window"><rect width="81" height="58"/></clipPath>
+      <clipPath id="mg-room-window"><path d="m170 41 38-17 57 17v57l-57 18-38-19Z"/></clipPath>
+      <clipPath id="mg-surf-window"><rect width="78" height="49"/></clipPath>
+      <path id="mg-arrow" d="M143 72h20m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </defs>
+  </svg>
+  <ul class="mirror-guide-scenes" role="list">
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/><use href="#mg-screen"/>
+        <g transform="translate(108 120)">
+          <g class="mg-actor">
+            <use href="#mg-person"/>
+            <path d="M-5-48-14-37-11-26" stroke="url(#mg-clay)" class="mg-limb"/>
+            <g transform="translate(6 -47)"><path d="M0 0l11-7 6-12" stroke="url(#mg-clay)" class="mg-limb mg-arm"/></g>
+          </g>
+        </g>
+        <use href="#mg-arrow"/>
+        <g transform="matrix(1 -.19 0 1 191 36)" clip-path="url(#mg-mirror-window)">
+          <ellipse cx="30" cy="36" rx="28" ry="32" fill="url(#mg-light)" class="mg-glow"/>
+          <g class="mg-actor">
+            <g class="mg-original">
+              <circle cx="30" cy="29" r="11" fill="#b8b5ac"/>
+              <path d="M13 58q2-16 17-16t17 16Z" fill="url(#mg-clay)"/>
+            </g>
+            <g class="mg-result">
+              <path d="M13 58q2-16 17-16t17 16Z" fill="currentColor" opacity=".58"/>
+              <path d="m18 17 11 6 12-6 2 13q0 12-13 13-13-2-14-13Z" fill="currentColor"/>
+              <path d="m21 29 6 3m12-3-6 3m-6 5 3 2 3-2" fill="none" stroke="#293436" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(40 49)"><path class="mg-arm" d="M0 0l7-4 4-7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+        </g>
+      </svg>
+      <div><h5>Become a character</h5><p>Face the mirror and see yourself in another style or world.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/>
+        <path d="m170 37 99-17 6 4v72l-100 21-5-5Z" fill="url(#mg-metal)"/>
+        <path d="m177 41 92-16v67l-92 20Z" fill="#7b7267"/>
+        <g transform="matrix(1 -.19 0 1 182 46)" clip-path="url(#mg-painting-window)">
+          <rect width="81" height="58" fill="#30383c"/>
+          <circle class="mg-painting-sun" cx="56" cy="20" r="10" fill="#b9ac93"/>
+          <path d="M0 40q19-15 37-1t44-6v25H0Z" fill="#566f73"/>
+          <path class="mg-wave" d="M0 49q21-16 38-2t43-9v20H0Z" fill="currentColor" opacity=".75"/>
+          <path d="M0 56q18-9 35-2t46-8v12H0Z" fill="#9ca7a3" opacity=".36"/>
+        </g>
+        <g transform="translate(99 121)">
+          <use href="#mg-person"/>
+          <path d="M-5-49-15-37-14-28" stroke="url(#mg-clay)" class="mg-limb"/>
+          <g transform="translate(6 -48)"><path stroke="url(#mg-clay)" class="mg-limb mg-arm" d="M0 0 12-10l2-13"/></g>
+        </g>
+        <use href="#mg-arrow"/>
+      </svg>
+      <div><h5>Wake up a painting</h5><p>Wave an arm and watch a Living Painting move with you.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/>
+        <path d="m165 38 43-19 62 19v64l-62 21-43-23Z" fill="url(#mg-metal)"/>
+        <path d="m170 41 38-17v92l-38-19Z" fill="#303c3e"/>
+        <path d="m208 24 57 17v57l-57 18Z" fill="url(#mg-glass)"/>
+        <path d="m170 75 38 17 57-23m-95 20 38 17 57-23" fill="none" stroke="currentColor" stroke-width="1" opacity=".42"/>
+        <g class="mg-touch-signal">
+          <path d="M173 71q11-7 22 7t13 6q18-27 52-30m-87 26q11-7 22 7t13 6q18-27 52-30" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </g>
+        <g clip-path="url(#mg-room-window)">
+          <g transform="translate(170 66)">
+            <g class="mg-touch-ripple" fill="none" stroke="currentColor" stroke-width="1.3">
+              <ellipse rx="12" ry="17"/>
+              <ellipse rx="22" ry="28" opacity=".55"/>
+            </g>
+          </g>
+        </g>
+        <use href="#mg-arrow"/>
+        <g transform="translate(113 124)">
+          <g class="mg-touch">
+            <use href="#mg-person"/>
+            <path d="M-5-47-15-34-13-26M6-47l19 2 17-13" stroke="url(#mg-clay)" class="mg-limb"/>
+          </g>
+        </g>
+      </svg>
+      <div><h5>Change the room</h5><p>Touch a surface or move to change the visuals around you.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/>
+        <path d="m223 89 6 17-25 7 10 4 28-8-7-21Z" fill="url(#mg-metal)"/>
+        <path d="m178 41 89-18 6 4v57l-89 20-6-5Z" fill="url(#mg-metal)"/>
+        <path d="m184 44 89-17v57l-89 20Z" fill="#1a1e20"/>
+        <g transform="matrix(1 -.22 0 1 189 48)" clip-path="url(#mg-surf-window)">
+          <rect width="78" height="49" fill="url(#mg-glass)"/>
+          <path class="mg-surf-wave" d="M-20 36q35 12 52-8 23-26 43-6-19-4-21 8-3 11 44 10v9H-20Z" fill="currentColor" opacity=".72"/>
+          <g transform="translate(35 29)">
+            <g class="mg-surf-rider">
+              <circle cx="0" cy="-11" r="3.6" fill="#d6cdc0"/>
+              <path d="m0-6-3 6 4 4m-2-10-6 3m7-3 6 2M-9 6H9" stroke="#d6cdc0" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <path d="m-9 7-6 3m3-2-8 1" stroke="#d6cdc0" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        <path d="M73 121q0-7 29-11t38 1q4 5-25 11t-42-1Z" fill="url(#mg-metal)"/>
+        <g transform="translate(105 115)">
+          <g class="mg-lean">
+            <use href="#mg-person"/>
+            <path d="M-5-48-15-43-24-46M7-48l12 3 9-6" stroke="url(#mg-clay)" class="mg-limb"/>
+          </g>
+        </g>
+        <use href="#mg-arrow"/>
+      </svg>
+      <div><h5>Play with your body</h5><p>Lean to steer, like in KBC’s Surf Studio.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/><use href="#mg-screen"/>
+        <g transform="translate(106 120)">
+          <use href="#mg-person"/>
+          <path d="M-5-48-13-36-12-27M6-47l10 11-2 10" stroke="url(#mg-clay)" class="mg-limb"/>
+          <path d="M-9-67q7-5 18-1" stroke="currentColor" stroke-width="3" fill="none"/>
+          <circle cx="7" cy="-68" r="2.4" fill="#ddd7c9"/>
+        </g>
+        <use href="#mg-arrow"/>
+        <g transform="matrix(1 -.19 0 1 191 36)">
+          <ellipse class="mg-glow" cx="31" cy="34" rx="29" ry="33" fill="url(#mg-light)"/>
+          <g transform="translate(34 34)">
+            <g class="mg-brain">
+              <path d="M1-18c10-2 20 10 14 19 0 13-18 21-26 12C-26 8-13-19 1-18Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M1-13c9-2 15 10 9 17-2 8-14 10-19 3-6-4 2-20 10-20Z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+            </g>
+          </g>
+          <path class="mg-signal" d="M3 37h8l4-6 4 14 6-22 5 17 4-3h23" fill="none" stroke="#c9beb0" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <div><h5>See your brainwaves</h5><p>Wear the sensor and watch brain activity shape the Brain Mirror, made with MuLabs.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 154" aria-hidden="true">
+        <use href="#mg-stage"/>
+        <path d="m213 88 35-7 15 8v17l-37 9-13-7Z" fill="url(#mg-metal)"/>
+        <path d="m226 99 37-10v17l-37 9Z" fill="#434747"/>
+        <g transform="matrix(1 -.23 0 1 230 102)">
+          <g clip-path="url(#mg-paper-slot)"><g class="mg-print">
+            <rect width="29" height="19" rx="1" fill="#c5bbae"/>
+            <rect x="3" y="2" width="23" height="13" fill="#414c4c"/>
+            <circle cx="14" cy="7" r="2.7" fill="currentColor"/>
+            <path d="M8 14q1-5 6-5t6 5Z" fill="currentColor"/>
+          </g>
+          </g>
+          <path d="M0 0h29" stroke="#202324" stroke-width="2"/>
+        </g>
+        <path d="m186 47 29-7 7 4v17l-30 7-6-5Z" fill="url(#mg-metal)"/>
+        <path d="M201 66v38m0-14-11 19m11-19 9 15" stroke="url(#mg-metal)" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="193" cy="55" rx="5" ry="6" fill="#293438" stroke="#848e89"/>
+        <ellipse class="mg-flash" cx="193" cy="55" rx="19" ry="20" fill="url(#mg-light)"/>
+        <g transform="translate(105 121)">
+          <g class="mg-actor">
+            <use href="#mg-person"/>
+            <path d="M-5-48-16-43-22-49M6-47l11 7 6-10" stroke="url(#mg-clay)" class="mg-limb"/>
+          </g>
+        </g>
+        <use href="#mg-arrow"/>
+      </svg>
+      <div><h5>Take home a portrait</h5><p>Strike a pose and leave the Magic Booth with a printed portrait.</p></div>
+    </li>
+  </ul>

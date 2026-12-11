@@ -10,7 +10,7 @@ function update() {
   const open = hovered || pinned || grid.contains(document.activeElement)
   gallery.classList.toggle('is-open', open)
   toggle.setAttribute('aria-expanded', String(open))
-  label.textContent = open ? 'Show studio photo' : 'Browse artworks'
+  label.textContent = open ? 'Stack artworks' : 'Browse artworks'
   grid.inert = !open
 }
 

@@ -11,7 +11,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),source=join(roo
 const base=process.env.VITE_BASE||'/',siteUrl=(process.env.SITE_URL||'https://studio204-web.web.app').replace(/\/$/,'')
 const readContent=name=>JSON.parse(readFileSync(join(root,'content',name+'.json'),'utf8'))
 const content=buildContent({studio:readContent('studio'),services:readContent('services'),works:readContent('works'),people:readContent('people'),redirects:readContent('redirects')})
-const chapterRoutes={ 'home/index.html':'', 'home/productions.html':'productions/', 'home/experiences.html':'experiences/', 'home/services.html':'services/', 'home/archives.html':'archives/', 'home/alan-watts.html':'work/alan-watts/', 'home/ciurlionis.html':'work/m-k-ciurlionis-trail-of-angels/' }
+const chapterRoutes={ 'home/index.html':'', 'home/productions.html':'productions/classic/', 'home/experiences.html':'experiences/', 'home/services.html':'services/', 'home/archives.html':'archives/', 'home/alan-watts.html':'work/alan-watts/', 'home/ciurlionis.html':'work/m-k-ciurlionis-trail-of-angels/', 'home/our-work.html':'our-work/classic/', 'home/our-work-loop.html':'our-work/', 'home/dimination.html':'productions/dimination/', 'home/working-title.html':'productions/working-title-animation/', 'home/productions-tv.html':'productions/', 'home/experiences-classic.html':'experiences/classic/', 'home/experiences-sections.html':'experiences/sections/', 'home/experiences-dome.html':'experiences/dome/' }
 for(const entry of readdirSync(join(source,'home/artworks')).filter(name=>name.endsWith('.html'))){
  chapterRoutes['home/artworks/'+entry]='artworks/'+entry.slice(0,-5)+'/'
 }
@@ -42,9 +42,9 @@ function transform(text,file){
  // Dynamic thumbnail templates use the same versioned asset directory.
  text=text.replace(/(["'`])assets\//g,`$1${base}${bundle}/${group}/assets/`)
  // Static chapter links must select generated route directories on any static host.
- text=text.replace(/(["'`])(\/(?:productions|experiences|technology|archives|artworks|work|services|about|contact|makers)(?:\/[^"'`?#\s]*)?)(?=[?#"'`])/g,(_,quote,path)=>quote+(path.endsWith('/')||/\.[a-z0-9]+$/i.test(path)?path:path+'/'))
+ text=text.replace(/(["'`])(\/(?:productions|experiences|technology|archives|artworks|our-work|work|services|about|contact|makers)(?:\/[^"'`?#\s]*)?)(?=[?#"'`])/g,(_,quote,path)=>quote+(path.endsWith('/')||/\.[a-z0-9]+$/i.test(path)?path:path+'/'))
  // Root-relative navigation/media stay valid for both Firebase and the retained GH Pages build.
- if(base!=='/')text=text.replace(/(["'`])\/(favicon\.svg|media|productions|experiences|technology|archives|artworks|work|services|about|contact|makers|sentient-studio)(?=[\/\?#"'`])/g,`$1${base}$2`).replace(/(href=["'])\/(#|["'])/g,`$1${base}$2`)
+ if(base!=='/')text=text.replace(/(["'`])\/(favicon\.svg|media|productions|experiences|technology|archives|artworks|our-work|work|services|about|contact|makers|sentient-studio)(?=[\/\?#"'`])/g,`$1${base}$2`).replace(/(href=["'])\/(#|["'])/g,`$1${base}$2`)
  if(/127\.0\.0\.1|localhost|\/Users\//.test(text))throw Error(`Local path leaked into public chapter ${rel}`)
  return text
 }
@@ -84,6 +84,18 @@ for(const file of files){
      const title=pillar==='content'?'Production services':'Experience services'
      const heading=route==='services/'?'h3':'h2'
      const allServices=route==='services/'?'':`<a href="${base}services/#services">All services ↗</a>`
+     if(route==='services/'||route==='productions/'||route==='productions/classic/'){
+      // Art & Tech page: tall columns, grey until hovered, then the colour image wipes up (Figma 112:822)
+      const order=pillar==='content'?['branded','archival','artistic','fashion','immersive']:null
+      const list=order?order.map(id=>content.pillars[pillar].find(s=>s.id===id)).filter(Boolean).concat(content.pillars[pillar].filter(s=>!order.includes(s.id))):content.pillars[pillar]
+      const arrow='<i class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="20.6" stroke="currentColor" stroke-width=".8"/><path d="M13.5 28.5 28.5 13.5M28.6 25.2V13.4H16.8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
+      const cols=list.map((service,k)=>{
+       const src=base+service.img.slice(1)
+       const imgs=`<span class="svc-media" aria-hidden="true"><img class="svc-grey" src="${src}" width="623" height="934" alt="" loading="lazy" decoding="async"><img class="svc-colour" src="${src}" width="623" height="934" alt="" loading="eager" decoding="async"></span>`
+       return `<a class="svc-col" style="--i:${k}" href="${base}${servicePath(service).slice(1)}/">${imgs}<span class="svc-text"><span class="svc-row"><strong>${escape(service.label)}</strong>${arrow}</span><small>${escape(service.desc.replace(/\n/g,' '))}</small></span></a>`
+      }).join('')
+      return (route==='services/'?`<p class="svc-kicker">// ${title}</p>`:'')+`<div class="svc-cols">${cols}</div>`
+     }
      const services=content.pillars[pillar].map(service=>{
       const thumbnail=urls.get(join(source,'home/assets/service-thumbnails',service.id+'.webp'))
       const image=thumbnail?`<img class="chapter-service-thumb" src="${thumbnail}" width="420" height="168" alt="" loading="lazy" decoding="async">`:''
@@ -110,6 +122,8 @@ for(const file of files){
   writeFileSync(target,text)
  }else copyFileSync(file,target)
 }
+// All work (/work/) is the horizontal-scroll Our Work page too.
+mkdirSync(join(dist,'work'),{recursive:true});copyFileSync(join(dist,'our-work/index.html'),join(dist,'work/index.html'))
 // Include the new physical-space page in the generated sitemap; chapter anchors share /.
 const sitemap=join(dist,'sitemap.xml')
 try{

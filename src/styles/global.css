@@ -1,34 +1,35 @@
+@import '../../site/home/assets/tokens.css';
 /* ─── design tokens — single source (SPEC C17 · V2) ─── */
 :root {
   /* SPEC C17 — v2 "Cinematic" */
   --paper: #efefef;
   --ink: #151515;
-  --ink-95: #0a0a0a;
-  --ink-90: #1a1a1a;
-  --ink-85: #222;
-  --ink-70: #3a3a3a;
-  --ink-50: #9d9d9d;
-  --ink-30: #c6c6c6;
+  --ink-95: #000000;
+  --ink-90: #1e1e1e;
+  --ink-85: #1e1e1e;
+  --ink-70: #404040;
+  --ink-50: #aaaaaa;
+  --ink-30: #aaaaaa;
   --dim: var(--ink-30);
-  --ink-10: #e6e6e6;
-  --signal: #5aa6ff;
+  --ink-10: #efefef;
+  --signal: #aaaaaa;
   --signal-dim: rgba(90, 166, 255, 0.16);
   --chrome-h: 64px;
   --side-pad: 48px;
 
   /* prototype values outside the C17 list, tokenized on port (C17) */
-  --mono-label: #d6d6d6; /* the prototype's "legibility pass" label colour */
-  --ink-97: #050505; /* footer, page transition */
-  --ink-96: #080808; /* chat closer */
-  --black: #000;
+  --mono-label: #efefef; /* the prototype's "legibility pass" label colour */
+  --ink-97: #000000; /* footer, page transition */
+  --ink-96: #000000; /* chat closer */
+  --black: #000000;
   --line: rgba(255, 255, 255, 0.08);
   --line-soft: rgba(255, 255, 255, 0.06);
   --line-card: rgba(255, 255, 255, 0.05);
   --line-faint: rgba(255, 255, 255, 0.04);
   --line-strong: rgba(255, 255, 255, 0.1); /* nav hairline */
-  --drop-odd: #1c1c1c; /* nav dropdown rows */
-  --drop-even: #252525;
-  --ink-93: #111; /* service tiles */
+  --drop-odd: #1e1e1e; /* nav dropdown rows */
+  --drop-even: #2a2a2a;
+  --ink-93: #151515; /* service tiles */
   --line-pill: rgba(255, 255, 255, 0.4); /* unselected filter pills */
   --line-rule: rgba(255, 255, 255, 0.14); /* case credits / collab rules */
   --line-row: rgba(255, 255, 255, 0.12); /* service modes / work rows */
@@ -37,8 +38,8 @@
   --line-field: rgba(255, 255, 255, 0.16); /* intake card + map frame */
   --line-input: rgba(255, 255, 255, 0.28); /* form inputs */
   --line-chip: rgba(255, 255, 255, 0.3); /* budget chips */
-  --live: #33ff77; /* lightbox "playing" dot */
-  --band-key: #c4c4c4; /* featured band meta keys */
+  --live: #efefef; /* lightbox "playing" dot */
+  --band-key: #aaaaaa; /* featured band meta keys */
   --track: rgba(255, 255, 255, 0.14); /* hero progress track */
 
   /* SPEC C18 */
@@ -198,12 +199,16 @@ body.cursor-none textarea {
 }
 
 :where(.v2) button {
-  font: inherit;
+  font-family: var(--font-mono);
   color: inherit;
   background: none;
   border: 0;
   cursor: pointer;
   padding: 0;
+  font-size: var(--t-label);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-label);
+  font-weight: 400;
 }
 
 :where(.v2) a {
@@ -259,3 +264,6 @@ body.cursor-none textarea {
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes scaleIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 }
+
+/* never let a wide element push the page sideways on phones and iPads */
+html, body { overflow-x: clip; }

@@ -5,7 +5,6 @@ import { describe } from '../data/content'
 import { CONTENT } from '../data/studio'
 import { useHead } from '../hooks/useHead'
 import { imgDims } from '../lib/dims'
-import { rendition } from '../lib/media'
 import styles from './About.module.css'
 
 const pad2 = (n: number) => String(n).padStart(2, '0')
@@ -16,7 +15,7 @@ const initials = (name: string) =>
     .join('')
     .slice(0, 2)
 
-/** v2 about (prototype About): colophon with derived stats and practice rows, makers roster, RnA card. */
+/** About: the team first (large portraits, roles, links), then how we work: stats, practice rows, RnA card. */
 export function About() {
   const { people, stats, studio } = CONTENT
   useHead('About', describe.about(CONTENT))
@@ -26,22 +25,56 @@ export function About() {
     [stats.pillars, 'main pillars'],
     [stats.projects, 'projects shipped'],
   ]
+  const socialsOf = (p: (typeof people)[number]) =>
+    Object.entries(p.socials ?? {}).filter(([k, v]) => v && k !== 'email') as Array<[string, string]>
   return (
     <div className="v2">
+      {/* the team comes first: who you work with, then how we work */}
+      <section className={styles.team} aria-labelledby="about-team-title">
+        <div className={styles.teamHead}>
+          <SecLab className={styles.lab}>§ 04 / the team</SecLab>
+          <h1 id="about-team-title" className={styles.head}>
+            The people
+            <br />
+            <em>behind</em> 204.
+          </h1>
+          <p className={styles.teamLead}>
+            A small team of artists, engineers and producers in Lisbon. The people you meet on the first call are the
+            people who design, build and run your project, from the first sketch to the last night on site.
+          </p>
+        </div>
+        <ul className={styles.roster}>
+          {people.map((p, i) => (
+            <li key={p.slug} className={styles.card}>
+              <Link to={`/makers/${p.slug}`} className={styles.cardLink} aria-label={`${p.name}, ${p.role}`}>
+                <div className={styles.portrait}>
+                  {p.photo ? (
+                    <img src={p.photo} {...imgDims(p.photo)} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  ) : (
+                    <span className={styles.initials}>{initials(p.name)}</span>
+                  )}
+                  <span className={styles.num}>{pad2(i + 1)}</span>
+                </div>
+                <h2 className={styles.cardName}>{p.name}</h2>
+                <p className={styles.cardRole}>{p.role}</p>
+              </Link>
+              {socialsOf(p).length > 0 && (
+                <div className={styles.cardLinks}>
+                  {socialsOf(p).map(([k, url]) => (
+                    <a key={k} href={url} target="_blank" rel="noreferrer">
+                      {k === 'linkedin' ? 'LinkedIn' : k === 'instagram' ? 'Instagram' : 'Website'} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={styles.colophon}>
         <div className={styles.left}>
-          <SecLab className={styles.lab}>§ 04 / colophon</SecLab>
-          <h1 className={styles.head}>
-            We build
-            <br />
-            <em>worlds,</em>
-            <br />
-            <span className={styles.dim}>
-              on
-              <br />
-              purpose.
-            </span>
-          </h1>
+          <SecLab className={styles.lab}>/ how we work together</SecLab>
           <p className={styles.lead}>
             <Rich text={studio.copy.about.lead} />
           </p>
@@ -53,6 +86,9 @@ export function About() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className={styles.right}>
           <SecLab className={styles.lab}>/ worldbuilding in practice</SecLab>
           <div className={styles.practice}>
             {studio.practice.map((p) => (
@@ -63,31 +99,6 @@ export function About() {
                   <div className={styles.d}>{p.body}</div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.right}>
-          <SecLab className={styles.lab}>/ the makers</SecLab>
-          <div className={styles.makers}>
-            {people.map((p, i) => (
-              <Link key={p.slug} to={`/makers/${p.slug}`} className={styles.maker}>
-                <div className={styles.mn}>{pad2(i + 1)}</div>
-                <div className={styles.shot}>
-                  {p.photo ? (
-                    // eager: six 62px portraits (B9: lazy tiny imgs could skip their first paint);
-                    // the 320 rendition keeps some of the scanlines baked into the portraits
-                    <img src={rendition(p.photo, 320)} {...imgDims(p.photo)} alt="" decoding="async" />
-                  ) : (
-                    initials(p.name)
-                  )}
-                </div>
-                <div className={styles.name}>{p.name}</div>
-                <div className={styles.role}>{p.role}</div>
-                <div className={styles.ar} aria-hidden="true">
-                  →
-                </div>
-              </Link>
             ))}
           </div>
 

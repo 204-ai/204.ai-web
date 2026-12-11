@@ -5,7 +5,7 @@
   margin: 8px 0 0;
   text-wrap: balance;
 }
-#working-title .label { font-size: 10px; }
+#working-title .label { font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }
 #working-title .wta-intro p.label { margin: 0; }
 #working-title .wta-intro { align-items:center; }
 #working-title[data-ascii] { --ascii-opacity:.13; }
@@ -16,15 +16,15 @@
   align-items:center;
   gap:clamp(14px,2.6vw,36px);
 }
-.wta-artist h4 { margin:0 0 7px; font:500 clamp(20px,2.3vw,32px)/1.2 var(--body); }
-#working-title .wta-artist p { margin:0; max-width:44ch; font-size:clamp(13px,1.1vw,16px); line-height:1.6; }
+.wta-artist h4 { margin:0 0 7px; font-family: var(--body); font-size: var(--t-lead); line-height: var(--lh-lead); letter-spacing: 0; font-weight: 300; }
+#working-title .wta-artist p { margin:0; max-width:44ch; font-size:var(--t-body); line-height:var(--lh-body); letter-spacing: 0; font-weight: 300; }
 .wta-artist-links { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:8px; }
 .wta-artist .text-link { padding-block:5px 2px; }
 .wta-artist-portrait {
   display:block;
   width:100%;
   height:auto;
-  border-radius:5px;
+  border-radius:0;
 }
 @media (max-width:740px) {
   .wta-artist { grid-template-columns:minmax(0,1fr) clamp(88px,25vw,136px); }
@@ -34,19 +34,19 @@
 .wta-section .screen { aspect-ratio: 16/9; }
 .wta-section .screen > img, .wta-section .screen > video { object-fit: contain; }
 .wta-film-info { padding-top: 11px; }
-.wta-film-info h4 { font: 17px/1.35 var(--body); margin: 0; }
-#working-title .wta-film-info p { font-size: 12px; margin: 4px 0 0; max-width: 60ch; }
+.wta-film-info h4 { font-family: var(--body); margin: 0; font-size: var(--t-body); line-height: var(--lh-body); letter-spacing: 0; font-weight: 300; }
+#working-title .wta-film-info p { font-size: var(--t-small); margin: 4px 0 0; max-width: 60ch; line-height: var(--lh-small); letter-spacing: 0; font-weight: 400; }
 .wta-film-info .caption { margin-top: 4px; }
 .wta-films { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .wta-films button { min-width: 0; background: transparent; text-align: left; padding: 0; color: var(--paper); }
-.wta-films img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 2px solid transparent; border-radius: 4px; opacity: .76; }
-.wta-films strong { display: block; font: 12px/1.4 var(--body); margin-top: 4px; }
-.wta-films small { display: block; font: 10px/1.35 var(--mono); color: var(--dim); }
+.wta-films img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 2px solid transparent; border-radius: 0; opacity: .76; }
+.wta-films strong { display: block; font-family: var(--body); margin-top: 4px; font-size: var(--t-small); line-height: var(--lh-small); letter-spacing: 0; font-weight: 400; }
+.wta-films small { display: block; font-family: var(--mono); color: var(--dim); font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }
 .wta-films [aria-pressed=true] img { border-color: var(--signal); opacity: 1; }
 .wta-films [aria-pressed=true] strong, .wta-blame-reference:hover strong { color: var(--signal); }
 
 .wta-blame-reference { display: grid; grid-template-columns: 57px minmax(0,1fr); align-items: center; gap: 11px; margin-top: 13px; }
-.wta-blame-reference img { width: 57px; height: 51px; object-fit: cover; border-radius: 4px; }
-.wta-blame-reference strong { display: block; font: 13px/1.4 var(--body); }
-.wta-blame-reference small { display: block; margin-top: 3px; color: var(--dim); font: 10px/1.35 var(--mono); }
-#working-title .wta-credit { font: 10px/1.4 var(--mono); margin: 7px 0 0; }
+.wta-blame-reference img { width: 57px; height: 51px; object-fit: cover; border-radius: 0; }
+.wta-blame-reference strong { display: block; font-family: var(--body); font-size: var(--t-small); line-height: var(--lh-small); letter-spacing: 0; font-weight: 400; }
+.wta-blame-reference small { display: block; margin-top: 3px; color: var(--dim); font-family: var(--mono); font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }
+#working-title .wta-credit { font-family: var(--mono); margin: 7px 0 0; font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }

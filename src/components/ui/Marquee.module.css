@@ -15,12 +15,13 @@
 
 .word {
   font-family: var(--font-display);
-  font-size: calc(42 * var(--px));
-  line-height: 1;
+  font-size: var(--t-display-s);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: transparent;
   -webkit-text-stroke: 1px var(--paper);
   letter-spacing: 0;
+  font-weight: 400;
 }
 
 .word.fill {
@@ -30,9 +31,12 @@
 
 .dot {
   font-family: var(--font-display);
-  font-size: calc(42 * var(--px));
-  line-height: 1;
+  font-size: var(--t-display-s);
+  line-height: var(--lh-display);
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: no-preference) {

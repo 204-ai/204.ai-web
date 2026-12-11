@@ -1,4 +1,5 @@
 ;(()=>{
+ if(!document.querySelector('#mirror-player'))return
  const pieces={
   overview:{video:'assets/mirror/overview.mp4',poster:'assets/mirror/overview-poster.webp',title:'Magic Mirror portfolio',description:'Portfolio reel · 1:13 · Narrated showcase',captions:'assets/mirror/overview.vtt'},
   fluxrt:{video:'assets/mirror/fluxrt-prompt-reel.mp4',poster:'assets/mirror/fluxrt-prompt-poster.webp',title:'FluxRT in motion',description:'Live prompt changes and dance capture · 13 sec'},
@@ -92,6 +93,7 @@
 
 ;(()=>{
  const steps=document.querySelector('.booth-steps')
+ if(!steps)return
  const stage=steps.querySelector('.booth-pose')
  const video=stage.querySelector('video')
  const toggle=stage.querySelector('.booth-pose-toggle')
@@ -291,6 +293,7 @@
 
 ;(()=>{
  const guide=document.querySelector('#mirror-guide')
+ if(!guide)return
  const control=guide.querySelector('.mirror-guide-motion')
  const reduced=matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px)')
  let visible=false

@@ -1,0 +1,43 @@
+/* Our Work (test) — 204 drawn in pictures. Type, colour and shape from tokens.css. */
+.ow-page{padding-bottom:72px}
+.ow-stage{position:relative;padding-top:clamp(32px,4vw,56px)}
+.ow-head{font-family:var(--font-display);font-size:var(--t-display-l);line-height:var(--lh-display);font-weight:400;text-transform:uppercase;letter-spacing:0;margin:0;color:var(--c-text-1);transition:filter .5s,opacity .5s}
+.ow-board{position:relative;width:min(100%,calc((100svh - 300px) * 2));min-width:min(100%,760px);aspect-ratio:1200/600;margin:clamp(8px,2vw,24px) auto 0}
+.ow-tiles{position:absolute;inset:0;transition:filter .5s ease,opacity .5s ease}
+
+.ow-tile{position:absolute;display:block;overflow:hidden;background:var(--c-black);border-radius:0;box-shadow:0 6px 18px rgb(0 0 0 / .55),0 0 0 1px rgb(0 0 0 / .35);transform-origin:50% 50%}
+.ow-tile img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ow-tile:hover img,.ow-tile:focus-visible img{transform:scale(1.06)}
+.ow-tile:focus-visible{outline:1px solid var(--c-text-1);outline-offset:2px}
+
+/* entry: the number draws itself, picture by picture, in stroke order */
+.ow-js .ow-tile{opacity:0;transform:scale(.55) translateY(10px)}
+.ow-js .ow-board.is-drawn .ow-tile.is-loaded{opacity:1;transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.9,.25,1.25);transition-delay:calc(var(--n) * 17ms)}
+.ow-js .ow-head{opacity:0;translate:0 14px;transition:opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ow-js .ow-stage.is-in .ow-head{opacity:1;translate:0 0}
+
+/* focus: everything else dims and blurs, one picture comes forward with its details */
+.ow-stage.is-focus .ow-tiles{filter:blur(5px) brightness(.32)}
+.ow-stage.is-focus .ow-head{filter:blur(4px);opacity:.45}
+.ow-focus{position:absolute;left:0;top:0;z-index:500;display:flex;align-items:center;gap:clamp(24px,3vw,56px);color:var(--c-text-1);text-decoration:none;pointer-events:none;opacity:0}
+.ow-focus.is-left{flex-direction:row-reverse;text-align:right}
+.ow-stage.is-focus .ow-focus{pointer-events:auto;opacity:1}
+.ow-focus-img{position:relative;flex:none;overflow:hidden;background:var(--c-black);border-radius:0;box-shadow:0 30px 70px rgb(0 0 0 / .7)}
+.ow-focus-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.ow-focus-info{display:flex;flex-direction:column;gap:12px;max-width:34ch;opacity:0;translate:-10px 0;transition:opacity .35s,translate .45s cubic-bezier(.2,.7,.2,1)}
+.ow-focus.is-left .ow-focus-info{align-items:flex-end;translate:10px 0}
+.ow-focus.is-open .ow-focus-info{opacity:1;translate:0 0;transition-delay:.18s}
+.ow-focus-meta{color:var(--c-text-2)}
+.ow-focus-title{font-family:var(--font-display);font-size:var(--t-display-m);line-height:var(--lh-display);font-weight:400;text-transform:uppercase;letter-spacing:0}
+.ow-focus-text{font-family:var(--font-body);font-size:var(--t-body);line-height:var(--lh-body);font-weight:300;color:var(--c-text-2)}
+.ow-hint{margin:24px 0 0;color:var(--c-text-3)}
+
+@media (max-width:760px){
+  .ow-focus{flex-direction:column!important;align-items:flex-start;text-align:left!important}
+  .ow-focus-info{align-items:flex-start!important}
+  .ow-hint::after{content:' — tap twice'}
+}
+@media (prefers-reduced-motion:reduce){
+  .ow-js .ow-tile,.ow-js .ow-head{opacity:1;transform:none;translate:none}
+  .ow-tiles,.ow-focus-img,.ow-focus-info{transition:none!important}
+}

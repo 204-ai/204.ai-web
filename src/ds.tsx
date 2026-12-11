@@ -27,7 +27,7 @@ export function Gallery() {
         <Pill solid>Start your project</Pill>
         <Pill sm>All work</Pill>
         <div style={{ width: 400 }}>
-          <Pill wide solid>→ send brief</Pill>
+          <Pill wide solid>send brief →</Pill>
         </div>
       </section>
       <section data-ds="marquee">
