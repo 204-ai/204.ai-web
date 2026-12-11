@@ -9,6 +9,11 @@ const files=walk(dist).filter(f=>f.endsWith('.html')||f.includes(`/assets/site-$
 for(const file of files){
  const text=readFileSync(file,'utf8')
  if(/\/Users\/|127\.0\.0\.1|localhost/.test(text))errors.push(`Local path in ${file}`)
+ if(file.endsWith('.html') && !/http-equiv=["']refresh["']/i.test(text)){
+  const scripts=[...text.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match=>match[1])
+  if(scripts.filter(src=>src===base+'analytics-consent.js').length!==1)errors.push(`Missing or duplicate analytics consent loader in ${file}`)
+  if(/<[^>]+(?:src|href)=["'](?:https?:)?\/\/(?:[\w.-]+\.)?(?:googletagmanager|google-analytics)\.com(?:[/"'])/i.test(text))errors.push(`Google Analytics resource before consent in ${file}`)
+ }
  const refs=[...text.matchAll(/(?:["'`])((?:\/|\.\.?\/)[^"'`\s<>]+\.(?:js|css|json|svg|webp|png|jpe?g|woff2?|mp4|vtt|html))(?:[?#][^"'`\s<>]*)?["'`]/g)].map(m=>m[1])
  if(file.endsWith('.css'))refs.push(...[...text.matchAll(/url\((?!["'])([^)]+)\)/g)].map(m=>m[1]))
  for(const ref of refs){
