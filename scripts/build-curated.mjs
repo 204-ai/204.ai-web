@@ -1,7 +1,7 @@
 // Package the approved static chapters alongside the React case/service routes.
 // Code/images/fonts use a versioned directory; large MP4s keep individual content hashes.
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync, statSync, existsSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { siteHeader, siteFooter } from '../src/lib/site-shell.ts'
@@ -30,8 +30,35 @@ for(const file of files){
  else if(ext==='.mp4')urls.set(file,base+`media/site/${rel.replace(/\.mp4$/,'').replaceAll('/','-')}-${hash(readFileSync(file))}.mp4`)
  else urls.set(file,base+`${bundle}/${rel}`)
 }
+
+// Lazy chapter images get the pipeline's smaller renditions, so the browser only downloads the size it shows.
+const mediaDir=join(root,'public/media'),webpWidths=new Map()
+function webpWidth(file){
+ if(webpWidths.has(file))return webpWidths.get(file)
+ let w=0
+ try{
+  const b=readFileSync(file),kind=b.toString('ascii',12,16)
+  if(kind==='VP8 ')w=b.readUInt16LE(26)&0x3fff
+  else if(kind==='VP8L')w=1+(((b[22]&0x3f)<<8)|b[21])
+  else if(kind==='VP8X')w=1+b.readUIntLE(24,3)
+ }catch{w=0}
+ webpWidths.set(file,w);return w
+}
+function responsiveImages(text){
+ return text.replace(/<img\b[^>]*>/g,tag=>{
+  if(/\ssrcset=/.test(tag)||!/\sloading="lazy"/.test(tag))return tag
+  const m=tag.match(/\ssrc="\/media\/([\w.-]+?)\.(webp|jpe?g|png)"/);if(!m)return tag
+  const [,name,ext]=m,set=[]
+  for(const r of [320,500,800]){const f=join(mediaDir,`${name}-p-${r}.webp`),w=existsSync(f)&&webpWidth(f);if(w)set.push(`${base}media/${name}-p-${r}.webp ${w}w`)}
+  const own=ext==='webp'?webpWidth(join(mediaDir,`${name}.webp`)):0
+  if(set.length<2||!own)return tag
+  set.push(`${base}media/${name}.${ext} ${own}w`)
+  return tag.replace(/<img\b/,`<img srcset="${set.join(', ')}" sizes="auto, (max-width: 700px) 100vw, 50vw"`)
+ })
+}
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function transform(text,file){
+ if(file.endsWith('.html'))text=responsiveImages(text)
  const rel=relative(source,file).replaceAll('\\','/'),group=rel.startsWith('home/')?'home':'sentient-studio'
  const docDir=rel.includes('/presentation/')?join(source,'sentient-studio/presentation'):join(source,group)
  const refDir=file.endsWith('.css')?dirname(file):docDir

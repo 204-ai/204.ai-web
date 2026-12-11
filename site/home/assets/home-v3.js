@@ -36,7 +36,7 @@
 
   /* Productions: both strips start thin; the one under the pointer opens to the whole frame and plays its clip */
   var strips = [].slice.call(document.querySelectorAll('[data-strips] .hv-strip'))
-  function open(s) {
+  function openStrip(s) {
     strips.forEach(function (o) {
       var on = o === s
       o.classList.toggle('is-open', on)
@@ -44,12 +44,12 @@
     })
   }
   strips.forEach(function (s) {
-    s.addEventListener('mouseenter', function () { open(s) })
-    s.addEventListener('focus', function () { open(s) })
-    s.addEventListener('blur', function () { if (!stripWrapEl.contains(document.activeElement)) open(null) })
+    s.addEventListener('mouseenter', function () { openStrip(s) })
+    s.addEventListener('focus', function () { openStrip(s) })
+    s.addEventListener('blur', function () { if (!stripWrapEl.contains(document.activeElement)) openStrip(null) })
   })
   var stripWrapEl = document.querySelector('[data-strips]')
-  if (stripWrapEl) stripWrapEl.addEventListener('mouseleave', function () { open(null) })
+  if (stripWrapEl) stripWrapEl.addEventListener('mouseleave', function () { openStrip(null) })
   var stripsSeen = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var cur = document.querySelector('.hv-strip.is-open')
@@ -120,17 +120,17 @@
   var doors = [].slice.call(document.querySelectorAll('[data-door]'))
   if (doors.length) {
     var doorWide = matchMedia('(min-width: 601px)'), doorTimer
-    var open = function (d) {
+    var openDoor = function (d) {
       doors.forEach(function (o) { o.classList.toggle('is-open', o === d); if (o !== d) stop(o.querySelector('video')) })
       play(d.querySelector('video'))
     }
     doors.forEach(function (d) {
       /* a short pause before opening, so sweeping the mouse across the row doesn't make the doors flicker */
-      d.addEventListener('mouseenter', function () { if (!doorWide.matches) return; clearTimeout(doorTimer); doorTimer = setTimeout(function () { open(d) }, 140) })
+      d.addEventListener('mouseenter', function () { if (!doorWide.matches) return; clearTimeout(doorTimer); doorTimer = setTimeout(function () { openDoor(d) }, 140) })
       d.addEventListener('mouseleave', function () { clearTimeout(doorTimer) })
-      d.addEventListener('focus', function () { if (doorWide.matches) open(d) })
+      d.addEventListener('focus', function () { if (doorWide.matches) openDoor(d) })
       /* on a touch screen the first tap opens a closed door, the second follows it */
-      d.addEventListener('click', function (e) { if (doorWide.matches && !d.classList.contains('is-open')) { e.preventDefault(); open(d) } })
+      d.addEventListener('click', function (e) { if (doorWide.matches && !d.classList.contains('is-open')) { e.preventDefault(); openDoor(d) } })
     })
     var doorSeen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {

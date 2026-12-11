@@ -261,7 +261,7 @@ export function BoothSections() {
   return (
     <>
       <div className={styles.boothVideo}>
-        <video src={media('site/home-assets-mirror-photo-booth-797f61b2c880.mp4')} poster={media('mm-photo-booth-poster-8549e6.webp')} controls playsInline preload="none" aria-label="Magic Booth at Standvirtual" />
+        <video src={media('site/home-assets-mirror-photo-booth-c4ba8732d308.mp4')} poster={media('mm-photo-booth-poster-8549e6.webp')} controls playsInline preload="none" aria-label="Magic Booth at Standvirtual" />
       </div>
       <ol className={styles.steps}>
         <li>
