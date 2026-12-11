@@ -299,7 +299,7 @@ html:has(.xp-dome-page), html:has(.xp-band) { overflow-x: clip; }
 .dome-reel-thumb small { font-family: var(--mono); font-size: 11px; line-height: 13px; color: #aaa; text-transform: uppercase; }
 .dome-reel-thumb[aria-pressed=true] .dome-reel-thumb-img { border-color: #aaa; }
 .dome-reel-thumb[aria-pressed=true] img, .dome-reel-thumb:hover img { opacity: 1; }
-.dome-reel-thumb:focus-visible { outline: 1px solid #efefef; outline-offset: 4px; }
+.dome-reel-thumb:focus-visible { outline: 2px solid #efefef; outline-offset: 4px; }
 @media (max-width: 1000px) {
   .dome-reel { margin-top: 64px; }
   .dome-reel-grid { grid-template-columns: minmax(0, 1fr) clamp(150px, 22vw, 210px); gap: 20px; }

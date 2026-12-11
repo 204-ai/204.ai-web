@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { slugify, type Work } from '../../data/content'
 import { CONTENT } from '../../data/studio'
+import { usePauseWhenHidden } from '../../hooks/useAmbientVideo'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import styles from './InstallGenerator.module.css'
 
 /** what we can build with, the words that point to it, and the closest thing we have made */
@@ -72,6 +74,9 @@ export function InstallGenerator() {
   const [out, setOut] = useState<ReturnType<typeof suggest> | null>(null)
   const timer = useRef(0)
   const [clip, setClip] = useState(0)
+  const background = useRef<HTMLVideoElement>(null)
+  const reducedMotion = usePrefersReducedMotion()
+  usePauseWhenHidden(background, !reducedMotion)
   const go = (value = q) => {
     if (!value.trim()) return
     setQ(value); setBusy(true); clearTimeout(timer.current)
@@ -80,7 +85,7 @@ export function InstallGenerator() {
   return (
     <section className={styles.gen} aria-label="Installation generator">
       {/* a darkened loop of our installations behind the generator, one clip after another */}
-      <video key={clip} className={styles.bg} src={BG[clip]} autoPlay muted playsInline onEnded={() => setClip((c) => (c + 1) % BG.length)} aria-hidden="true" />
+      {!reducedMotion && <video ref={background} key={clip} className={styles.bg} src={BG[clip]} autoPlay muted playsInline onEnded={() => setClip((c) => (c + 1) % BG.length)} aria-hidden="true" />}
       <span className={styles.bgShade} aria-hidden="true" />
       <div className={styles.inner}>
         <p className={styles.kicker}>/ installation generator</p>

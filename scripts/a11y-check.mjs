@@ -55,6 +55,7 @@ await live.evaluateOnNewDocument(() => {
 })
 let videoRoutes = 0
 for (const r of routes) {
+  await reduced.bringToFront()
   await reduced.goto(url(r), { waitUntil: 'domcontentloaded' })
   await reduced.mouse.move(700, 450) // the cursor ring only runs after pointer movement
   await wait(400)
@@ -68,6 +69,7 @@ for (const r of routes) {
       .map((v) => v.currentSrc || v.getAttribute('src')),
   }))
   if (rm.infinite.length || rm.videos.length) bad.push(`motion ${r} (reduced): ${JSON.stringify(rm)}`)
+  await live.bringToFront()
   await live.goto(url(r), { waitUntil: 'domcontentloaded' })
   if (await live.evaluate(() => document.querySelectorAll('video').length)) {
     await wait(500)
@@ -97,6 +99,13 @@ for (const p of PAGE_TYPES) {
       if (window.seenFocus.has(el)) return null
       window.seenFocus.add(el)
       const cs = getComputedStyle(el)
+      const focusToken = cs.getPropertyValue('--signal').trim()
+      const focusSwatch = document.createElement('span')
+      focusSwatch.style.color = focusToken
+      focusSwatch.hidden = true
+      document.body.append(focusSwatch)
+      const focusColor = getComputedStyle(focusSwatch).color
+      focusSwatch.remove()
       const r = el.getBoundingClientRect()
       let vis = { l: Math.max(r.left, 0), t: Math.max(r.top, 0), r: Math.min(r.right, innerWidth), b: Math.min(r.bottom, innerHeight) }
       for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
@@ -112,7 +121,7 @@ for (const p of PAGE_TYPES) {
       const label = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('href') || el.name || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40)
       return {
         label,
-        ring: (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || (cs.boxShadow !== 'none' && /rgb\(90, 166, 255\)/.test(cs.boxShadow + cs.borderBottomColor)),
+        ring: (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2) || (focusToken && cs.boxShadow.includes(focusColor) && cs.borderBottomColor === focusColor),
         visible: r.width * r.height > 0 ? area / (r.width * r.height) : 0,
         hiddenDup: Boolean(el.closest('[aria-hidden="true"]')),
       }
