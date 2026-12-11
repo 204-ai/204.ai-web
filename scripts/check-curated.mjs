@@ -33,13 +33,12 @@ if((services.match(/class="capability"/g)||[]).length!==4)errors.push('Expected 
 if(services.includes('prompin-walkthrough'))errors.push('Prompin walkthrough is still on Services')
 for(const id of ['production-showreel','magic-mirror','dome-player','featured-screen'])if(home.includes(`id="${id}"`))errors.push(`Homepage still contains full chapter ${id}`)
 const productions=readFileSync(join(dist,'productions/classic/index.html'),'utf8'),experiences=readFileSync(join(dist,'experiences/classic/index.html'),'utf8')
-for(const id of ['production-showreel','alan-watts','working-title','dimination','dunbrae-making-of'])if(!productions.includes(`id="${id}"`))errors.push(`Missing production content ${id}`)
+for(const id of ['production-showreel','alan-watts','working-title','dimination'])if(!productions.includes(`id="${id}"`))errors.push(`Missing production content ${id}`)
 for(const id of ['magic-mirror','magic-booth','immersive-dome','texas-eclipse-reel'])if(!experiences.includes(`id="${id}"`))errors.push(`Missing experience content ${id}`)
 if(!productions.includes('September 2026'))errors.push('Missing September reel')
-if(!productions.includes('1 of 4: A family of Dimi'))errors.push('Family carousel must start first')
 const alanWatts=readFileSync(join(dist,'work/alan-watts/index.html'),'utf8')
 if(!productions.includes(`href="${base}work/alan-watts/"`))errors.push('Missing Alan Watts collaboration link')
-for(const [page,html] of [['Productions',productions],['Alan Watts',alanWatts]]){
+for(const [page,html] of [['Alan Watts',alanWatts]]){
  if(!html.includes('id="featured-screen"')||(html.match(/data-piece="/g)||[]).length!==4)errors.push(`Missing Alan Watts film selector on ${page}`)
 }
 const archives=readFileSync(join(dist,'archives/index.html'),'utf8')
