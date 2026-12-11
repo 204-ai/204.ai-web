@@ -33,6 +33,12 @@ export function WorkDetail() {
 /** v2 case page (prototype CasePage) */
 function CasePage({ work: w, index: i }: { work: Work; index: number }) {
   const { works, studio } = CONTENT
+  /* a short line under each Up next title, like "Magic Mirror × Hulaween" on Experiences */
+  const shortLine = (n: (typeof works)[number]) => {
+    const kind = CONTENT.services.find((x) => x.id === n.practices[0])?.label
+    const who = n.client && n.client !== '—' ? n.client.replace(/ × /g, ' & ') : ''
+    return [kind, who].filter(Boolean).join(' × ') || n.note
+  }
   useHead(`${w.title} · Work`, describe.case(w), w.media?.still)
   const [reel, setReel] = useState<string | null>(null)
   const closeReel = useCallback(() => setReel(null), [])
@@ -318,7 +324,7 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
               <span className={styles.upShade} aria-hidden="true" />
               <span className={styles.upText}>
                 <strong>{n.title}</strong>
-                <span>{n.lede ?? n.note}</span>
+                <span>{shortLine(n)}</span>
               </span>
               <span className={styles.upArrow} aria-hidden="true">
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17.5" /><path d="M12 24 24 12M24.1 21.2V11.9H14.8" /></svg>

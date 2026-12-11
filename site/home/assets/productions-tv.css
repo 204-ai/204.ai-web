@@ -172,8 +172,12 @@ video.tv-media.is-ready { opacity: 1; }
 
 /* narrow laptops and iPad landscape: a squarer set and a wider text column, so the copy never runs off the screen */
 @media (max-width: 1180px) and (min-width: 761px) {
+  /* iPad: the whole set, channel numbers included, fits on one screen */
+  .tv-set { --w: min(92vw, calc((100svh - var(--chrome-h, 72px) - 150px) * 4 / 3)); }
   .tv-screen { aspect-ratio: 4 / 3; border-radius: 5% / 6.5%; }
-  .tv-copy { width: min(420px, 46%); }
+  .tv-copy { width: min(420px, 50%); gap: 8px; }
+  .tv-copy h2 { font-size: clamp(26px, 3.6vw, 44px); }
+  .tv-copy p:not(.label):not(.pband-credit) { font-size: 14px; line-height: 1.45; }
 }
 @media (max-width: 760px) {
   .tv-set { --w: calc(100vw - 2 * var(--side) - 24px); }
