@@ -13,14 +13,8 @@
     <meta property="og:image" content="%BASE_URL%media/204white-p-800.jpg" />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E2HCBBXBVP"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      window.gtag = gtag;
-      gtag('js', new Date());
-      gtag('config', 'G-E2HCBBXBVP', { send_page_view: false });
-    </script>
+    <link href="%BASE_URL%analytics-consent.css" rel="stylesheet" />
+    <script defer src="%BASE_URL%analytics-consent.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,10 +62,10 @@
         Contact: Hello@204.ai
       </p>
       <ul>
-        <li><a href="/work">Work</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a href="%BASE_URL%work/">Work</a></li>
+        <li><a href="%BASE_URL%services/">Services</a></li>
+        <li><a href="%BASE_URL%about/">About</a></li>
+        <li><a href="%BASE_URL%contact/">Contact</a></li>
       </ul>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

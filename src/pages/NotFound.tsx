@@ -12,7 +12,7 @@ import styles from './NotFound.module.css'
 export function NotFound() {
   const { pathname, search, hash } = useLocation()
   const target = CONTENT.redirects[pathname.replace(/\/+$/, '') || '/']
-  useHead(target ? '' : '404', 'Page not found. Which is on-brand, but not on purpose this time.')
+  useHead('404', 'Page not found.', undefined, true)
   const archiveRedirect = target === '/archives'
   useEffect(() => {
     if (archiveRedirect) window.location.replace(`${import.meta.env.BASE_URL}archives/${search}${hash}`)

@@ -5,7 +5,7 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 
 /**
  * Policy for decorative looping video (case hero clip, service reels): phones, reduced
- * motion and Save-Data get the still instead, as the home rotator does (SPEC V24, V29).
+ * motion and Save-Data get the still instead (SPEC V24).
  */
 export function useAmbientVideo(): boolean {
   const small = useMediaQuery('(max-width: 900px)')

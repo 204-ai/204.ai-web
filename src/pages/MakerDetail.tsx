@@ -79,7 +79,7 @@ function MakerPage({ person: p, index: i }: { person: Person; index: number }) {
             {p.bio && <p className={styles.bio}>{p.bio}</p>}
             <div className={styles.cta}>
               <Pill to="/contact" onClick={() => trackCta('maker_work_with_us', { maker: p.name })}>
-                → Work with us
+                Work with us →
               </Pill>
             </div>
           </div>

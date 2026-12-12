@@ -37,8 +37,19 @@ export interface RawWork {
   gallery?: string[]
   logo?: string
   wide?: boolean
+  /** one sentence about the project, shown under its title in work lists */
+  lede?: string
+  /** bigger events get the long case-study layout (chapters built from the body copy) */
+  caseStudy?: boolean
+  /** extras for the long layout: key numbers and the two photos beside "the moment" */
+  story?: WorkStory
   /** display label; defaults to the label of practices[0] */
   format?: string
+}
+
+export interface WorkStory {
+  stats?: Array<{ n: string; label: string }>
+  momentImages?: string[]
 }
 
 export interface ServiceMode {

@@ -73,11 +73,6 @@
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
-.trust-row [data-tier='lead'] { --mark-width: 176px; --mark-height: 52px; }
-.trust-row [data-tier='featured'] { --mark-width: 148px; --mark-height: 44px; }
-.trust-row [data-partner='ZEB'] { --mark-height: 42px; }
-.trust-row [data-partner='KBC'] { --mark-height: 58px; }
-.trust-row [data-partner='MOTELX'] { --mark-height: 52px; }
 .trust-row [data-partner='Screenix'] img { filter: none; }
 @media (max-width: 900px) {
   .trust-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -85,3 +80,33 @@
 @media (max-width: 560px) {
   .trust-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Logo wall: every logo sized to the same visual weight (equal ink area, nudged for
+   how solid the mark is), so no client reads louder than another. Generated from the
+   logo files; re-run the sizing if a logo file changes. */
+.trust-mark img { width: calc(var(--logo-w, 120px) * var(--logo-scale, 1)); max-width: 100%; max-height: none; height: auto; }
+@media (max-width: 760px) { .trust-mark { --logo-scale: 0.72; } }
+.trust-row [data-partner="Alan Watts Organization"] { --logo-w: 156px; }
+.trust-row [data-partner="KBC"] { --logo-w: 77px; }
+.trust-row [data-partner="ZEB"] { --logo-w: 107px; }
+.trust-row [data-partner="Standvirtual"] { --logo-w: 151px; }
+.trust-row [data-partner="Texas Eclipse"] { --logo-w: 150px; }
+.trust-row [data-partner="Snackshop"] { --logo-w: 150px; }
+.trust-row [data-partner="MOTELX"] { --logo-w: 56px; }
+.trust-row [data-partner="NFC"] { --logo-w: 110px; }
+.trust-row [data-partner="BioXYZ"] { --logo-w: 113px; }
+.trust-row [data-partner="Hulaween"] { --logo-w: 151px; }
+.trust-row [data-partner="Viva El Gonzo"] { --logo-w: 87px; }
+.trust-row [data-partner="YARD"] { --logo-w: 130px; }
+.trust-row [data-partner="Screenix"] { --logo-w: 138px; }
+.trust-row [data-partner="Samsung"] { --logo-w: 150px; }
+.trust-row [data-partner="Lisbon Insiders"] { --logo-w: 114px; }
+.trust-row [data-partner="Wines From Another World"] { --logo-w: 78px; }
+.trust-row [data-partner="Vagabond"] { --logo-w: 132px; }
+.trust-row [data-partner="Rare Effect"] { --logo-w: 125px; }
+.trust-row [data-partner="Portugal Tech Week"] { --logo-w: 85px; }
+.trust-row [data-partner="Studio 54b"] { --logo-w: 66px; }
+.trust-row [data-partner="Barbara Veiga"] { --logo-w: 133px; }
+.trust-row [data-partner="Oddsgate"] { --logo-w: 150px; }
+.trust-row [data-partner="Synesthesia"] { --logo-w: 45px; }
+.trust-row [data-partner="Tkeshii"] { --logo-w: 149px; }

@@ -23,11 +23,12 @@
 /* h1 keeps the UA bold like the prototype */
 .head {
   font-family: var(--font-display);
-  font-size: clamp(52px, 7.4vw, 124px);
-  line-height: 0.92;
+  font-size: var(--t-display-l);
+  line-height: var(--lh-display);
   letter-spacing: 0;
   text-transform: uppercase;
   color: var(--paper);
+  font-weight: 400;
 }
 
 .head em {
@@ -45,14 +46,18 @@
   margin: calc(52 * var(--px)) 0 0;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(18 * var(--px));
-  line-height: 1.65;
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
   color: var(--ink-10);
+  letter-spacing: 0;
 }
 
 .lead b {
-  font-weight: 700;
+  font-weight: 300;
   color: var(--paper);
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: 0;
 }
 
 .stats {
@@ -64,18 +69,23 @@
 
 .fig {
   font-family: var(--font-display);
-  font-size: clamp(40px, 4vw, 64px);
-  line-height: 1;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .cap {
   margin-top: calc(12 * var(--px));
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.2em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .practice {
@@ -97,26 +107,32 @@
 
 .n {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   color: var(--signal);
+  line-height: var(--lh-mono);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .t {
   font-family: var(--font-display);
-  font-size: calc(27 * var(--px));
-  line-height: 1;
+  font-size: var(--t-display-s);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .d {
   margin-top: calc(11 * var(--px));
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(15 * var(--px));
-  line-height: 1.5;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--ink-30);
+  letter-spacing: 0;
 }
 
 .makers {
@@ -148,9 +164,12 @@
 
 .mn {
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .shot {
@@ -162,9 +181,12 @@
   background: var(--ink-90);
   border: 1px solid var(--line-row);
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.1em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .shot img {
@@ -176,27 +198,35 @@
 
 .name {
   font-family: var(--font-body);
-  font-weight: 400;
-  font-size: calc(20 * var(--px));
+  font-weight: 300;
+  font-size: var(--t-lead);
   color: var(--paper);
+  line-height: var(--lh-lead);
+  letter-spacing: 0;
 }
 
 .role {
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-align: right;
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .ar {
   font-family: var(--font-mono);
-  font-size: calc(14 * var(--px));
+  font-size: var(--t-label);
   color: var(--ink-50);
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.25s ease, transform 0.25s ease;
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-label);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .maker:hover .ar,
@@ -208,26 +238,29 @@
 
 .rna {
   padding: calc(30 * var(--px)) calc(32 * var(--px)) calc(26 * var(--px));
-  border: 1px solid var(--signal);
+  border: 1px solid var(--c-line-strong);
   background: var(--signal-faint);
 }
 
 .rnaLab {
   margin-bottom: calc(20 * var(--px));
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.2em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--signal);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .rna p {
   margin: 0 0 calc(22 * var(--px));
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(17 * var(--px));
-  line-height: 1.6;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--paper);
+  letter-spacing: 0;
 }
 
 .rna a {
@@ -242,9 +275,11 @@
 
 .link {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.2em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 @media (max-width: 1040px) {
@@ -286,3 +321,37 @@
 }
 
 @media (max-width: 700px) { .colophon { padding-top: 40px; } }
+
+/* ---------- team first ---------- */
+.team { padding: 64px var(--side-pad) calc(96 * var(--px)); background: var(--ink); }
+.teamHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(56 * var(--px)); align-items: end; margin-bottom: calc(64 * var(--px)); }
+.teamHead .lab { grid-column: 1 / -1; }
+.teamHead .head { margin: 0; }
+.teamLead { margin: 0; max-width: 52ch; font-family: var(--font-body); font-weight: 300; font-size: var(--t-lead); line-height: var(--lh-lead); color: #aaa; }
+.roster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(40 * var(--px)) calc(20 * var(--px)); margin: 0; padding: 0; list-style: none; }
+.card { min-width: 0; }
+.cardLink { display: block; color: inherit; text-decoration: none; }
+.portrait { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #1e1e1e; border-radius: 4px; }
+.portrait img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 35%; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.cardLink:hover .portrait img, .cardLink:focus-visible .portrait img { transform: scale(1.03); }
+.initials { display: grid; place-items: center; height: 100%; font-family: var(--font-display); font-size: 64px; color: #efefef; }
+.num { position: absolute; left: 14px; top: 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; color: #efefef; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.cardName { margin: 14px 0 4px; font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.1; text-transform: uppercase; color: #efefef; }
+.cardRole { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #aaa; }
+.cardLinks { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; }
+.cardLinks a { font-family: var(--font-body); font-weight: 300; font-size: 14px; color: #efefef; text-decoration: none; border-bottom: 1px solid #404040; }
+.cardLinks a:hover { border-color: #efefef; }
+/* the six portraits sit in one row on a computer, three per row on iPad, two on a phone */
+@media (max-width: 1200px) { .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
+@media (max-width: 1040px) {
+  .teamHead { grid-template-columns: 1fr; row-gap: 24px; }
+}
+@media (max-width: 700px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .team { padding-top: 40px; }
+  .roster { gap: 36px 14px; }
+  .cardName { font-size: 20px; }
+  .cardRole { font-size: 11px; }
+  .cardLinks a { font-size: 13px; }
+}
+.colophon { border-top: 1px solid var(--line-row); padding-top: calc(80 * var(--px)); }

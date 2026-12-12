@@ -10,18 +10,22 @@
 
 .lab {
   font-family: var(--font-mono);
-  font-size: calc(12 * var(--px));
-  letter-spacing: 0.22em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(56px, 9vw, 140px);
-  line-height: 0.95;
+  font-size: var(--t-display-xl);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .title em {
@@ -34,7 +38,8 @@
   max-width: 44ch;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: calc(18 * var(--px));
-  line-height: 1.6;
+  font-size: var(--t-lead);
+  line-height: var(--lh-lead);
   color: var(--ink-30);
+  letter-spacing: 0;
 }

@@ -5,7 +5,7 @@
 }
 .archive-slides { container-type: inline-size; }
 .archive-slides-stage {
-  border-radius: 6px;
+  border-radius: 0;
   overflow: clip;
   background: var(--ink);
 }
@@ -16,7 +16,7 @@
   flex-direction: column;
   min-height: clamp(260px, 49cqi, 560px);
   padding: clamp(16px, 4cqi, 52px);
-  color: #efe5d3;
+  color: var(--c-text-1);
 }
 .archive-slide[hidden], .archive-slide-controls[hidden] { display: none; }
 .archive-slide-portraits, .archive-slide-backgrounds, .archive-slide::before {
@@ -44,14 +44,18 @@
 .archive-slide .archive-slide-title {
   margin: 0;
   color: inherit;
-  font: clamp(28px, 7cqi, 92px)/1 var(--display);
+  font-family: var(--display);
   text-transform: uppercase;
+  font-size: var(--t-display-l);
+  line-height: var(--lh-display);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 .archive-slide blockquote {
   margin: .6em 0 .5em;
   font: italic clamp(18px, 3.25cqi, 46px)/1.18 Archive Newsreader, Georgia, serif;
 }
-.archive-slide .archive-slide-credit { margin: 0; color: inherit; font: clamp(10px, 1.05cqi, 13px)/1.45 var(--mono); }
+.archive-slide .archive-slide-credit { margin: 0; color: inherit; font-family: var(--mono); font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }
 .archive-slide-together { justify-content: space-between; gap: clamp(14px, 2.5cqi, 30px); }
 .archive-slide-together::before { background: linear-gradient(180deg, #110d0bbd, #110d0bec); }
 .archive-slide-together blockquote { margin: 0; text-align: center; }
@@ -101,13 +105,12 @@
   margin: 10px auto 0;
 }
 .archive-slide-controls button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
+  width: var(--s-icon);
+  height: var(--s-icon);
+  border: 1px solid var(--c-line-strong);
   border-radius: 50%;
   background: transparent;
   color: var(--paper);
-  font: 19px/1 var(--mono);
 }
 .archive-slide-controls button:hover { border-color: var(--signal); }
-.archive-slide-status { text-align: center; color: var(--dim); font: 12px/1.4 var(--mono); }
+.archive-slide-status { text-align: center; color: var(--dim); font-family: var(--mono); font-size: var(--t-label); line-height: var(--lh-mono); letter-spacing: var(--ls-label); font-weight: 400; text-transform: uppercase; }

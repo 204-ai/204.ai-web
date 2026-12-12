@@ -226,6 +226,14 @@ describe('V22 media audit', () => {
     expect(mediaBase('a-abc123-p-800.webp')).toBe('a-abc123')
   })
 
+  it('checks hashed clip and still names passed to the service media helper', () => {
+    const result = fixture({ 'booth-abc123.webp': 10 }, {
+      'src/card.tsx': "const shots = ['booth-abc123.webp']; const video = media('clip-123abc.mp4')",
+    }, { local: {} })
+    expect(result.orphans).toEqual([])
+    expect(result.missing).toEqual(['clip-123abc.mp4'])
+  })
+
   it('applies the gallery base cap from manifest roles, and passes a clean tree', () => {
     const files = { 'a-abc123.webp': 10, 'logo.webp': 10, 'logo-p-800.jpg': 10, 'big.mp4': 10 }
     const manifest = { local: { 'media-src/p/g.jpg': { role: 'gallery', path: '/media/g.webp' } } }

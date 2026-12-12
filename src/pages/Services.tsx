@@ -22,12 +22,12 @@ export function Services() {
         return <section key={family.pillar} id={`${family.pillar}-services`} className={styles.family}>
           <div className={styles.intro}>
             <a href={base + family.route}><img src={image} {...imgDims(family.image)} alt="" loading="lazy" /></a>
-            <h2>{family.title}</h2><p>{family.line}</p><a className={styles.chapterLink} href={base + family.route}>Explore {family.pillar === 'content' ? 'Productions' : 'Experiences'} ↗</a>
+            <h2>{family.title}</h2><p>{family.line}</p><a className={styles.chapterLink} href={base + family.route}>Explore {family.pillar === 'content' ? 'Productions' : 'Experiences'} →</a>
           </div>
-          <div className={styles.list}>{CONTENT.pillars[family.pillar].map(service => <Link className={styles.service} key={service.id} to={servicePath(service)}><div><h3>{service.label}</h3><p>{service.desc.replace(/\n/g, ' ')}</p></div><span aria-hidden="true">↗</span></Link>)}</div>
+          <div className={styles.list}>{CONTENT.pillars[family.pillar].map(service => <Link className={styles.service} key={service.id} to={servicePath(service)}><div><h3>{service.label}</h3><p>{service.desc.replace(/\n/g, ' ')}</p></div><span aria-hidden="true">→</span></Link>)}</div>
         </section>
       })}
-      <section className={styles.closer}><h2>Let’s shape your project.</h2><Link to="/contact">Start a collaboration ↗</Link></section>
+      <section className={styles.closer}><h2>Let’s shape your project.</h2><Link to="/contact">Start a collaboration →</Link></section>
     </div>
   </div>
 }

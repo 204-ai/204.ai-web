@@ -9,6 +9,11 @@ const files=walk(dist).filter(f=>f.endsWith('.html')||f.includes(`/assets/site-$
 for(const file of files){
  const text=readFileSync(file,'utf8')
  if(/\/Users\/|127\.0\.0\.1|localhost/.test(text))errors.push(`Local path in ${file}`)
+ if(file.endsWith('.html') && !/http-equiv=["']refresh["']/i.test(text)){
+  const scripts=[...text.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match=>match[1])
+  if(scripts.filter(src=>src===base+'analytics-consent.js').length!==1)errors.push(`Missing or duplicate analytics consent loader in ${file}`)
+  if(/<[^>]+(?:src|href)=["'](?:https?:)?\/\/(?:[\w.-]+\.)?(?:googletagmanager|google-analytics)\.com(?:[/"'])/i.test(text))errors.push(`Google Analytics resource before consent in ${file}`)
+ }
  const refs=[...text.matchAll(/(?:["'`])((?:\/|\.\.?\/)[^"'`\s<>]+\.(?:js|css|json|svg|webp|png|jpe?g|woff2?|mp4|vtt|html))(?:[?#][^"'`\s<>]*)?["'`]/g)].map(m=>m[1])
  if(file.endsWith('.css'))refs.push(...[...text.matchAll(/url\((?!["'])([^)]+)\)/g)].map(m=>m[1]))
  for(const ref of refs){
@@ -25,28 +30,27 @@ for(const page of ['productions','experiences','services']){
  if((html.match(/<h1[ >]/g)||[]).length!==1)errors.push(`Expected one page heading: ${page}`)
 }
 const services=readFileSync(join(dist,'services/index.html'),'utf8')
-if(!/<h3 id="featured-technology-title">[^]*?Art &amp; Tech\.[^]*?<\/h3>/.test(home))errors.push('Missing Art & Tech homepage panel')
+if(!/<h2 id="hv-art-title"[^>]*>Art &amp; Tech<\/h2>/.test(home))errors.push('Missing Art & Tech homepage panel')
 for(const id of ['studio-artworks','technology','services','content-services','interactive-services']){
  if(!services.includes(`id="${id}"`))errors.push(`Missing Art & Tech section ${id}`)
 }
 if((services.match(/class="capability"/g)||[]).length!==4)errors.push('Expected four workflow examples')
 if(services.includes('prompin-walkthrough'))errors.push('Prompin walkthrough is still on Services')
 for(const id of ['production-showreel','magic-mirror','dome-player','featured-screen'])if(home.includes(`id="${id}"`))errors.push(`Homepage still contains full chapter ${id}`)
-const productions=readFileSync(join(dist,'productions/index.html'),'utf8'),experiences=readFileSync(join(dist,'experiences/index.html'),'utf8')
-for(const id of ['production-showreel','alan-watts','working-title','dimination','dunbrae-making-of'])if(!productions.includes(`id="${id}"`))errors.push(`Missing production content ${id}`)
+const productions=readFileSync(join(dist,'productions/classic/index.html'),'utf8'),experiences=readFileSync(join(dist,'experiences/classic/index.html'),'utf8')
+for(const id of ['production-showreel','alan-watts','working-title','dimination'])if(!productions.includes(`id="${id}"`))errors.push(`Missing production content ${id}`)
 for(const id of ['magic-mirror','magic-booth','immersive-dome','texas-eclipse-reel'])if(!experiences.includes(`id="${id}"`))errors.push(`Missing experience content ${id}`)
 if(!productions.includes('September 2026'))errors.push('Missing September reel')
-if(!productions.includes('1 of 4: A family of Dimi'))errors.push('Family carousel must start first')
 const alanWatts=readFileSync(join(dist,'work/alan-watts/index.html'),'utf8')
 if(!productions.includes(`href="${base}work/alan-watts/"`))errors.push('Missing Alan Watts collaboration link')
-for(const [page,html] of [['Productions',productions],['Alan Watts',alanWatts]]){
+for(const [page,html] of [['Alan Watts',alanWatts]]){
  if(!html.includes('id="featured-screen"')||(html.match(/data-piece="/g)||[]).length!==4)errors.push(`Missing Alan Watts film selector on ${page}`)
 }
 const archives=readFileSync(join(dist,'archives/index.html'),'utf8')
 for(const id of ['archive-analysis','archive-preservation','archive-activation','archive-pilot'])if(!archives.includes(`id="${id}"`))errors.push(`Missing archive section ${id}`)
 if(!archives.includes('class="site-header"')||!archives.includes('class="site-footer"'))errors.push('Missing common archive shell')
 if(!archives.includes('with advisory from 204.ai'))errors.push('Missing Coilendar attribution')
-if(!existsSync(join(dist,'app-shell.html')))errors.push('Missing route fallback')
+if(!existsSync(join(dist,'404.html')))errors.push('Missing 404 page')
 const videos=walk(join(dist,'media/site'))
 for(const f of videos)if(statSync(f).size>10*1024*1024)errors.push(`Oversized chapter video: ${f}`)
 if(release.bytes>256*1024*1024)errors.push('Release over budget')

@@ -9,20 +9,24 @@
 
 .head h1 {
   font-family: var(--font-display);
-  font-size: clamp(48px, 7vw, 112px);
-  line-height: 0.95;
+  font-size: var(--t-display-l);
+  line-height: var(--lh-display);
   text-transform: uppercase;
   color: var(--paper);
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .meta {
   justify-self: end;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: calc(13 * var(--px));
-  line-height: 1.6;
-  letter-spacing: 0.04em;
+  font-size: var(--t-label);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-label);
   color: var(--mono-label);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .text {
@@ -32,9 +36,12 @@
 
 /* late prototype override (styles.css last line) */
 .hint {
-  font-size: calc(15 * var(--px));
-  letter-spacing: 0.16em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   color: var(--paper);
+  line-height: var(--lh-mono);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 .lead {

@@ -28,10 +28,12 @@
 .line span {
   font-family: var(--font-display);
   text-transform: uppercase;
-  font-size: calc(64 * var(--px));
-  line-height: 1;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
   color: var(--paper);
   white-space: nowrap;
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .fg {
@@ -45,10 +47,12 @@
 
 .lab {
   font-family: var(--font-mono);
-  font-size: calc(11 * var(--px));
-  letter-spacing: 0.22em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--mono-label);
+  line-height: var(--lh-mono);
+  font-weight: 400;
 }
 
 /* h2 keeps the UA bold like the prototype (Anton SC renders it synthetically) */
@@ -56,6 +60,8 @@
   font-family: var(--font-display);
   text-transform: uppercase;
   color: var(--paper);
-  font-size: clamp(38px, 5.4vw, 84px);
-  line-height: 0.98;
+  font-size: var(--t-display-m);
+  line-height: var(--lh-display);
+  letter-spacing: 0;
+  font-weight: 400;
 }

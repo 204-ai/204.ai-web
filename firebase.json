@@ -14,80 +14,84 @@
     ],
     "redirects": [
       {
+        "regex": "^/experiences/magic-booth/?$",
+        "destination": "/services/magic-booth/",
+        "type": 301
+      },
+      {
+        "regex": "^/experiences/magic-mirror/?$",
+        "destination": "/services/magic-mirror/",
+        "type": 301
+      },
+      {
         "regex": "^/sentient-space/?$",
-        "destination": "/sentient-studio",
+        "destination": "/sentient-studio/",
         "type": 301
       },
       {
         "regex": "^/sentient-space/presentation/?$",
-        "destination": "/sentient-studio/presentation",
+        "destination": "/sentient-studio/presentation/",
         "type": 301
       },
       {
         "regex": "^/services/ai-photo-booth/?$",
-        "destination": "/services/magic-booth",
+        "destination": "/services/magic-booth/",
         "type": 301
       },
       {
         "regex": "^/services/archival-preservation/?$",
-        "destination": "/archives",
+        "destination": "/archives/",
         "type": 301
       },
       {
         "regex": "^/services/artistic-style-film/?$",
-        "destination": "/services/animation-film",
+        "destination": "/services/animation-film/",
         "type": 301
       },
       {
         "regex": "^/services/branded-work-campaigns/?$",
-        "destination": "/services/branded-campaigns",
+        "destination": "/services/branded-campaigns/",
         "type": 301
       },
       {
         "regex": "^/services/digital-archival-preservation/?$",
-        "destination": "/archives",
+        "destination": "/archives/",
         "type": 301
       },
       {
         "regex": "^/services/immersive-mapping/?$",
-        "destination": "/services/vfx-mapping",
+        "destination": "/services/vfx-mapping/",
         "type": 301
       },
       {
         "regex": "^/services/magic-photo-booth/?$",
-        "destination": "/services/magic-booth",
+        "destination": "/services/magic-booth/",
         "type": 301
       },
       {
         "regex": "^/technology/?$",
-        "destination": "/services",
+        "destination": "/services/",
         "type": 301
       },
       {
         "regex": "^/work/bioxyz-coin-launch/?$",
-        "destination": "/work/bioxyz",
+        "destination": "/work/bioxyz/",
         "type": 301
       },
       {
         "regex": "^/work/viva-el-gonzo/?$",
-        "destination": "/work",
+        "destination": "/work/",
         "type": 301
       },
       {
         "regex": "^/work/wines-around-the-world/?$",
-        "destination": "/work/wines-from-another-world",
+        "destination": "/work/wines-from-another-world/",
         "type": 301
       },
       {
         "regex": "^/work/zuzalu-grimes/?$",
-        "destination": "/work",
+        "destination": "/work/",
         "type": 301
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/app-shell.html"
       }
     ],
     "headers": [

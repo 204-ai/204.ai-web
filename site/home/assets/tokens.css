@@ -1,0 +1,77 @@
+/* 204 design tokens — the one source for type, colour and shape on every page.
+   React pages import this from src/styles/global.css; the hand-built pages import it
+   from site-shell.css (and studio.css). Change a value here and it changes everywhere.
+
+   Type: Anton SC for display, Poppins for reading, Cutive Mono for labels.
+   Colour: a monochrome UI; colour comes from the work (photos, films).
+   Shape: controls are pills or circles; photos and video have square corners. */
+:root {
+  /* typefaces */
+  --font-display: 'Anton SC', 'Anton', Impact, sans-serif;
+  --font-body: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cutive Mono', 'Courier New', monospace;
+
+  /* display · Anton SC 400 · uppercase · tracking 0 · line-height 0.9 */
+  --t-display-xl: clamp(64px, 11.11vw, 160px); /* hero only */
+  --t-display-l: clamp(48px, 7.78vw, 112px); /* page titles */
+  --t-display-m: clamp(36px, 4.44vw, 64px); /* section titles */
+  --t-display-s: clamp(24px, 2.22vw, 32px); /* card and project titles */
+  --t-display-xs: 20px; /* small cards, lists */
+  --lh-display: 0.9;
+
+  /* body · Poppins · sentence case · tracking 0 */
+  --t-lead: 20px; /* light 300 */
+  --lh-lead: 1.5;
+  --t-body: 15px; /* light 300 */
+  --lh-body: 1.7;
+  --t-small: 13px; /* regular 400 */
+  --lh-small: 1.6;
+
+  /* mono · Cutive Mono 400 · always capitals · never bold */
+  --t-label: 11px; /* uppercase */
+  --t-meta: 11px; /* retired: mono is always capitals, so meta = label */
+  --t-micro: 10px; /* uppercase */
+  --t-button: 13px; /* uppercase */
+  --ls-label: 0.14em;
+  --ls-button: 0.08em;
+  --lh-mono: 1.4;
+  --lh-meta: 1.4;
+
+  /* colour */
+  --c-black: #000000; /* full-bleed media, video stage */
+  --c-bg: #151515; /* every page */
+  --c-card: #1e1e1e; /* raised blocks, panels */
+  --c-paper: #efefef; /* primary button, light card */
+  --c-line: #2a2a2a; /* dividers, card edges */
+  --c-line-strong: #404040; /* chips, icon buttons */
+  --c-text-1: #efefef; /* headlines, labels */
+  --c-text-2: #aaaaaa; /* body copy */
+  --c-text-3: #a3a3a3; /* captions, meta */
+  --c-on-paper: #151515; /* text on #efefef */
+
+  /* shape */
+  --r-pill: 999px; /* buttons, chips */
+  --h-button: 48px;
+  --h-chip: 32px;
+  --s-icon: 44px;
+}
+
+/* The label style always wins over generic paragraph rules (".page p { … }"),
+   so an element marked .label is a label wherever it sits. */
+.label.label {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-label);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Every pill button centres its label, both ways, on every page */
+html body :is(.pill, .pill-secondary, .play:not(.video-surface-toggle), .dome-enter, .texas-start, .source-play, .mirror-guide-motion, .room-tabs button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}

@@ -36,7 +36,25 @@
       "/media/mx-10-e35104.webp",
       "/media/mx-11-d37fdc.webp"
     ],
-    "logo": "/media/logo-motelx-7c1cb2.webp"
+    "logo": "/media/logo-motelx-7c1cb2.webp",
+    "lede": "Horror-festival guests became characters in a scary film and took the poster home.",
+    "story": {
+      "stats": [
+        {
+          "n": "140+",
+          "label": "Photos taken"
+        },
+        {
+          "n": "60+",
+          "label": "Portraits printed"
+        }
+      ],
+      "momentImages": [
+        "/media/mx-09-52b137.webp",
+        "/media/mx-02-470c9c.webp"
+      ]
+    },
+    "caseStudy": true
   },
   {
     "title": "Delulu",
@@ -110,7 +128,9 @@
       "/media/del-11-d0239e.webp",
       "/media/del-12-6fa83f.webp"
     ],
-    "wide": true
+    "wide": true,
+    "lede": "Painter Sofie Heyman took to the aerial silks and painted while flying, for the very first time.",
+    "caseStudy": true
   },
   {
     "title": "Stand Virtual",
@@ -148,7 +168,9 @@
       "/media/sv-11-6bf505.webp",
       "/media/sv-12-b316fb.webp"
     ],
-    "logo": "/media/logo-standvirtual-clean-cd3dc8.webp"
+    "logo": "/media/logo-standvirtual-clean-cd3dc8.webp",
+    "lede": "An opening film racing cars from every era through Lisbon, plus a booth that put you in the driver’s seat.",
+    "caseStudy": true
   },
   {
     "title": "M. K. Čiurlionis — Trail of Angels",
@@ -182,7 +204,8 @@
       "/media/ciur-10-142998.webp",
       "/media/ciur-11-586079.webp"
     ],
-    "wide": true
+    "wide": true,
+    "lede": "A dreamlike journey through the painted worlds of Lithuania’s great Symbolist, M. K. Čiurlionis."
   },
   {
     "title": "NFC",
@@ -219,7 +242,9 @@
       "/media/nfc-13-2e14ef.webp",
       "/media/nfc-14-a8eadf.webp"
     ],
-    "logo": "/media/logo-nfc-602094.webp"
+    "logo": "/media/logo-nfc-602094.webp",
+    "lede": "We turned the Unicorn Factory basement into a sensory world of AI, sound and digital art.",
+    "caseStudy": true
   },
   {
     "title": "Clarissa",
@@ -249,7 +274,8 @@
       "/media/cla-03-0f24c1.webp",
       "/media/cla-04-bbf8c5.webp",
       "/media/cla-05-7b8391.webp"
-    ]
+    ],
+    "lede": "Nickelodeon’s Clarissa is back, now explaining it all in a two-way conversation."
   },
   {
     "title": "Burst_",
@@ -275,7 +301,8 @@
       "/media/burst-06-8cede3.webp",
       "/media/burst-07-7e6a2e.webp",
       "/media/burst-08-ee999e.webp"
-    ]
+    ],
+    "lede": "Museum visitors wrote their own prompts and watched them appear in Burst_’s signature style."
   },
   {
     "title": "Alan Watts",
@@ -313,7 +340,8 @@
         "role": "Artist",
         "handle": "@JasBlack"
       }
-    ]
+    ],
+    "lede": "Archival talks by philosopher Alan Watts, restored and reimagined as animated films."
   },
   {
     "title": "Tkeshii",
@@ -341,7 +369,8 @@
       "/media/tke-05-fc32f0.webp",
       "/media/tke-06-5f8c13.webp"
     ],
-    "logo": "/media/logo-tkeshii-b0be0f.webp"
+    "logo": "/media/logo-tkeshii-b0be0f.webp",
+    "lede": "Real-time visuals that followed a rock band’s every move, made live with our Liminal Lens."
   },
   {
     "title": "Portugal Tech Week",
@@ -373,7 +402,9 @@
       "/media/ptw-08-030512.webp",
       "/media/ptw-09-8490a3.webp"
     ],
-    "logo": "/media/logo-techweek-9b34b3.webp"
+    "logo": "/media/logo-techweek-9b34b3.webp",
+    "lede": "Installations exploring how human expression and intelligent systems shape each other.",
+    "caseStudy": true
   },
   {
     "title": "Surrender to Nature",
@@ -397,7 +428,7 @@
     ],
     "collab": {
       "label": "Artist collaboration",
-      "name": "Barbara Viega"
+      "name": "Barbara Veiga"
     },
     "youtube": [
       "bLpDzI_2-_E"
@@ -411,7 +442,8 @@
       "/media/stn-06-b188d9.webp",
       "/media/stn-07-200524.webp"
     ],
-    "logo": "/media/logo-barbara-7cb5c2.webp"
+    "logo": "/media/logo-barbara-7cb5c2.webp",
+    "lede": "A short film blending AI and real footage to follow Barbara Veiga through the four elements."
   },
   {
     "title": "KBC",
@@ -432,7 +464,8 @@
     "collab": {
       "label": "Partnered with",
       "name": "Screenix"
-    }
+    },
+    "lede": "Employees met their alternative selves in custom portraits and a mirror game about innovation."
   },
   {
     "title": "Zeb",
@@ -473,7 +506,8 @@
     "collab": {
       "label": "Partnered with",
       "name": "Screenix"
-    }
+    },
+    "lede": "Monthly fashion shoots for Zeb’s Shop the Look: real clothing, generative photoshoots."
   },
   {
     "title": "Sensoria",
@@ -508,7 +542,9 @@
       "/media/sen-3-193434.webp",
       "/media/sen-4-507548.webp"
     ],
-    "wide": true
+    "wide": true,
+    "lede": "A week of daily installations in northern Portugal, including a live visual set with Reggie Watts.",
+    "caseStudy": true
   },
   {
     "title": "Talent in Limbo",
@@ -538,7 +574,8 @@
       "/media/til-4-885ee3.webp",
       "/media/til-5-97ab6c.webp",
       "/media/til-6-e80055.webp"
-    ]
+    ],
+    "lede": "A surreal afterlife talent show where the dead return for one final performance."
   },
   {
     "title": "1N — EEG Mirror",
@@ -563,7 +600,8 @@
       "/media/eeg-02-350f1f.webp",
       "/media/eeg-03-1004e0.webp",
       "/media/eeg-04-542161.webp"
-    ]
+    ],
+    "lede": "A mirror that turns your brain activity into a living, changing artwork."
   },
   {
     "title": "Thorneshade",
@@ -589,7 +627,8 @@
       "/media/thn-04-0163cb.webp",
       "/media/thn-05-73d430.webp",
       "/media/thn-06-f3ceb7.webp"
-    ]
+    ],
+    "lede": "A rave-and-roses ad film for an imagined sunglasses brand."
   },
   {
     "title": "RUBr",
@@ -616,7 +655,8 @@
       "/media/rub-04-f0af76.webp",
       "/media/rub-05-93c24d.webp",
       "/media/rub-06-304eab.webp"
-    ]
+    ],
+    "lede": "A whole condom brand, from wrappers to campaign, built from scratch with a wink."
   },
   {
     "title": "Rare Effect",
@@ -647,7 +687,8 @@
       "/media/rare-04-dbee95.webp",
       "/media/rare-06-e04372.webp"
     ],
-    "logo": "/media/logo-rareeffect-9afc9d.webp"
+    "logo": "/media/logo-rareeffect-9afc9d.webp",
+    "lede": "Vines, analog TVs and VHS tapes: touch a tape and the visuals transform around you."
   },
   {
     "title": "Hulaween",
@@ -670,7 +711,8 @@
       "/media/hul-03-aa4dc8.webp",
       "/media/hul-04-774ef4.webp"
     ],
-    "logo": "/media/logo-hula-2a4079.webp"
+    "logo": "/media/logo-hula-2a4079.webp",
+    "lede": "The Spirit Mirror turned Hulaween guests into the ghosts said to haunt Spirit Lake."
   },
   {
     "title": "Vagabond",
@@ -700,7 +742,9 @@
       "/media/vag-08-59e339.webp",
       "/media/vag-09-bf4d03.webp"
     ],
-    "logo": "/media/logo-vagabond-c6eb7f.webp"
+    "logo": "/media/logo-vagabond-c6eb7f.webp",
+    "lede": "Touch the plants and puppet the creatures that bloom across the ceiling above you.",
+    "caseStudy": true
   },
   {
     "title": "Oddsgate",
@@ -712,7 +756,9 @@
     "note": "Gate to 2050",
     "media": {
       "still": "/media/w-oddsgate-90db5e.webp",
-      "video": { "mp4": "/media/sd-custom-1-aeb70c.mp4" }
+      "video": {
+        "mp4": "/media/sd-custom-1-aeb70c.mp4"
+      }
     },
     "date": "24–26.09.2024",
     "place": "SBC Summit · Feira Internacional de Lisboa",
@@ -734,7 +780,8 @@
     "collab": {
       "label": "Partnered with",
       "name": "MuLabs"
-    }
+    },
+    "lede": "A conference booth that sent each guest into their own version of the year 2050."
   },
   {
     "title": "Studio 54b",
@@ -762,7 +809,8 @@
       "/media/s54-05-16334e.webp",
       "/media/s54-06-9bbc80.webp"
     ],
-    "logo": "/media/logo-studio54b-91fb67.webp"
+    "logo": "/media/logo-studio54b-91fb67.webp",
+    "lede": "A night where musicians, dancers, live painters and AI art all came together."
   },
   {
     "title": "Synesthesia",
@@ -811,7 +859,9 @@
       "/media/syn-25-2cdadb.webp",
       "/media/syn-26-d3f229.webp"
     ],
-    "logo": "/media/logo-synesthesia-bbad13.webp"
+    "logo": "/media/logo-synesthesia-bbad13.webp",
+    "lede": "Enter the Coven: a festival corner of interactive mirrors, visuals and sound.",
+    "caseStudy": true
   },
   {
     "title": "Yard × Scenarios",
@@ -844,7 +894,8 @@
     "collab": {
       "label": "Partnered with",
       "name": "MuLabs"
-    }
+    },
+    "lede": "Azulejo-inspired visuals mapped across a building, for the DJ to play in and the crowd to move to."
   },
   {
     "title": "Texas Eclipse",
@@ -877,7 +928,9 @@
       "/media/tx-08-8045dd.webp",
       "/media/tx-09-42914b.webp"
     ],
-    "logo": "/media/logo-eclipse-0cccb8.webp"
+    "logo": "/media/logo-eclipse-0cccb8.webp",
+    "lede": "Huge dome visuals with artist Android Jones, under a total solar eclipse.",
+    "caseStudy": true
   },
   {
     "title": "Lisbon Insiders",
@@ -918,7 +971,9 @@
       "/media/li-10-72c0b6.webp",
       "/media/li-11-8ae67f.webp"
     ],
-    "logo": "/media/logo-lisbon-faf67c.webp"
+    "logo": "/media/logo-lisbon-faf67c.webp",
+    "lede": "All the on-stage visuals for the Lisbon Insiders Awards, plus a live performance by Sofie Heyman.",
+    "caseStudy": true
   },
   {
     "title": "Yard Episode",
@@ -956,7 +1011,9 @@
     "collab": {
       "label": "Partnered with",
       "name": "MuLabs"
-    }
+    },
+    "lede": "Projection mapping that turned Portugal’s cliffs into a jungle beach party.",
+    "caseStudy": true
   },
   {
     "title": "Vibra",
@@ -986,7 +1043,9 @@
       "/media/vib-09-da8bef.webp",
       "/media/vib-10-0231ec.webp",
       "/media/vib-11-ceb629.webp"
-    ]
+    ],
+    "lede": "Ghostly reflections on suspended tulle, welcoming guests into a warehouse of art and sound.",
+    "caseStudy": true
   },
   {
     "title": "Breast Cancer Awareness",
@@ -1012,7 +1071,8 @@
       "/media/bc-04-61101f.webp",
       "/media/bc-05-a7d6e8.webp",
       "/media/bc-06-c6835d.webp"
-    ]
+    ],
+    "lede": "A visual poem of strength and metamorphosis, made to raise breast cancer awareness."
   },
   {
     "title": "Popular Faces",
@@ -1046,7 +1106,8 @@
       "/media/pf-8-223b10.webp",
       "/media/pf-9-c92dc1.webp",
       "/media/pf-10-b746c1.webp"
-    ]
+    ],
+    "lede": "An animated music video from Boss Moxi’s album Egotoxin, set in the fictional Yugen City."
   },
   {
     "title": "Shower Thoughts",
@@ -1078,7 +1139,8 @@
       "/media/st-6-3c452a.webp",
       "/media/st-7-c0b41a.webp",
       "/media/st-8-9e3e9d.webp"
-    ]
+    ],
+    "lede": "A short film by our resident artist Jas Black."
   },
   {
     "title": "Remember",
@@ -1113,7 +1175,8 @@
       "/media/rem-9-6915fa.webp",
       "/media/rem-10-1d2a1c.webp",
       "/media/rem-11-23084c.webp"
-    ]
+    ],
+    "lede": "A music video for Fine, run through a video synthesiser on an analogue TV."
   },
   {
     "title": "Venom",
@@ -1139,7 +1202,8 @@
       "/media/ven-4-5606f0.webp",
       "/media/ven-5-595e52.webp",
       "/media/ven-6-e27270.webp"
-    ]
+    ],
+    "lede": "An identity film for an imagined perfume, about transformation and desire."
   },
   {
     "title": "BioXYZ",
@@ -1169,7 +1233,8 @@
       "/media/bio-5-9af628.webp",
       "/media/bio-6-e31083.webp"
     ],
-    "logo": "/media/logo-bioxyz-460ab9.webp"
+    "logo": "/media/logo-bioxyz-460ab9.webp",
+    "lede": "BioXYZ’s own character drawings, brought to life in a launch film for their new coin."
   },
   {
     "title": "Wines From Another World",
@@ -1208,7 +1273,8 @@
       "/media/win-06-a11f45.webp",
       "/media/win-07-184956.webp"
     ],
-    "logo": "/media/logo-wines-1459fc.webp"
+    "logo": "/media/logo-wines-1459fc.webp",
+    "lede": "Two interactive installations that turned a wine launch into a sensory experience."
   },
   {
     "title": "Mazarine",
@@ -1239,6 +1305,7 @@
       "/media/maz-01-48d1a7.webp",
       "/media/maz-02-d35bf2.webp"
     ],
-    "logo": "/media/logo-obscura-153846.webp"
+    "logo": "/media/logo-obscura-153846.webp",
+    "lede": "With Aurèce Vettier, we brought a classical painting to life with new animated layers."
   }
 ]

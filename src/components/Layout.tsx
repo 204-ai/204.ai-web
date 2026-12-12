@@ -1,6 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { trackPageView } from '../lib/analytics'
 import { Nav } from './Nav'
 import { Footer } from './ui/Footer'
 
@@ -10,9 +9,6 @@ export function Layout() {
   // Route change: reset scroll (SPA keeps scroll position by default).
   useEffect(() => {
     window.scrollTo(0, 0)
-    // rAF: let useHead set the route title before it's reported
-    const raf = requestAnimationFrame(() => trackPageView(window.location.pathname, document.title))
-    return () => cancelAnimationFrame(raf)
   }, [pathname])
 
   // The prototype cuts to black and fades the next page in; here the new page

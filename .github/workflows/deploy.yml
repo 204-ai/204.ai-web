@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Primary host (SPEC C13/V16): studio204-web.web.app — base /, canonical
+  # Primary host (SPEC C13/V16): 204.ai — Firebase Hosting, base /
   deploy-firebase:
     runs-on: ubuntu-latest
     steps:
@@ -34,7 +34,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_URL: https://studio204-web.web.app
           VITE_ORGANISM: off  # experiment gated until explicit go (user 2026-07-21)
           VITE_FORM_ENDPOINT: https://europe-west1-studio204-web.cloudfunctions.net/brief
           VITE_RECAPTCHA_SITE_KEY: 6LcYjl8tAAAAAKJYjGwaDw_-g7mKbDUzxqrFmsVR
@@ -62,19 +61,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # SITE_URL stays the Firebase host: the secondary GH Pages deploy
-      # canonicalizes to the primary (SPEC V16) instead of competing with it
+      # The secondary GitHub Pages build uses the same canonical URLs as 204.ai.
       - name: Build
         run: npm run build
         env:
           VITE_BASE: /204.ai-web/
-          SITE_URL: https://studio204-web.web.app
           VITE_ORGANISM: off  # experiment gated until explicit go (user 2026-07-21)
           VITE_FORM_ENDPOINT: https://europe-west1-studio204-web.cloudfunctions.net/brief
           VITE_RECAPTCHA_SITE_KEY: 6LcYjl8tAAAAAKJYjGwaDw_-g7mKbDUzxqrFmsVR
-
-      - name: SPA fallback (404.html)
-        run: cp dist/app-shell.html dist/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
