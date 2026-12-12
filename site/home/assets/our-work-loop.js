@@ -38,7 +38,7 @@
   function frame(now) {
     var dt = Math.min(64, now - last) / 1000; last = now
     var k = drag ? 1 - Math.exp(-dt * 26) : 1 - Math.exp(-dt * (started && pos < -0.5 && target === 0 && !shownOnce ? 3.2 : 7.5))
-    pos += (target - pos) * k
+    pos += (target - pos) * (reduce ? 1 : k)
     if (Math.abs(target - pos) < 0.0005) pos = target
     if (started && alpha < 1) alpha = Math.min(1, alpha + dt * 1.6)
 
@@ -59,7 +59,7 @@
     if (Math.abs(target - pos) < 0.05) shownOnce = true
 
     /* move on by itself after a few idle seconds */
-    if (started && !drag && !document.hidden && now - idleSince > AUTO) { target = Math.round(target) + 1; idleSince = now }
+    if (started && !reduce && !drag && !document.hidden && !root.matches(':focus-within') && now - idleSince > AUTO) { target = Math.round(target) + 1; idleSince = now }
     requestAnimationFrame(frame)
   }
   var shownOnce = reduce

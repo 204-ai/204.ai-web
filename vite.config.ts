@@ -33,6 +33,7 @@ function mediaDims(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
+  define: { __SITE_NOINDEX__: JSON.stringify(process.env.SITE_NOINDEX === '1') },
   plugins: [react(), mediaDims()],
   build: {
     rollupOptions: {

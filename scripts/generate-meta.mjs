@@ -2,7 +2,7 @@
 // HTML copies (dist/<route>/index.html) so social scrapers — which don't run
 // JS — get the right card for every share. Bonus: real files mean GH Pages
 // serves deep links with HTTP 200 instead of the 404 fallback.
-// Also emits sitemap.xml + a robots.txt Sitemap line when SITE_URL is set.
+// The sitemap is generated after the curated chapters replace the relevant routes.
 //
 // Reads content/*.json directly (same source the app loads through
 // src/data/studio.ts) — content edits automatically flow into the sitemap
@@ -14,6 +14,8 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildContent, describe, isV2, servicePath, validateContent } from '../src/data/content.ts'
+import { BRAND, canonicalUrl, pageTitle as t, shareImagePath, slashPath } from '../src/lib/seo.ts'
+import { escapeHtml as esc, shareTags } from './seo.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const content = (f) => JSON.parse(readFileSync(join(root, 'content', f), 'utf8'))
@@ -37,29 +39,10 @@ if (problems.length) {
 }
 const c = buildContent(docs)
 const dist = join(root, 'dist')
-// e.g. https://204-ai.github.io/204.ai-web — no trailing slash
-const SITE_URL = (process.env.SITE_URL ?? '').replace(/\/$/, '')
 // deploy base path, mirrors vite.config.ts (SPEC V16 dual deploy)
 const BASE = process.env.VITE_BASE ?? '/'
 // site-root /media/... path → base-prefixed relative URL (for preloads)
 const assetUrl = (p) => (p && p.startsWith('/media/') ? BASE + p.slice(1) : p)
-// …→ absolute URL for share cards (SITE_URL already carries the base path)
-const absUrl = (p) => (p && p.startsWith('/') && SITE_URL ? SITE_URL + p : p)
-
-/* title rule mirrors src/hooks/useHead.ts — bare page names in, brand out */
-const BRAND = '204 · NO-CONTENT'
-const HOME_TITLE = `${BRAND} — Creative technology studio`
-const t = (page) => (page ? `${page} — ${BRAND}` : HOME_TITLE)
-
-const DEFAULT_IMAGE = '/media/204white-p-800.jpg'
-
-/* WhatsApp drops og:images over ~600KB and scrapers reject webp — serve the
-   pipeline's -p-800 jpg rendition (mirror of src/hooks/useHead.ts ogImage,
-   keep both in sync). */
-function ogImage(u) {
-  if (!u || u.startsWith('data:')) return undefined // inline placeholders can't be share cards
-  return u.replace(/\.(?:png|jpe?g|webp|avif)$/i, '-p-800.jpg')
-}
 
 // LCP preloads mirror each page's hero <img> srcset/sizes exactly, or the preload stops
 // matching the picked source and double-downloads (or 404s on a rendition the role lacks)
@@ -79,26 +62,24 @@ const routes = [
     path: `/work/${w.slug}`,
     title: t(`${w.title} · Work`),
     desc: describe.case(w),
-    image: ogImage(w.media?.still),
+    image: shareImagePath(w.media?.still),
     preload: stillPreload(w.media?.still, '100vw'), // WorkDetail hero
   })),
   ...c.services.filter((s) => servicePath(s).startsWith('/services/')).map((s) => ({
     path: servicePath(s),
     title: t(`${s.label} · Service`),
     desc: describe.service(s),
-    image: ogImage(s.still ?? s.img),
+    image: shareImagePath(s.still ?? s.img),
     preload: stillPreload(s.still ?? s.img, '(max-width: 1040px) 100vw, 50vw'), // ServiceReel poster
   })),
   ...c.people.map((p) => ({
     path: `/makers/${p.slug}`,
     title: t(`${p.name} · Maker`),
     desc: describe.maker(p),
-    image: ogImage(p.photo),
+    image: shareImagePath(p.photo),
     preload: p.photo && !p.photo.startsWith('data:') ? makerPreload(p.photo) : undefined, // MakerDetail portrait
   })),
 ]
-
-const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
 let base = readFileSync(join(dist, 'index.html'), 'utf8')
 
@@ -127,20 +108,10 @@ if (cssLink) {
 }
 
 function metaFor(r) {
-  const image = absUrl(r.image ?? DEFAULT_IMAGE)
-  const url = SITE_URL ? `${SITE_URL}${r.path}` : ''
   return (
     `<title>${esc(r.title)}</title>\n` +
     `    <meta name="description" content="${esc(r.desc)}" />\n` +
-    `    <meta property="og:title" content="${esc(r.title)}" />\n` +
-    `    <meta property="og:description" content="${esc(r.desc)}" />\n` +
-    `    <meta property="og:type" content="website" />\n` +
-    `    <meta property="og:image" content="${esc(image)}" />\n` +
-    (url ? `    <meta property="og:url" content="${esc(url)}" />\n    <link rel="canonical" href="${esc(url)}" />\n` : '') +
-    `    <meta name="twitter:card" content="summary_large_image" />\n` +
-    `    <meta name="twitter:title" content="${esc(r.title)}" />\n` +
-    `    <meta name="twitter:description" content="${esc(r.desc)}" />\n` +
-    `    <meta name="twitter:image" content="${esc(image)}" />` +
+    `    ${shareTags({ ...r, image: r.image ?? shareImagePath() })}` +
     // LCP: hero media downloads in parallel with the JS bundle instead of
     // being discovered after React mounts
     (r.preload
@@ -156,7 +127,7 @@ function render(r) {
   html = html.replace(/\n\s*<meta name="description"[^>]*\/>/, '')
   html = html.replace(/\n\s*<meta property="og:[^>]*\/>/g, '')
   html = html.replace(/\n\s*<meta name="twitter:[^>]*\/>/g, '')
-  html = html.replace('@@META@@', metaFor(r))
+  html = html.replace('@@META@@', () => metaFor(r))
   return html
 }
 
@@ -168,8 +139,9 @@ for (const r of routes) {
   count++
 }
 
-// 404 fallback keeps the home meta
-writeFileSync(join(dist, '404.html'), render(routes[0]))
+const notFound = render({ title: t('404'), desc: 'Page not found.', noindex: true })
+  .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><h1>Page not found</h1><a href="${BASE}">Back to home</a></noscript>`)
+writeFileSync(join(dist, '404.html'), notFound)
 
 /* Retired URLs (SPEC C20, V28): every alias and content/redirects.json entry gets
    - a static stub for GH Pages: instant meta refresh + canonical to the live page, noindex
@@ -188,7 +160,7 @@ for (const [from, to] of redirects) {
     process.exit(1)
   }
   const href = livePath(to)
-  const canonical = SITE_URL ? `${SITE_URL}${to}` : href
+  const canonical = canonicalUrl(to)
   mkdirSync(dirname(target), { recursive: true })
   writeFileSync(
     target,
@@ -210,7 +182,7 @@ for (const [from, to] of redirects) {
 const fbPath = join(root, 'firebase.json')
 const fb = JSON.parse(readFileSync(fbPath, 'utf8'))
 const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const wanted = redirects.map(([from, to]) => ({ regex: `^${reEscape(from)}/?$`, destination: to, type: 301 }))
+const wanted = redirects.map(([from, to]) => ({ regex: `^${reEscape(from)}/?$`, destination: slashPath(to), type: 301 }))
 if (JSON.stringify(fb.hosting.redirects ?? []) !== JSON.stringify(wanted)) {
   if (process.env.CI) {
     console.error('generate-meta: FAIL firebase.json hosting.redirects is stale — run `npm run build` locally and commit firebase.json (SPEC V28)')
@@ -230,19 +202,7 @@ if (JSON.stringify(fb.hosting.redirects ?? []) !== JSON.stringify(wanted)) {
 }
 console.log(`generate-meta: ${redirects.length} redirect stubs + firebase.json 301s (SPEC V28)`)
 
-if (SITE_URL) {
-  const sitemap =
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    routes.map((r) => `  <url><loc>${esc(`${SITE_URL}${r.path}`)}</loc></url>`).join('\n') +
-    '\n</urlset>\n'
-  writeFileSync(join(dist, 'sitemap.xml'), sitemap)
-  const robotsPath = join(dist, 'robots.txt')
-  const robots = readFileSync(robotsPath, 'utf8')
-  if (!robots.includes('Sitemap:')) writeFileSync(robotsPath, robots.trimEnd() + `\nSitemap: ${SITE_URL}/sitemap.xml\n`)
-}
-
-console.log(`generate-meta: ${count} routes${SITE_URL ? ' + sitemap.xml' : ' (no SITE_URL — sitemap skipped)'}`)
+console.log(`generate-meta: ${count} routes`)
 
 /* WhatsApp drops og:images over ~600KB. Gate every unique image at build
    time so new content can't silently ship a preview that blanks there.
@@ -250,7 +210,7 @@ console.log(`generate-meta: ${count} routes${SITE_URL ? ' + sitemap.xml' : ' (no
    rendition or oversize image fails the build. */
 import { statSync } from 'node:fs'
 const OG_IMAGE_LIMIT = 600 * 1024
-const unique = [...new Set(routes.map((r) => r.image ?? DEFAULT_IMAGE))]
+const unique = [...new Set([shareImagePath(), ...routes.map((r) => r.image ?? shareImagePath())])]
 let failed = false
 for (const u of unique) {
   try {

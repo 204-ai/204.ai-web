@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useDocumentHidden } from '../../hooks/useDocumentHidden'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import type { Work } from '../../data/content'
 import styles from './ServiceStage.module.css'
 
@@ -47,6 +49,8 @@ export function CurtainStage({ works, allWorks, menu }: { works: Work[]; allWork
   ]
   const [i, setI] = useState(0)
   const [sound, setSound] = useState(false)
+  const hidden = useDocumentHidden()
+  const reducedMotion = usePrefersReducedMotion()
   const frame = useRef<HTMLIFrameElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const film = films[i]
@@ -88,6 +92,13 @@ export function CurtainStage({ works, allWorks, menu }: { works: Work[]; allWork
     frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: sound ? 'unMute' : 'mute', args: [] }), '*')
   }, [sound, i])
 
+  useEffect(() => {
+    const clip = video.current
+    if (!clip) return
+    if (hidden) clip.pause()
+    else if (!reducedMotion) clip.play().catch(() => {})
+  }, [hidden, reducedMotion, film.key])
+
   const open = ease > 0.98
   return (
     <section ref={section} className={menu ? styles.menuSection : styles.curtainSection} aria-label={menu ? 'Brand films' : 'Animation and film reel'}>
@@ -95,7 +106,7 @@ export function CurtainStage({ works, allWorks, menu }: { works: Work[]; allWork
         <div className={styles.stage}>
           <div className={`${styles.tv} ${glitch > 0 ? styles.glitch : ''}`}>
             {film.mp4 ? (
-              <video ref={video} key={film.key} src={film.mp4} poster={film.still} autoPlay muted={!sound} loop playsInline preload="auto" />
+              <video ref={video} key={film.key} src={film.mp4} poster={film.still} controls={reducedMotion} muted={!sound} loop playsInline preload="metadata" />
             ) : (
               <iframe
                 ref={frame}
@@ -150,6 +161,15 @@ export function CurtainStage({ works, allWorks, menu }: { works: Work[]; allWork
 export function LightStage() {
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const overlay = useRef<HTMLVideoElement>(null)
+  const hidden = useDocumentHidden()
+  const reducedMotion = usePrefersReducedMotion()
+  useEffect(() => {
+    const clip = overlay.current
+    if (!clip) return
+    if (hidden || reducedMotion) clip.pause()
+    else clip.play().catch(() => {})
+  }, [hidden, reducedMotion])
   const t = useScrollProgress(section)
   const dark = Math.min(1, Math.max(0, (t - 0.05) / 0.6))
   const [pos, setPos] = useState({ x: 52.6, y: 47, on: false })
@@ -165,7 +185,7 @@ export function LightStage() {
         <div ref={stage} className={`${styles.room} ${dark > 0.15 ? styles.lit : ''}`} style={vars}
           onPointerMove={move} onPointerDown={move} onPointerLeave={() => setPos((p) => ({ ...p, on: false }))}>
           <img className={styles.photo} src={media('aa-painting-c4bb37.webp')} width={1270} height={729} alt="A painting with circuit lines hanging in a white gallery, a visitor walking past" />
-          <video className={styles.overlay} src={media('aa-augmented-4a97f6.mp4')} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          <video ref={overlay} className={styles.overlay} src={media('aa-augmented-4a97f6.mp4')} muted loop playsInline preload="auto" aria-hidden="true" />
           <span className={styles.darkness} aria-hidden="true" />
           <span className={styles.glow} aria-hidden="true" />
           <p className={styles.hint} aria-hidden="true">{pos.on ? '' : 'Move the light'}</p>
@@ -226,8 +246,17 @@ export function RunwayStage() {
   const video = useRef<HTMLVideoElement>(null)
   const t = useScrollProgress(section)
   const [walked, setWalked] = useState(reduced())
+  const hidden = useDocumentHidden()
+  const reducedMotion = usePrefersReducedMotion()
   // she starts walking as soon as the page opens; scrolling early skips to the end of the walk
-  useEffect(() => { const v = video.current; if (v && !reduced()) v.play().catch(() => setWalked(true)) }, [])
+  useEffect(() => {
+    const clip = video.current
+    if (!clip) return
+    if (hidden || reducedMotion) clip.pause()
+    else if (!walked) clip.play().catch((error: DOMException) => {
+      if (error.name !== 'AbortError') setWalked(true)
+    })
+  }, [hidden, reducedMotion, walked])
   useEffect(() => {
     if (t > 0.04 && !walked) { const v = video.current; if (v && v.duration) v.currentTime = v.duration - 0.05; setWalked(true) }
   }, [t, walked])
@@ -304,10 +333,16 @@ export function MapStage() {
   const t = useScrollProgress(section)
   const [mix, setMix] = useState(reduced() ? 1 : 0)
   const [blend, setBlend] = useState(0)
+  const hidden = useDocumentHidden()
+  const reducedMotion = usePrefersReducedMotion()
   useEffect(() => { if (!reduced()) setMix(Math.min(1, t / 0.55)) }, [t])
   useEffect(() => {
-    vids.current.forEach((v) => { if (!v) return; if (mix > 0.01) v.play().catch(() => {}); else v.pause() })
-  }, [mix])
+    vids.current.forEach((v) => {
+      if (!v) return
+      if (!hidden && !reducedMotion && mix > 0.01) v.play().catch(() => {})
+      else v.pause()
+    })
+  }, [hidden, reducedMotion, mix])
   return (
     <section ref={section} className={styles.mapSection} aria-label="Projection mapping on a building">
       <div className={styles.pin}>

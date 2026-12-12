@@ -3,8 +3,8 @@
 Production site for 204.ai (Dao Llama Labs AG, Zug), the creative technology
 studio working from RnA Studio in Lisbon. React 19 + Vite + TS SPA in the
 "Cinematic" design (SPEC C16–C18).
-`.github/workflows/deploy.yml` deploys Firebase Hosting (primary, canonical:
-https://studio204-web.web.app) and GitHub Pages (secondary:
+`.github/workflows/deploy.yml` deploys Firebase Hosting (primary, canonical
+site at https://204.ai/) and GitHub Pages (secondary:
 https://204-ai.github.io/204.ai-web/). Deploys are MANUAL (Actions tab,
 workflow_dispatch) while the user's hold of 2026-07-21 stands; restoring the
 push trigger resumes auto-deploy on push to `main`. Pull requests get a
@@ -70,6 +70,42 @@ Recipes:
   Living Paintings (a Magic Mirror variant), Augmented Art, Live Visuals.
   The client of the Alan Watts work is the Alan Watts Organization.
 
+## Media formats
+
+"Today" is what the pipeline and pages ship; "target" is the next step, and
+each target needs its SPEC amendment first (V15/V27 fix renditions and caps).
+
+- Masters stay in the gitignored `media-src/` (PNG/TIFF/high-quality JPEG,
+  original video). Encode from the master, never from a web file: the
+  2026 production reel re-encoded from an earlier encode scores VMAF 73.
+- Photos (stills, gallery, posters): WebP q75–80 today. Target: AVIF
+  (sharp q≈50–60) as the first `<picture>` source with the WebP `<img>` as
+  fallback (AVIF needs Safari 16 / iOS 16+).
+- Share previews (`og:image`): JPEG only, the `-p-800.jpg` under 600 KB.
+  WhatsApp, LinkedIn and X reject webp and avif.
+- Logos, icons, line art: SVG; otherwise one lossless WebP/PNG at 2× the
+  display size, no renditions. Transparency: WebP with alpha, never PNG for
+  photos. Animated loops: muted video, never GIF.
+- Sizes follow the slot the image fills: `srcset` with an honest `sizes`,
+  intrinsic width/height (V30), `loading="lazy"` except the LCP image
+  (`fetchpriority="high"`). Cap at 1920 wide; gallery files ≤300 KB,
+  full-width ≤500 KB (V15). Today: base + `-p-800/-500/-320/-160`. Target:
+  800 / 1280 / 1920 — a 390 px phone at 3× needs ~1170 px and today jumps
+  straight to the 1920 file, while 160 and most 320 files are never requested.
+- Video: H.264 MP4 (High, yuv420p, level ≤4.2, constant 24/25/30 fps,
+  keyframe every 2 s, `+faststart`), x264 `-preset slow` CRF 24–28. AAC
+  128k where sound matters; muted loops carry no audio track. Loops and hero
+  previews: 720p, 8–20 s, ≤3 MB. Films: 720p (1080p only when watched full
+  screen), `preload="none"` and a WebP poster. Vertical ≤1080×1920; dome
+  equirect 2:1 at 1920×960. Long films: YouTube click-to-load.
+- Target for the heaviest clips: AV1 in MP4 (SVT-AV1 preset 6, CRF ~40–48)
+  as the first `<source>`, the H.264 MP4 second. About half the bytes at equal
+  VMAF in a Nov 2026 test, but Safari decodes AV1 only on hardware decoders
+  (iPhone 15 Pro+, M3+), so the fallback stays and the release grows;
+  `scripts/build-curated.mjs` hashes and size-checks only `.mp4` today.
+- No VP9 WebM: at equal quality it was only 0–8 % smaller than slow-preset
+  H.264, and iPhones need iOS 17.4+ to play it.
+
 ## Verify before pushing
 
 ```bash
@@ -124,20 +160,21 @@ screenshot). Keep the home fold: hero + strap + CTA above 1080p fold.
   (memoized) — React 19 reruns ref cleanup on identity change (§B5).
   `<video>` needs `key={src}` to actually switch footage; mp4 before webm
   (Webflow webm reports Infinity duration).
-- Titles: pages pass bare names; `useHead` + `scripts/generate-meta.mjs`
-  apply the single brand rule (detail pages add `· Work/Service/Maker`).
-  Keep BOTH in sync. Descriptions come from the `describe` helpers in
-  `src/data/content.ts`, used by the pages and generate-meta alike;
-  `scripts/meta-parity.mjs` proves the two agree.
+- React titles, canonical URLs and share image paths come from
+  `src/lib/seo.ts`. Static and runtime descriptions come from `describe` in
+  `src/data/content.ts`. Run `scripts/meta-parity.mjs` against a running
+  preview to check static metadata and the rendered head.
 - Retired URLs: aliases and `content/redirects.json` become GH Pages stub
   pages and Firebase 301s. `npm run build` regenerates `firebase.json`
   `hosting.redirects`; commit it (CI fails the build when it is stale). Slugs, codes and content validation are not mirrored:
   generate-meta imports `src/data/content.ts` (Node type stripping).
 - Analytics: GA4 `G-E2HCBBXBVP` (same property as the old Webflow site).
   Track via `src/lib/analytics.ts` only; keep event names stable.
-- GH Pages: deep links are real files (generate-meta) → 301 to trailing
-  slash → 200. `VITE_BASE`/`SITE_URL` env drive base path + canonical/sitemap;
-  when the real domain lands, update both in the deploy workflow.
+- Directory routes use trailing slashes. `VITE_BASE` prefixes local links
+  and assets for GitHub Pages. Canonical and share URLs use https://204.ai/
+  on every host. The sitemap lists the indexable canonical HTML files from
+  the final build. Preview builds set `SITE_NOINDEX=1`; unknown paths use
+  the generated `404.html`.
 
 ## Don'ts
 

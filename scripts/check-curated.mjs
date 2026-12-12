@@ -9,6 +9,11 @@ const files=walk(dist).filter(f=>f.endsWith('.html')||f.includes(`/assets/site-$
 for(const file of files){
  const text=readFileSync(file,'utf8')
  if(/\/Users\/|127\.0\.0\.1|localhost/.test(text))errors.push(`Local path in ${file}`)
+ if(file.endsWith('.html') && !/http-equiv=["']refresh["']/i.test(text)){
+  const scripts=[...text.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match=>match[1])
+  if(scripts.filter(src=>src===base+'analytics-consent.js').length!==1)errors.push(`Missing or duplicate analytics consent loader in ${file}`)
+  if(/<[^>]+(?:src|href)=["'](?:https?:)?\/\/(?:[\w.-]+\.)?(?:googletagmanager|google-analytics)\.com(?:[/"'])/i.test(text))errors.push(`Google Analytics resource before consent in ${file}`)
+ }
  const refs=[...text.matchAll(/(?:["'`])((?:\/|\.\.?\/)[^"'`\s<>]+\.(?:js|css|json|svg|webp|png|jpe?g|woff2?|mp4|vtt|html))(?:[?#][^"'`\s<>]*)?["'`]/g)].map(m=>m[1])
  if(file.endsWith('.css'))refs.push(...[...text.matchAll(/url\((?!["'])([^)]+)\)/g)].map(m=>m[1]))
  for(const ref of refs){
@@ -45,7 +50,7 @@ const archives=readFileSync(join(dist,'archives/index.html'),'utf8')
 for(const id of ['archive-analysis','archive-preservation','archive-activation','archive-pilot'])if(!archives.includes(`id="${id}"`))errors.push(`Missing archive section ${id}`)
 if(!archives.includes('class="site-header"')||!archives.includes('class="site-footer"'))errors.push('Missing common archive shell')
 if(!archives.includes('with advisory from 204.ai'))errors.push('Missing Coilendar attribution')
-if(!existsSync(join(dist,'app-shell.html')))errors.push('Missing route fallback')
+if(!existsSync(join(dist,'404.html')))errors.push('Missing 404 page')
 const videos=walk(join(dist,'media/site'))
 for(const f of videos)if(statSync(f).size>10*1024*1024)errors.push(`Oversized chapter video: ${f}`)
 if(release.bytes>256*1024*1024)errors.push('Release over budget')

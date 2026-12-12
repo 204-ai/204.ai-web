@@ -10,11 +10,19 @@
  const flat=matchMedia('(prefers-reduced-motion: reduce)')
  const load=v=>{if(v&&!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='auto'}}
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
- let active=-1,raf=0
+ let active=-1,raf=0,inView=false
+ const updatePlayback=()=>{
+  const shouldPlay=inView&&!flat.matches&&!document.hidden&&!navigator.connection?.saveData
+  vids.forEach((v,k)=>{
+   if(!v)return
+   if(shouldPlay&&k===active){load(v);v.play().catch(()=>{})}
+   else v.pause()
+  })
+ }
  const range=()=>{const r=band.getBoundingClientRect();return{top:r.top+scrollY,span:Math.max(1,band.offsetHeight-innerHeight)}}
  const setActive=i=>{
   if(i===active)return;active=i
-  vids.forEach((v,k)=>{if(Math.abs(k-i)<=1)load(v);if(k===i){v&&v.play().catch(()=>{})}else v&&v.pause()})
+  updatePlayback()
   if(now)now.textContent=String(i+1).padStart(2,'0')
   links.forEach((a,k)=>a.classList.toggle('is-on',k===i))
  }
@@ -26,13 +34,23 @@
    const d=k-i,a=Math.abs(d)
    s.style.transform=`translate3d(${d*100}%,0,0)`
    s.style.visibility=a>1?'hidden':''
+   s.inert=a>0
    if(copy[k]){copy[k].style.transform=`translate3d(${d*38}%,0,0)`;copy[k].style.opacity=a?'0':'1'}
    if(vids[k])vids[k].style.transform=`translate3d(${-d*9}%,0,0) scale(${1+a*.06})`
   })
  }
  const frame=()=>{
   raf=0
-  if(flat.matches){slides.forEach(s=>s.style.transform='');return}
+  if(flat.matches){
+   slides.forEach((s,k)=>{
+    s.style.transform='';s.style.visibility='';s.inert=false
+    if(copy[k]){copy[k].style.transform='';copy[k].style.opacity=''}
+    if(vids[k])vids[k].style.transform=''
+   })
+   shown=-1
+   updatePlayback()
+   return
+  }
   const {top,span}=range(),t=Math.min(1,Math.max(0,(scrollY-top)/span))
   const i=Math.min(n-1,Math.max(0,Math.round(t*(n-1))))
   if(bar)bar.style.setProperty('--p',String(i/(n-1)))
@@ -46,9 +64,7 @@
  }
  const req=()=>{if(!raf)raf=requestAnimationFrame(frame)}
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);flat.addEventListener('change',req)
- // on phones each video plays only while on screen
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!flat.matches)return;const v=e.target.querySelector('video');if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{threshold:.35})
- slides.forEach(s=>io.observe(s))
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;updatePlayback()},{threshold:.35}).observe(band.querySelector('.xp-band-frame'))
  // the links under the hero go to the matching experience on the band
  links.forEach(a=>a.addEventListener('click',e=>{
   if(flat.matches)return
@@ -56,6 +72,7 @@
   scrollTo({top:top+span*(i/(n-1)),behavior:'smooth'})
  }))
  if(location.hash){const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>0&&!flat.matches){const {top,span}=range();scrollTo(0,top+span*(i/(n-1)))}}
- document.addEventListener('visibilitychange',()=>{const v=vids[active];if(!v)return;document.hidden?v.pause():v.play().catch(()=>{})})
- load(vids[0]);frame()
+ document.addEventListener('visibilitychange',updatePlayback)
+ flat.addEventListener('change',updatePlayback)
+ frame()
 })()

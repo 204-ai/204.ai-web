@@ -257,6 +257,7 @@ a.lbl:focus-visible {
 
 /* the prototype's focus cue (signal border), thickened to 2px so it reads as a focus ring (V25) */
 .fld input:focus {
+  transition: none;
   border-bottom-color: var(--signal);
   box-shadow: 0 1px 0 var(--signal);
 }
@@ -279,6 +280,7 @@ a.lbl:focus-visible {
 }
 
 .fld textarea:focus {
+  transition: none;
   border-color: var(--signal);
   box-shadow: 0 0 0 1px var(--signal);
 }

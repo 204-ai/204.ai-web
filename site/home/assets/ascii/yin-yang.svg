@@ -1,19 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <pattern id="characters" width="72" height="44" patternUnits="userSpaceOnUse">
-      <g fill="#e2d0ad" font-family="monospace" font-size="9">
-        <text x="0" y="9">.:+o=@#:.+o=</text>
-        <text x="1" y="20">+#o:.=+@o:.#</text>
-        <text x="0" y="31">@=.:#o+:.=o+</text>
-        <text x="2" y="42">o+#@:=o+.:#=</text>
+    <pattern id="characters" width="68" height="40" patternUnits="userSpaceOnUse">
+      <g fill="#e2d0ad" font-family="monospace" font-size="7">
+        <text x="1" y="7">. :+o·= .#:.+o</text>
+        <text x="4" y="17" opacity=".62">+#o:.  ~+@o.:</text>
+        <text x="0" y="27">@=·:#o+:.= o+.</text>
+        <text x="6" y="37" opacity=".8">o·#@:=o .:#=</text>
       </g>
     </pattern>
-    <mask id="light-dot">
-      <path fill="white" d="M0 0h256v256H0z"/>
-      <circle cx="128" cy="68" r="14" fill="black"/>
+    <radialGradient id="falloff">
+      <stop offset=".34" stop-color="white"/>
+      <stop offset=".65" stop-color="white" stop-opacity=".78"/>
+      <stop offset=".86" stop-color="white" stop-opacity=".26"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="soft-edge">
+      <circle cx="128" cy="128" r="128" fill="url(#falloff)"/>
+    </mask>
+    <filter id="diffuse" x="0" y="0" width="256" height="256" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <mask id="current">
+      <g filter="url(#diffuse)">
+        <path d="M128 0a128 128 0 0 1 0 256c74 0 67-109 0-128S54 0 128 0z" fill="white"/>
+        <circle cx="128" cy="64" r="18" fill="black"/>
+        <circle cx="124" cy="191" r="15" fill="white"/>
+      </g>
     </mask>
   </defs>
-  <circle cx="128" cy="128" r="120" fill="url(#characters)" opacity=".26"/>
-  <path d="M128 8a120 120 0 0 1 0 240 60 60 0 0 0 0-120 60 60 0 0 1 0-120z" fill="url(#characters)" mask="url(#light-dot)"/>
-  <circle cx="128" cy="188" r="14" fill="url(#characters)"/>
+  <g fill="url(#characters)" mask="url(#soft-edge)">
+    <rect width="256" height="256" opacity=".22"/>
+    <rect width="256" height="256" mask="url(#current)"/>
+  </g>
 </svg>

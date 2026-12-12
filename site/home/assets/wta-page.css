@@ -60,7 +60,7 @@
 
 /* Meet Clarissa: text left, she walks in from the right and stops at x≈815/1280 */
 .wta-clarissa {
-  position: relative; display: flex; align-items: center;
+  position: relative; display: flex; align-items: center; overflow: clip;
   min-height: clamp(420px, calc(600 * var(--fx)), 720px);
   margin-inline: calc(var(--side) * -1);
   padding-inline: calc(73 * var(--fx)) var(--side);

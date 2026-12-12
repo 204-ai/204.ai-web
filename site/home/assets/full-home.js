@@ -2,10 +2,12 @@
 ;(async()=>{
  const clips=await fetch('assets/full-home-hero.json').then(r=>{if(!r.ok)throw Error('Hero unavailable');return r.json()})
  const stage=document.querySelector('.full-hero-stage'),poster=document.querySelector('#home-hero-poster'),video=document.querySelector('#home-hero-video')
- const small=matchMedia('(max-width:900px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
+ const toggle=stage.querySelector('.full-hero-toggle')
+ const firstPosterSources=poster.srcset
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  let index=0,timer=0,visible=stage.getBoundingClientRect().bottom>0,fallback=false,userPaused=false,userRequested=false
  function stopTimer(){clearTimeout(timer);timer=0}
- function canAnimate(){return !fallback&&(userRequested||(!small.matches&&!reduced.matches&&!navigator.connection?.saveData))}
+ function canAnimate(){return !fallback&&(userRequested||(!reduced.matches&&!navigator.connection?.saveData))}
  function schedule(){
   stopTimer()
   if(userPaused||!visible||document.hidden||reduced.matches||canAnimate())return
@@ -17,12 +19,13 @@
   if(canAnimate()){
    if(video.getAttribute('src')!==clips[index].video){video.src=clips[index].video;video.load()}
    const requested=index
-   video.play().catch(()=>{if(requested!==index||!visible||document.hidden)return;fallback=true;video.hidden=true;schedule()})
+   video.play().catch(error=>{if(error.name==='AbortError'||requested!==index||!visible||document.hidden)return;fallback=true;video.hidden=true;schedule()})
   }else{video.pause();video.hidden=true;schedule()}
  }
  function select(next){
   stopTimer();video.pause();video.hidden=true;index=(next+clips.length)%clips.length
   const clip=clips[index]
+  poster.srcset=index===0?firstPosterSources:''
   poster.src=clip.poster;document.querySelector('#home-hero-title').textContent=clip.title;document.querySelector('#home-hero-meta').textContent=clip.meta;document.querySelector('#home-hero-link').href=clip.url
   document.querySelector('#home-hero-count').textContent=`${String(index+1).padStart(2,'0')} / ${String(clips.length).padStart(2,'0')}`
   playback()
@@ -40,6 +43,14 @@
   if(video.paused){userPaused=false;userRequested=true;fallback=false;playback()}
   else{userPaused=true;video.pause();stopTimer()}
  }
+ function syncToggle(){
+  const label=video.paused?'Play showreel':'Pause showreel'
+  toggle.setAttribute('aria-label',label)
+  toggle.firstElementChild.textContent=label
+ }
+ toggle.hidden=false
+ toggle.addEventListener('click',toggleFilm)
+ for(const event of ['play','pause','error'])video.addEventListener(event,syncToggle)
  stage.addEventListener('click',event=>{
   if(event.target.closest('a,button,input,select,textarea'))return
   toggleFilm()
@@ -61,7 +72,7 @@
  document.addEventListener('play',event=>{if(event.target instanceof HTMLVideoElement)document.querySelectorAll('video').forEach(other=>{if(other!==event.target)other.pause()})},true)
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;playback()},{threshold:.01}).observe(stage)
  document.addEventListener('visibilitychange',playback)
- for(const media of [small,reduced])media.addEventListener('change',()=>{video.pause();video.removeAttribute('src');video.load();video.hidden=true;playback()})
+ reduced.addEventListener('change',()=>{video.pause();video.removeAttribute('src');video.load();video.hidden=true;playback()})
  playback()
 })().catch(()=>{})
 

@@ -108,11 +108,12 @@ video.pband-media { opacity: 0; }
   opacity: 0;
   transition: opacity .5s, background .25s, color .25s;
 }
-.pband-full:hover { background: var(--paper); color: var(--ink); }
+.pband-full:focus-visible { opacity: 1; scroll-margin-top: calc(var(--chrome-h, 88px) + 10px); }
+.pband-full:is(:hover, :focus-visible) { background: var(--paper); color: var(--ink); }
 .pband-right .pband-full { left: var(--side); }
 .pband-left .pband-full { left: auto; right: var(--side); }
 .pband.is-open .pband-full { opacity: .85; }
-.pband.is-open .pband-full:hover { opacity: 1; }
+.pband.is-open .pband-full:is(:hover, :focus-visible) { opacity: 1; }
 /* closed bands show only the title, like the home page strips */
 .pband:not(.is-open):not(.pband-page) .pband-copy > :not(h2) { opacity: 0; visibility: hidden; }
 .pband-copy > * { transition: opacity .6s ease .25s, visibility 0s; }

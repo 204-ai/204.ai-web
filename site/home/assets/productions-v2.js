@@ -62,7 +62,10 @@
     player.observe(b)
     new MutationObserver(function () { if (b.classList.contains('is-open')) play(b.querySelector('video.pband-media')) }).observe(b, { attributes: true, attributeFilter: ['class'] })
     var full = b.querySelector('[data-pband-full]')
-    if (full) full.addEventListener('click', function () { openFilm(b) })
+    if (full) {
+      full.addEventListener('focus', function () { b.classList.add('is-open') })
+      full.addEventListener('click', function () { openFilm(b) })
+    }
   })
   // "section links" jump straight to an opened band
   document.querySelectorAll('.prod-links a[href^="#"]').forEach(function (a) {

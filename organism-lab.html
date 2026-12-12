@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>organism lab</title>
+    <meta name="robots" content="noindex" />
     <style>
       * { margin: 0; box-sizing: border-box; }
       html, body { height: 100%; }
@@ -20,7 +21,7 @@
          -0.02px tracking (NOT em), line-height 0.88, uppercase */
       .word { position: absolute; left: 8%; top: 76vh; z-index: 1; font-weight: 400; font-size: 11vh; letter-spacing: -0.02px; line-height: 0.88; color: #ececec; font-family: 'Archivo Black', Impact, sans-serif; text-transform: uppercase; user-select: none; }
       .word span { display: inline-block; }
-      #circle1 { left: 68%; top: 20vh; width: 21vh; height: 21vh; border-radius: 50%; }
+      #circle1 { left: 68%; top: 20vh; width: min(21vh, 30vw); height: min(21vh, 30vw); border-radius: 50%; }
       #hud { position: fixed; background: #0a0a0a; padding: 4px 8px; left: 12px; top: 10px; z-index: 2; color: rgba(236,236,236,0.6); }
       a { color: inherit; }
     </style>

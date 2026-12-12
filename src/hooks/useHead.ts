@@ -1,15 +1,6 @@
 import { useEffect } from 'react'
-
-const OG_DEFAULT_IMAGE = `${import.meta.env.BASE_URL}media/204white-p-800.jpg`
-
-/* WhatsApp-safe og:image — mirror of scripts/generate-meta.mjs ogImage():
-   scrapers reject webp and drop images over ~600KB, so serve the pipeline's
-   -p-800 jpg rendition, absolutized. Keep both in sync. */
-function ogImage(img?: string): string | undefined {
-  if (!img || img.startsWith('data:')) return undefined // inline placeholders can't be share cards
-  const jpg = img.replace(/\.(?:png|jpe?g|webp|avif)$/i, '-p-800.jpg')
-  return new URL(jpg, window.location.origin).href
-}
+import { useLocation } from 'react-router-dom'
+import { BRAND, SITE_URL, canonicalUrl, pageTitle, shareImagePath } from '../lib/seo'
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -21,29 +12,44 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   el.content = content
 }
 
-const BRAND = '204 · NO-CONTENT'
-const HOME_TITLE = `${BRAND} — Creative technology studio`
-
 // SPEC V10 / I.seo: every route sets unique title + description; og/twitter
 // tags follow so shares carry the right card. (Static per-route HTML for
 // non-JS scrapers is generated at build time by scripts/generate-meta.mjs.)
 // Pass the bare page name — the brand suffix is appended HERE, in one place
 // (empty string = home, which leads with the brand instead).
-export function useHead(pageTitle: string, description: string, rawImage?: string) {
-  const title = pageTitle ? `${pageTitle} — ${BRAND}` : HOME_TITLE
-  const image = ogImage(rawImage)
+export function useHead(page: string, description: string, rawImage?: string, missing = false) {
+  const { pathname } = useLocation()
+  const title = pageTitle(page)
+  const image = new URL(shareImagePath(rawImage, import.meta.env.BASE_URL), SITE_URL).href
+  const url = canonicalUrl(pathname)
   useEffect(() => {
     document.title = title
     setMeta('name', 'description', description)
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', description)
-    const img = image ?? new URL(OG_DEFAULT_IMAGE, window.location.origin).href
-    setMeta('property', 'og:image', img)
-    setMeta('property', 'og:url', window.location.href)
+    setMeta('property', 'og:image', image)
+    setMeta('property', 'og:site_name', BRAND)
     setMeta('property', 'og:type', 'website')
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
-    setMeta('name', 'twitter:image', img)
-  }, [title, description, image])
+    setMeta('name', 'twitter:image', image)
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (missing) {
+      canonical?.remove()
+      document.querySelector('meta[property="og:url"]')?.remove()
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.rel = 'canonical'
+        document.head.appendChild(canonical)
+      }
+      canonical.href = url
+      setMeta('property', 'og:url', url)
+    }
+
+    if (missing || __SITE_NOINDEX__) setMeta('name', 'robots', 'noindex')
+    else document.querySelector('meta[name="robots"]')?.remove()
+  }, [title, description, image, url, missing])
 }
