@@ -191,6 +191,8 @@ export interface RawStudio {
   footer: Footer
   budgetRanges: string[]
   rnaStudioUrl: string
+  /** links shown next to an artist's name wherever a work credits them */
+  artistLinks?: Record<string, Array<{ label: string; url: string }>>
   trustedBy: PartnerLogo[]
   partners: PartnerLogo[]
 }

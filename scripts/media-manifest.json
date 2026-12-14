@@ -1012,18 +1012,6 @@
     "logo-lisbon-faf67c-p-160.webp": 3744
    }
   },
-  "media-src/cinematic/logo-motelx.png": {
-   "sha1": "735e7a54d6f7f4b34de814609b46cd4f41d14fd6",
-   "role": "logo",
-   "path": "/media/logo-motelx-7c1cb2.webp",
-   "w": 320,
-   "h": 320,
-   "files": {
-    "logo-motelx-7c1cb2.webp": 9070,
-    "logo-motelx-7c1cb2-p-320.webp": 9070,
-    "logo-motelx-7c1cb2-p-160.webp": 4170
-   }
-  },
   "media-src/cinematic/logo-nfc.png": {
    "sha1": "6e7515dba4cee63d5aa95266008be53615f5a12a",
    "role": "logo",

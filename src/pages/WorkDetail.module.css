@@ -201,11 +201,12 @@
 .logo {
   display: block;
   width: auto;
-  max-width: calc(150 * var(--px));
-  height: calc(26 * var(--px));
-  margin-bottom: calc(10 * var(--px));
+  max-width: calc(240 * var(--px));
+  height: calc(40 * var(--px));
+  margin-bottom: calc(14 * var(--px));
   object-fit: contain;
-  opacity: 0.9;
+  object-position: left center;
+  opacity: 0.95;
   filter: grayscale(1) brightness(1.6);
 }
 
@@ -594,11 +595,49 @@
     padding: 40px 0;
   }
 
+  .creditList {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
   .momentImgs {
     flex-direction: column;
   }
 
-  .creditList {
-    grid-template-columns: 1fr;
+  .momentImgs img {
+    flex: none;
+    width: 100%;
+    height: auto;
   }
+}
+
+.artistLinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(14 * var(--px));
+  margin-left: calc(14 * var(--px));
+  vertical-align: baseline;
+}
+
+.artistLinks a {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(239 239 239 / 0.4);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.artistLinks a:hover,
+.artistLinks a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.who .artistLinks {
+  display: flex;
+  margin: calc(10 * var(--px)) 0 0;
 }

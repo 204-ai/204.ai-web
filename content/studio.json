@@ -168,6 +168,12 @@
     "trade"
   ],
   "rnaStudioUrl": "https://www.rna-studio.com/",
+  "artistLinks": {
+    "Jas Black": [
+      { "label": "Website", "url": "https://jas.black/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/jas___black/" }
+    ]
+  },
   "trustedBy": [
     {
       "name": "Alan Watts Organization",

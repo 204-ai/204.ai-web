@@ -23,18 +23,11 @@
     opacity: 0;
     animation: home-opening-out 1100ms ease-in-out;
   }
-  .home-opening-mark {
-    display: grid;
-    gap: .15em;
-    font: clamp(76px, 14vw, 185px)/.9 var(--display);
-    text-align: center;
-  }
-  .home-opening-caption {
-    padding: .5em 0 .4em .38em;
-    border-block: 1px solid currentColor;
-    font: clamp(11px, 1.35vw, 18px)/1 var(--mono);
-    letter-spacing: .38em;
-    text-transform: uppercase;
+  /* the opening shows the same 204 / NO-CONTENT mark as the nav logo */
+  .home-opening-logo {
+    display: block;
+    width: clamp(200px, 30vw, 440px);
+    height: auto;
   }
   .full-hero-stage:focus-within .home-opening { visibility: hidden; }
 }

@@ -18,7 +18,7 @@
 }
 .tv-set {
   /* fits the window height, but never so small that the text runs off the screen on short laptop windows */
-  --w: min(92vw, max(960px, calc((100svh - var(--chrome-h, 72px) - 100px) * 16 / 9)));
+  --w: min(94vw, max(1040px, calc((100svh - var(--chrome-h, 72px) - 84px) * 16 / 9)));
   position: relative;
   width: var(--w);
   display: flex;
@@ -173,7 +173,7 @@ video.tv-media.is-ready { opacity: 1; }
 /* narrow laptops and iPad landscape: a squarer set and a wider text column, so the copy never runs off the screen */
 @media (max-width: 1180px) and (min-width: 761px) {
   /* iPad: the whole set, channel numbers included, fits on one screen */
-  .tv-set { --w: min(92vw, calc((100svh - var(--chrome-h, 72px) - 150px) * 4 / 3)); }
+  .tv-set { --w: min(94vw, calc((100svh - var(--chrome-h, 72px) - 150px) * 4 / 3)); }
   .tv-screen { aspect-ratio: 4 / 3; border-radius: 5% / 6.5%; }
   .tv-copy { width: min(420px, 50%); gap: 8px; }
   .tv-copy h2 { font-size: clamp(26px, 3.6vw, 44px); }
@@ -232,4 +232,10 @@ video.tv-media.is-ready { opacity: 1; }
   .xp-brief-head { flex-direction: column; align-items: flex-start; padding-bottom: 28px; }
   .xp-brief-head .xp-pill { width: 100%; }
   .xp-brief-grid { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* iPad landscape and narrow laptops: a wider set (3:2) that still fits, channel numbers included */
+@media (max-width: 1180px) and (min-width: 761px) and (orientation: landscape) {
+  .tv-set { --w: min(94vw, calc((100svh - var(--chrome-h, 72px) - 140px) * 3 / 2)); }
+  .tv-screen { aspect-ratio: 3 / 2; border-radius: 5% / 7.5%; }
 }

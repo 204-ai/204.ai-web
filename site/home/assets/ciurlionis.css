@@ -108,3 +108,4 @@
 @media (max-width: 660px) {
   .ciur-booth { grid-template-columns: minmax(0, 1fr); }
 }
+.ciur-film-credit>span{margin-right:auto}

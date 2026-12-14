@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CaseFrames } from '../components/case/CaseFrames'
 import { VideoLightbox } from '../components/case/VideoLightbox'
@@ -21,6 +21,28 @@ const DOT = ' \u00a0·\u00a0 ' // prototype: `{year} &nbsp;·&nbsp; {kind}`
 const CHAPTERS = ['Brief', 'Idea', 'The moment']
 
 /** /work/:slug — unknown slugs fall through to redirects, then 404 (NotFound owns the head then). */
+/** client logos keep an even visual weight: wide marks get shorter, square ones taller */
+function logoSize(src: string): CSSProperties {
+  const d = imgDims(src)
+  const ar = d.width && d.height ? d.width / d.height : 3
+  const h = Math.round(Math.min(84, Math.max(28, Math.sqrt(5200 / ar))))
+  return { height: `calc(${h} * var(--px))` }
+}
+
+function ArtistLinks({ name }: { name: string }) {
+  const links = CONTENT.studio.artistLinks?.[name]
+  if (!links?.length) return null
+  return (
+    <span className={styles.artistLinks}>
+      {links.map((l) => (
+        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+          {l.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </span>
+  )
+}
+
 export function WorkDetail() {
   const { slug } = useParams()
   const { works } = CONTENT
@@ -167,9 +189,13 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
                   className={styles.logo}
                   src={rendition(w.logo, 320)}
                   {...imgDims(w.logo)}
+                  style={logoSize(w.logo)}
                   alt=""
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
+                  }}
+                  onLoad={(e) => {
+                    e.currentTarget.style.display = ''
                   }}
                 />
               )}
@@ -248,7 +274,7 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
               <div className={styles.creditsLab}>Artists involved</div>
               {w.credits.map((c) => (
                 <div key={c.name} className={styles.crow}>
-                  <span className={styles.n}>{c.name}</span>
+                  <span className={styles.n}>{c.name}<ArtistLinks name={c.name} /></span>
                   <span className={styles.r}>{c.role}</span>
                   {c.handle && <span className={styles.h}>{c.handle}</span>}
                 </div>
@@ -258,7 +284,7 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
           {w.collab && (
             <div className={styles.collab}>
               <span className={styles.collabLab}>{w.collab.label}</span>
-              <span className={styles.who}>{w.collab.name}</span>
+              <span className={styles.who}>{w.collab.name}<ArtistLinks name={w.collab.name} /></span>
             </div>
           )}
         </div>
@@ -307,7 +333,10 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
       {frames.length > 0 && (
         <>
           <TitleCard chapter={isCase ? '04. // chapter' : '01. // chapter'} name="The frames" tail={'tight crops\nhard contrast'} />
-          <CaseFrames srcs={frames} />
+          <CaseFrames srcs={frames} ratios={frames.map((f) => {
+            const d = imgDims(f)
+            return d.width && d.height ? d.width / d.height : 0
+          })} />
         </>
       )}
 
@@ -320,7 +349,7 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
                 <div className={styles.creditsLab}>Artists involved</div>
                 {w.credits.map((c) => (
                   <div key={c.name} className={styles.crow}>
-                    <span className={styles.n}>{c.name}</span>
+                    <span className={styles.n}>{c.name}<ArtistLinks name={c.name} /></span>
                     <span className={styles.r}>{c.role}</span>
                     {c.handle && <span className={styles.h}>{c.handle}</span>}
                   </div>
@@ -330,7 +359,7 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
             {w.collab && (
               <div className={styles.collab}>
                 <span className={styles.collabLab}>{w.collab.label}</span>
-                <span className={styles.who}>{w.collab.name}</span>
+                <span className={styles.who}>{w.collab.name}<ArtistLinks name={w.collab.name} /></span>
               </div>
             )}
           </div>

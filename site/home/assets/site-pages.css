@@ -118,3 +118,10 @@ body[data-page="experiences"] .chapter-reel::before {
 @media (prefers-reduced-motion: no-preference) {
   .production-ciurlionis-image [data-ciur-motion].is-playing { opacity: 1; }
 }
+/* portrait phones and iPads: a shorter hero, so the 16:9 clips show more of the picture instead of a thin slice */
+@media (orientation:portrait) and (max-width:1024px){
+  body[data-page=""] .full-hero-stage{height:min(calc(100svh - var(--chrome-h)),max(560px,100vw));min-height:0;max-height:none}
+}
+@media (orientation:portrait) and (max-width:600px){
+  body[data-page=""] .full-hero-stage{height:min(calc(100svh - var(--chrome-h)),max(520px,128vw))}
+}

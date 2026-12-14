@@ -10,9 +10,13 @@ const AUTO = 4500
  * The centre frame is large; it moves on by itself after a few idle seconds,
  * and can be moved with the arrows, the keyboard, a sideways swipe or a drag.
  */
-export function CaseFrames({ srcs }: { srcs: string[] }) {
+export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[] }) {
+  // natural mode: when a gallery holds tall 9:16 shots, every frame keeps its own shape (nothing cropped)
+  const natural = !!ratios && ratios.some((r) => r > 0 && r < 0.7)
   // short galleries repeat so the loop always has frames on both sides
-  const list = srcs.length >= 7 ? srcs : Array.from({ length: Math.ceil(7 / srcs.length) }, () => srcs).flat()
+  const reps = srcs.length >= 7 ? 1 : Math.ceil(7 / srcs.length)
+  const list = Array.from({ length: reps }, () => srcs).flat()
+  const ars = Array.from({ length: reps }, () => srcs.map((_, i) => ratios?.[i] || 1.5)).flat()
   const N = list.length
   const reduce = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
@@ -52,11 +56,70 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
         s.pos += (s.target - s.pos) * k
         if (Math.abs(s.target - s.pos) < 0.0005) s.pos = s.target
       }
+      const c = mod(Math.round(s.pos))
+      if (natural) {
+        // each frame its own width; lay out around the two nearest whole positions and blend
+        const H = track.current!.clientHeight
+        const maxW = el.clientWidth * 0.9
+        const W = ars.map((r) => Math.min(H * r, maxW))
+        items.forEach((it, i) => {
+          const w = W[i]
+          const h = w / ars[i]
+          it.style.width = `${w.toFixed(1)}px`
+          it.style.height = `${h.toFixed(1)}px`
+          it.style.left = `calc(50% - ${(w / 2).toFixed(1)}px)`
+          it.style.top = `${((H - h) / 2).toFixed(1)}px`
+        })
+        const gap = H * 0.03
+        const SMALL = 0.42
+        const at = (cIdx: number) => {
+          const X = new Array<number>(N).fill(0)
+          const S = new Array<number>(N).fill(SMALL)
+          S[cIdx] = 1
+          let x = 0
+          for (let k = 1; k <= Math.floor(N / 2); k++) {
+            const r = mod(cIdx + k)
+            const pr = mod(cIdx + k - 1)
+            x += (W[pr] * S[pr]) / 2 + gap + (W[r] * SMALL) / 2
+            X[r] = x
+          }
+          x = 0
+          for (let k = 1; k <= N - 1 - Math.floor(N / 2); k++) {
+            const l = mod(cIdx - k)
+            const pl = mod(cIdx - k + 1)
+            x -= (W[pl] * S[pl]) / 2 + gap + (W[l] * SMALL) / 2
+            X[l] = x
+          }
+          return { X, S }
+        }
+        const b = Math.floor(s.pos)
+        const f = s.pos - b
+        const A = at(mod(b))
+        const B = at(mod(b + 1))
+        const half = el.clientWidth / 2
+        items.forEach((it, i) => {
+          const xa = A.X[i]
+          let xb = B.X[i]
+          // an item that jumps from far left to far right between layouts stays hidden
+          if (Math.abs(xa - xb) > el.clientWidth * 2) xb = xa
+          const x = xa + (xb - xa) * f
+          const sc = A.S[i] + (B.S[i] - A.S[i]) * f
+          const w = W[i] * sc
+          if (Math.abs(x) - w / 2 > half) {
+            it.style.visibility = 'hidden'
+            return
+          }
+          it.style.visibility = ''
+          it.style.transform = `translate3d(${x.toFixed(1)}px,0,0) scale(${sc.toFixed(4)})`
+          it.style.transformOrigin = '50% 50%'
+          it.style.zIndex = String(100 - Math.round(Math.abs(wrap(i - s.pos)) * 2))
+          it.classList.toggle(styles.center, i === c)
+        })
+      } else {
       const big = items[0].offsetWidth
       const sw = big * 0.4
       const gap = big * 0.035
       const half = el.clientWidth / 2 + big
-      const c = mod(Math.round(s.pos))
       items.forEach((it, i) => {
         const d = wrap(i - s.pos)
         const ad = Math.abs(d)
@@ -72,6 +135,7 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
         it.style.zIndex = String(100 - Math.round(ad * 2))
         it.classList.toggle(styles.center, i === c)
       })
+      }
       if (c !== shown) {
         shown = c
         setCenter(c)
@@ -87,10 +151,11 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
       frame(t)
     })
 
+    const step = () => (natural ? track.current!.clientHeight * 0.35 : items[0].offsetWidth * 0.45)
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return // vertical scrolling stays the page's
       e.preventDefault()
-      s.target += e.deltaX / (items[0].offsetWidth * 0.45)
+      s.target += e.deltaX / step()
       s.idle = performance.now()
       clearTimeout(snap)
       snap = window.setTimeout(() => (s.target = Math.round(s.target)), 140)
@@ -106,7 +171,7 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
       if (!s.drag) return
       const dx = e.clientX - s.drag.x
       if (Math.abs(dx) > 6) s.moved = true
-      s.target = s.drag.t - dx / (items[0].offsetWidth * 0.45)
+      s.target = s.drag.t - dx / step()
       s.idle = performance.now()
     }
     const onUp = () => {
@@ -126,7 +191,7 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
       removeEventListener('pointermove', onMove)
       removeEventListener('pointerup', onUp)
     }
-  }, [N, reduce])
+  }, [N, reduce, natural, ars])
 
   const go = (step: number) => {
     const s = state.current
@@ -147,7 +212,7 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
   return (
     <section
       ref={root}
-      className={styles.frames}
+      className={`${styles.frames} ${natural ? styles.natural : ''}`}
       aria-roledescription="carousel"
       aria-label="The frames"
       tabIndex={0}
@@ -161,7 +226,7 @@ export function CaseFrames({ srcs }: { srcs: string[] }) {
       <div ref={track} className={styles.track}>
         {list.map((src, i) => (
           <button key={i} type="button" className={styles.item} onClick={() => pick(i)} tabIndex={-1} aria-label={`Show frame ${(i % srcs.length) + 1}`}>
-            <img src={rendition(src, 800)} srcSet={`${rendition(src, 800)} 800w, ${src} 1600w`} sizes="(max-width: 820px) 80vw, 52vw" alt="" loading="lazy" decoding="async" draggable={false} />
+            <img src={rendition(src, 800)} srcSet={`${rendition(src, 800)} 800w, ${src} 1600w`} sizes={natural ? '(max-width: 820px) 70vw, 40vw' : '(max-width: 820px) 80vw, 52vw'} alt="" loading="lazy" decoding="async" draggable={false} />
           </button>
         ))}
       </div>

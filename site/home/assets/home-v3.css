@@ -255,3 +255,17 @@ main #trusted-by .full-section-heading>p{color:var(--c-text-2)}
   .hv-door .hv-door-text strong{font-size:clamp(23px,6.5vw,32px)}
 }
 @media (prefers-reduced-motion:reduce){.hv-door,.hv-door img{transition:none}}
+/* doors: the reveal rule above must not replace the door's own slide; the open door grows while the others give way */
+.hv-js [data-reveal] .hv-door-row>.hv-door[data-reveal-item]:nth-child(n){transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s),flex-grow .9s cubic-bezier(.65,0,.35,1) 0s}
+.hv-js [data-reveal] .hv-door-row>.hv-door:nth-child(2){--rd:.08s}
+.hv-js [data-reveal] .hv-door-row>.hv-door:nth-child(3){--rd:.16s}
+@media (prefers-reduced-motion:reduce){.hv-js [data-reveal] .hv-door-row>.hv-door[data-reveal-item]:nth-child(n){transition:none}}
+/* phones: Art & Tech as a side swipe, the same margin on both sides and the next card peeking in */
+@media (max-width:600px){
+  .hv-art-stage{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--side));padding-inline:var(--side);scroll-padding-inline:var(--side);scrollbar-width:none;align-items:stretch}
+  .hv-art-stage::-webkit-scrollbar{display:none}
+  .hv-art-stage::after{content:"";flex:0 0 1px}
+  .hv-art-stage .hv-art-card{flex:0 0 84%;width:auto;scroll-snap-align:start}
+  .hv-art-stage .hv-art-frame{aspect-ratio:4/5;translate:none}
+  .hv-art-text{padding-right:4px}
+}

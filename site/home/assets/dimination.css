@@ -26,6 +26,8 @@
 .dimi-arrival-media { object-fit: cover; object-position: 50% 40%; }
 /* the new drive is filmed from inside the car, so the drawn dashboard is no longer needed */
 .dimi-car { display: none !important; }
+/* the drive keeps its true 16:9 frame: full width, centred in the pinned screen, never stretched taller */
+.dimi-arrival-road { inset: auto 0; top: max(0px, calc((100svh - 56.25vw) / 2)); height: min(100svh, 56.25vw); }
 .dimi-arrival-road {
   transform-origin: 50% 42%;
   transform: scale(calc(1 + var(--p) * var(--p) * 3.4));
@@ -44,7 +46,7 @@
 .dimi-car .car-near { filter: blur(3px); } /* the camera focuses on the road, the car is soft */
 .dimi-arrival-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, var(--ink) 100%); opacity: calc(.35 + var(--p)); pointer-events: none; }
 .dimi-arrival-cap {
-  position: absolute; z-index: 3; left: var(--side); bottom: clamp(28px, 7vh, 70px); margin: 0;
+  position: absolute; z-index: 3; left: var(--side); bottom: calc(max(0px, (100svh - 56.25vw) / 2) + clamp(28px, 7vh, 70px)); margin: 0;
   font-family: var(--body); font-weight: 400; font-size: clamp(18px, 1.8vw, 26px); color: var(--paper);
   opacity: calc(1 - var(--p) * 3);
 }
