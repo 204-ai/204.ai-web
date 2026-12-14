@@ -47,7 +47,7 @@ export function VideoLightbox({ youtubeId, title, meta, onClose }: VideoLightbox
         />
         <div className={styles.metaTl}>
           <span className={styles.ndot} />
-          <span>{'// playing — sound on'}</span>
+          <span>{'// playing · sound on'}</span>
         </div>
         <div className={styles.metaTr}>{meta}</div>
         <button ref={close} type="button" className={styles.close} onClick={onClose}>

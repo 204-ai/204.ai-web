@@ -11,7 +11,7 @@ export function canonicalUrl(path: string) {
 }
 
 export function pageTitle(page: string) {
-  return page ? `${page} — ${BRAND}` : `${BRAND} — Creative technology studio`
+  return page ? `${page} | ${BRAND}` : `${BRAND} | Creative technology studio`
 }
 
 // Use the pipeline's JPEG rendition, which is checked against the share image size limit.

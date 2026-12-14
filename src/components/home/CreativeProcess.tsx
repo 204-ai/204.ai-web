@@ -89,7 +89,7 @@ export function CreativeProcess() {
       </div>
       <div className={styles.foot}>
         <div className={styles.tick}>
-          {`// ${String(act + 1).padStart(2, '0')} of ${String(steps.length).padStart(2, '0')} — hover to pause, click a node`}
+          {`// ${String(act + 1).padStart(2, '0')} of ${String(steps.length).padStart(2, '0')} · hover to pause, click a node`}
         </div>
         <Pill to="/contact" onClick={() => trackCta('home_process_contact')}>Ready to start? Work with us →</Pill>
       </div>

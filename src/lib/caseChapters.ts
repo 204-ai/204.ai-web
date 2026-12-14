@@ -6,10 +6,12 @@ export function caseChapters(body: string[]): string[][] {
   const paras = body.map((p) => p.trim()).filter(Boolean)
   if (paras.length === 0) return []
   if (paras.length >= 3) return [[paras[0]], [paras[1]], paras.slice(2)]
-  const sentences = (p: string) => p.split(/(?<=[.!?…])\s+(?=[A-Z0-9“"‘(À-ÿ])/u).filter(Boolean)
+  // a full stop after a lone initial (the M. in M. K. Čiurlionis) does not end a sentence
+  const sentences = (p: string) => p.split(/(?<=[.!?…])(?<!(?:^|\s)\p{Lu}\.)\s+(?=[A-Z0-9“"‘(À-ÿ])/u).filter(Boolean)
   if (paras.length === 2) {
     const s = sentences(paras[1])
-    if (s.length < 2) return [[paras[0]], [paras[1]]]
+    // a short second paragraph stays whole as the idea, so no sentence is left on its own
+    if (s.length < 4) return [[paras[0]], [paras[1]]]
     const cut = Math.ceil(s.length / 2)
     return [[paras[0]], [s.slice(0, cut).join(' ')], [s.slice(cut).join(' ')]]
   }

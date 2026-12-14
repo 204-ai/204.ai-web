@@ -269,7 +269,7 @@ export const describe = {
   home: (c: Content) => excerpt(c.studio.copy.home.who),
   work: (c: Content) => excerpt(c.studio.copy.portfolio.lead),
   services: (c: Content) =>
-    `Two pillars, one room: ${c.pillars.content.map((s) => s.label).join(' · ')} — ${c.pillars.interactive.map((s) => s.label).join(' · ')}.`,
+    `Two pillars, one room: ${c.pillars.content.map((s) => s.label).join(' · ')}; ${c.pillars.interactive.map((s) => s.label).join(' · ')}.`,
   about: (c: Content) => aboutDescription(c.people.length),
   contact: (c: Content) => excerpt(c.studio.copy.contact.lead),
   case: (w: Work) => excerpt((Array.isArray(w.body) ? w.body[0] : w.body) || w.note),

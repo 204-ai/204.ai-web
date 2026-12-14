@@ -21,6 +21,25 @@
   filter: contrast(1.05);
 }
 
+/* the muted film behind the hero, sized to cover like the still (16:9 inside a wider or taller frame) */
+.ytBg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 960px, calc(var(--hero-h, 540px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  translate: -50% -50%;
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.ytOn {
+  opacity: 1;
+}
+
 /* the scrim sits above the type, as in the prototype (it fades the title's lower line);
    clicks pass through to the play button underneath */
 .scrim {
@@ -79,7 +98,8 @@
 /* corner lines share one row so long ones wrap instead of overlapping (stacked on phones) */
 .metas {
   position: absolute;
-  top: calc(90 * var(--px));
+  z-index: 2;
+  top: calc(28 * var(--px));
   left: var(--side-pad);
   right: var(--side-pad);
   display: flex;
@@ -96,9 +116,9 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--paper);
-  opacity: 0.8;
   line-height: var(--lh-mono);
   font-weight: 400;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 18px rgb(0 0 0 / 0.75);
 }
 
 .metaTr {
@@ -468,15 +488,18 @@
 }
 
 .momentImgs {
-  display: grid;
-  grid-template-columns: 1.06fr 1fr;
+  display: flex;
+  gap: 4px;
   margin-top: calc(24 * var(--px));
 }
 
+/* whole photos side by side: widths follow each photo's shape (set inline), heights match */
 .momentImgs img {
   display: block;
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
-  height: clamp(240px, 34vw, 560px);
+  height: auto;
   object-fit: cover;
 }
 
@@ -572,7 +595,7 @@
   }
 
   .momentImgs {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .creditList {

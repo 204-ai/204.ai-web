@@ -41,7 +41,7 @@ type FieldKey = 'name' | 'org' | 'email'
 const FIELDS: Array<[FieldKey, string, string, string, boolean]> = [
   ['name', 'name', 'text', 'name', false],
   ['org', 'organisation', 'text', 'organization', false],
-  ['email', 'email — so we can get back to you', 'email', 'email', true],
+  ['email', 'email, so we can get back to you', 'email', 'email', true],
 ]
 
 /** v2 contact (prototype Contact): lead, contact rows, map, brief intake wired to the brief function. */
@@ -81,7 +81,7 @@ export function Contact() {
   }
 
   const briefMailto = () => {
-    const subject = `Brief — ${brief.org || brief.name || 'new project'}`
+    const subject = `Brief: ${brief.org || brief.name || 'new project'}`
     const head = [
       `Name: ${brief.name}`,
       brief.org && `Organisation: ${brief.org}`,
@@ -232,7 +232,7 @@ export function Contact() {
                 </label>
                 {state === 'error' && (
                   <div className={styles.error} role="alert">
-                    ✕ couldn't send — try again or <a href={briefMailto()}>email us directly</a>
+                    ✕ couldn't send, try again or <a href={briefMailto()}>email us directly</a>
                   </div>
                 )}
                 <Pill wide solid type="submit" disabled={state === 'sending'}>

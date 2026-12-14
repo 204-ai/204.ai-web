@@ -39,7 +39,7 @@ function MakerPage({ person: p, index: i }: { person: Person; index: number }) {
         <Link className={styles.back} to="/about">
           ← about
         </Link>
-        <SecLab>/ the makers — {String(i + 1).padStart(2, '0')}</SecLab>
+        <SecLab>/ the makers · {String(i + 1).padStart(2, '0')}</SecLab>
         <h1 className={styles.name}>{p.name}</h1>
         <div className={styles.role}>{p.role}</div>
 

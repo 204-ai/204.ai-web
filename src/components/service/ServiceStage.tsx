@@ -44,7 +44,7 @@ export function CurtainStage({ works, allWorks, menu }: { works: Work[]; allWork
     ...['remember', 'm-k-ciurlionis-trail-of-angels', 'shower-thoughts', 'talent-in-limbo', 'thorneshade']
       .map((slug) => works.find((w) => w.slug === slug) ?? allWorks.find((w) => w.slug === slug))
       .filter((w): w is Work => !!w?.youtube?.length).map((w) => ({
-      key: w.slug, label: w.title.replace(/^M\. K\. /, '').replace(/ — .*/, ''), still: w.media?.still ?? '', youtube: w.youtube![0],
+      key: w.slug, label: w.title.replace(/^M\. K\. /, '').replace(/(: | — ).*/, ''), still: w.media?.still ?? '', youtube: w.youtube![0],
     })),
   ]
   const [i, setI] = useState(0)

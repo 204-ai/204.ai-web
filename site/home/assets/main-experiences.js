@@ -4,8 +4,8 @@
   overview:{video:'assets/mirror/overview.mp4',poster:'assets/mirror/overview-poster.webp',title:'Magic Mirror portfolio',description:'Portfolio reel · 1:13 · Narrated showcase',captions:'assets/mirror/overview.vtt'},
   fluxrt:{video:'assets/mirror/fluxrt-prompt-reel.mp4',poster:'assets/mirror/fluxrt-prompt-poster.webp',title:'FluxRT in motion',description:'Live prompt changes and dance capture · 13 sec'},
   identity:{video:'/media/sd-mirror-1-dc2a2b.mp4',poster:'assets/mirror/identity-poster.webp',title:'Magic Mirror transformation',description:'Recorded installation demo · 12 sec'},
-  living:{video:'assets/mirror/living.mp4',poster:'assets/mirror/living-poster.webp',title:'Living Paintings — The Scream',description:'Recorded installation demo · 9 sec'},
-  spaces:{video:'/media/sd-mirror-3-14cec0.mp4',poster:'assets/mirror/spaces-poster.webp',title:'Magic Mirror — responsive spaces',description:'Recorded installation demo · 8 sec'},
+  living:{video:'assets/mirror/living.mp4',poster:'assets/mirror/living-poster.webp',title:'Living Paintings: The Scream',description:'Recorded installation demo · 9 sec'},
+  spaces:{video:'/media/sd-mirror-3-14cec0.mp4',poster:'assets/mirror/spaces-poster.webp',title:'Magic Mirror: responsive spaces',description:'Recorded installation demo · 8 sec'},
   brain:{video:'assets/mirror/brain.mp4',poster:'assets/mirror/brain-poster.webp',title:'Brain Mirror',description:'Recorded demonstration · With MuLabs · 3 sec'}
  }
  const video=document.querySelector('#magic-mirror-video')
@@ -46,7 +46,7 @@
   video.dataset.src=piece.video
   video.setAttribute('aria-label',piece.title)
   poster.src=piece.poster
-  poster.alt=piece.title+' — showcase poster'
+  poster.alt=piece.title+', showcase poster'
   poster.hidden=false
   video.querySelectorAll('track').forEach(track=>track.remove())
   if(piece.captions){

@@ -21,7 +21,7 @@ export function NotFound() {
   if (target) return <Navigate to={target} replace />
   return (
     <div className={`v2 ${styles.root}`}>
-      <div className={styles.lab}>{'// 404 — not found'}</div>
+      <div className={styles.lab}>{'// 404 · not found'}</div>
       <h1 className={styles.title}>
         Nothing
         <br />

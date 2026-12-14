@@ -21,13 +21,13 @@ const TECH = [
   { k: 'dome', name: '360° Dome', noun: 'Dome', words: 'immersive dome space stars sky planet universe forest nature ocean underwater meditation calm dream eclipse',
     line: (p: string) => `Visitors lie back under a dome while ${p} wraps all the way around them.`, work: ['Texas Eclipse', 'Texas Eclipse'], from: ['Texas Eclipse'] },
   { k: 'eeg', name: 'EEG Brain Mirror', noun: 'Mind Mirror', words: 'brain mind think focus calm wellness science health meditation mood emotion feeling neuro',
-    line: () => 'A light headset reads brain activity, and the visuals shift as people relax or focus.', work: ['1N — EEG Mirror', '1N — EEG Mirror'], from: ['1N — EEG Mirror'] },
+    line: () => 'A light headset reads brain activity, and the visuals shift as people relax or focus.', work: ['1N: EEG Mirror', '1N: EEG Mirror'], from: ['1N — EEG Mirror'] },
   { k: 'touch', name: 'Magic Touch', noun: 'Touch Garden', words: 'touch kids children play hands plants garden family interactive game school learn flowers green',
     line: () => 'Touching real plants sets off creatures that bloom across the walls and ceiling above.', work: ['Vagabond', 'Vagabond'], from: ['Vagabond'] },
   { k: 'portal', name: 'Future Portal', noun: 'Gate', words: 'future time conference booth stand corporate tech summit expo trade fair 2050 innovation startup company launch product car',
     line: () => 'Each guest steps through a gate and sees their own version of the future, generated on the spot.', work: ['Oddsgate', 'Oddsgate'], from: ['Oddsgate'] },
   { k: 'room', name: 'Immersive Room', noun: 'Room', words: 'room basement club sound immersive sensory space art gallery dark warehouse cave tunnel',
-    line: (p: string) => `A whole room turned into ${p}: AI imagery, sound and light working together around the visitors.`, work: ['NFC', 'NFC'], from: ['NFC', 'Sensoria'] },
+    line: (p: string) => `A whole room turned into ${p}: AI imagery, sound and light working together around the visitors.`, work: ['NFC: Moodscape', 'NFC: Moodscape'], from: ['NFC: Moodscape', 'Sensoria'] },
 ]
 const BG = ['sd-custom-1-aeb70c.mp4', 'sd-mirror-1-dc2a2b.mp4', 'sd-vfx-1-d26281.mp4', 'sd-booth-1-278aa2.mp4', 'sd-augart-1-4c8a2b.mp4']
   .map((f) => `${import.meta.env.BASE_URL}media/${f}`)
@@ -60,7 +60,7 @@ function picturesFor(r: ReturnType<typeof suggest>, seed: number) {
       if (!w) break
       const pool = [w.media?.still, ...(w.gallery ?? [])].filter((x): x is string => !!x)
       const src = pool[(seed + offset + Math.floor(k / works.length) * 3) % pool.length]
-      if (src && !out.some((o) => o.src === src)) out.push({ src, title: w.title.replace(/ — .*/, ''), slug: w.slug })
+      if (src && !out.some((o) => o.src === src)) out.push({ src, title: w.title.replace(/(: | — ).*/, ''), slug: w.slug })
     }
     return out
   }
