@@ -10,7 +10,9 @@
       opener.pause()
       return
     }
-    if (!opener.hasAttribute('src')) opener.src = opener.dataset.src
+    if (!opener.hasAttribute('src')) {
+      opener.src = matchMedia('(max-width: 700px)').matches ? opener.dataset.mobileSrc : opener.dataset.src
+    }
     opener.play().catch(function () {})
   }
   new IntersectionObserver(function (entries) {
@@ -33,11 +35,9 @@
 
   document.querySelectorAll('[data-wta-anim]').forEach(function (box) {
     var video = box.querySelector('video')
-    if (reduce) { box.classList.add('is-in', 'is-still'); return }
+    if (reduce || navigator.connection?.saveData) { box.classList.add('is-in', 'is-still'); return }
     if (!canAlpha) box.classList.add('is-fallback')
     else {
-      video.src = video.dataset.src
-      video.preload = 'auto'
       video.addEventListener('ended', function () { box.classList.add('is-still') })
       video.addEventListener('error', function () { box.classList.add('is-still') })
     }
@@ -47,7 +47,11 @@
       box.classList.remove('is-still')
       void box.offsetWidth
       box.classList.add('is-in')
-      if (canAlpha && !document.hidden) { try { video.currentTime = 0 } catch (e) {} var p = video.play(); if (p && p.catch) p.catch(function () { box.classList.add('is-still') }) }
+      if (canAlpha && !document.hidden) {
+        if (!video.src) video.src = video.dataset.src
+        else video.currentTime = 0
+        video.play().catch(function () { box.classList.add('is-still') })
+      }
     }
     function reset() {
       sec.classList.remove('is-pop')
