@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Pill } from '../components/ui/Pill'
 import { Rich } from '../components/ui/Rich'
 import { SecLab } from '../components/ui/SecLab'
@@ -55,6 +55,28 @@ export function Contact() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   // settles once the injected script has loaded or failed; null until the first focus
   const captchaLoaded = useRef<Promise<void> | null>(null)
+
+  // Tabbing into the cross-origin badge can blur the window without matching :focus-within.
+  useEffect(() => {
+    if (!RECAPTCHA_KEY) return
+    let frame = 0
+    const revealBadge = () => {
+      frame = requestAnimationFrame(() => {
+        document.activeElement?.closest('.grecaptcha-badge')?.classList.add(styles.badgeFocused)
+      })
+    }
+    const resetBadge = () => {
+      cancelAnimationFrame(frame)
+      document.querySelector('.grecaptcha-badge')?.classList.remove(styles.badgeFocused)
+    }
+    window.addEventListener('blur', revealBadge)
+    document.addEventListener('focusin', resetBadge)
+    return () => {
+      window.removeEventListener('blur', revealBadge)
+      document.removeEventListener('focusin', resetBadge)
+      resetBadge()
+    }
+  }, [])
 
   const loadCaptcha = () => {
     if (!RECAPTCHA_KEY || captchaLoaded.current) return
