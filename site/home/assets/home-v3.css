@@ -172,6 +172,8 @@ main #trusted-by .full-section-heading>p{color:var(--c-text-2)}
 #trust-logos li[hidden]{display:none}
 #trust-logos li.is-new{animation:hv-logo-in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
 @keyframes hv-logo-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+#trust-logos li.is-leaving{animation:hv-logo-out .32s cubic-bezier(.4,0,.6,1) both;animation-delay:calc(min(var(--i,0),16) * 18ms)}
+@keyframes hv-logo-out{to{opacity:0;translate:0 10px}}
 .trust-more{display:flex;justify-content:center;margin-top:clamp(32px,4vw,56px)}
 @media (prefers-reduced-motion:reduce){#trust-logos li.is-new{animation:none}}
 .hv-exp-copy>.label.hv-exp-kicker{margin:0 0 26px}
@@ -218,8 +220,10 @@ main #trusted-by .full-section-heading>p{color:var(--c-text-2)}
 
 /* Experiences as three doors: the one you point at opens and plays, the others wait as narrow slices */
 .hv-door-row{display:flex;gap:12px;height:clamp(420px,68svh,720px)}
-.hv-door{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--r-card,14px);background:#111;color:var(--c-text-1);text-decoration:none;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.hv-door{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--r-card,14px);background:#111;color:var(--c-text-1);text-decoration:none;transition:flex-grow .9s cubic-bezier(.65,0,.35,1)}
 .hv-door.is-open{flex-grow:3.2}
+/* the pictures keep one size while the doors change width, so the doors slide over them instead of the pictures rescaling every frame */
+@media (min-width:901px){.hv-door-row .hv-door img,.hv-door-row .hv-door video{left:50%;right:auto;width:max(100%,52vw);translate:-50% 0}.hv-door-row .hv-door-text>span{width:min(38ch,34vw);max-width:none}}
 .hv-door img,.hv-door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,filter .6s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .hv-door video{opacity:0}.hv-door.is-open video.is-ready{opacity:1}
 .hv-door:not(.is-open) img{filter:grayscale(.85) brightness(.55);transform:scale(1.08)}
@@ -230,7 +234,7 @@ main #trusted-by .full-section-heading>p{color:var(--c-text-2)}
 .hv-door-text>span{grid-column:1;max-width:38ch;color:var(--c-text-2);font-size:var(--t-body,16px);line-height:1.45;margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s}
 .hv-door.is-open .hv-door-text>span{opacity:1;transform:none;transition-delay:.25s}
 .hv-door .hv-arrow{grid-row:1 / span 2;align-self:end}
-.hv-door-text strong{transform-origin:0 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1),font-size .7s cubic-bezier(.2,.8,.2,1)}
+.hv-door-text strong{transform-origin:0 100%;transition:transform .9s cubic-bezier(.65,0,.35,1),font-size .9s cubic-bezier(.65,0,.35,1)}
 /* closed doors: the title turns on its side with a rotation (not a writing-mode switch), so opening and closing glide */
 .hv-door:not(.is-open) .hv-door-text strong{transform:translateX(.95em) rotate(-90deg);font-size:clamp(22px,2vw,32px)}
 .hv-door .hv-arrow{transition:opacity .4s .2s}
@@ -251,3 +255,17 @@ main #trusted-by .full-section-heading>p{color:var(--c-text-2)}
   .hv-door .hv-door-text strong{font-size:clamp(23px,6.5vw,32px)}
 }
 @media (prefers-reduced-motion:reduce){.hv-door,.hv-door img{transition:none}}
+/* doors: the reveal rule above must not replace the door's own slide; the open door grows while the others give way */
+.hv-js [data-reveal] .hv-door-row>.hv-door[data-reveal-item]:nth-child(n){transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s),flex-grow .9s cubic-bezier(.65,0,.35,1) 0s}
+.hv-js [data-reveal] .hv-door-row>.hv-door:nth-child(2){--rd:.08s}
+.hv-js [data-reveal] .hv-door-row>.hv-door:nth-child(3){--rd:.16s}
+@media (prefers-reduced-motion:reduce){.hv-js [data-reveal] .hv-door-row>.hv-door[data-reveal-item]:nth-child(n){transition:none}}
+/* phones: Art & Tech as a side swipe, the same margin on both sides and the next card peeking in */
+@media (max-width:600px){
+  .hv-art-stage{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--side));padding-inline:var(--side);scroll-padding-inline:var(--side);scrollbar-width:none;align-items:stretch}
+  .hv-art-stage::-webkit-scrollbar{display:none}
+  .hv-art-stage::after{content:"";flex:0 0 1px}
+  .hv-art-stage .hv-art-card{flex:0 0 84%;width:auto;scroll-snap-align:start}
+  .hv-art-stage .hv-art-frame{aspect-ratio:4/5;translate:none}
+  .hv-art-text{padding-right:4px}
+}

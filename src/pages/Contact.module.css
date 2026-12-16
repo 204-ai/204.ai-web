@@ -400,3 +400,16 @@ a.lbl:focus-visible {
   .intake { padding: 28px 20px; }
   .fine, .v { overflow-wrap: anywhere; }
 }
+
+/* The badge slides in on hover. Reveal its links immediately for keyboard users too. */
+.badgeFocused,
+:global(.grecaptcha-badge:focus-within) {
+  right: 0 !important;
+  transition: none !important;
+}
+
+.badgeFocused iframe,
+:global(.grecaptcha-badge:focus-within iframe) {
+  outline: 2px solid #155dc4;
+  outline-offset: -2px;
+}

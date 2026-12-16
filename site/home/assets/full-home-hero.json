@@ -3,34 +3,39 @@
     "title": "Alan Watts",
     "poster": "/media/feat-alanwatts-c79fdb.webp",
     "video": "assets/hero-preview-1.mp4",
-    "meta": "2025 – ongoing · Archival Intelligence · Alan Watts Organization",
+    "mobileVideo": "assets/hero-preview-1-mobile.mp4",
+    "meta": "2025, ongoing · Archival Intelligence · Alan Watts Organization",
     "url": "/work/alan-watts"
   },
   {
-    "title": "Motel X — Vinte Anos",
+    "title": "Motel X: Vinte Anos",
     "poster": "/media/feat-motelx-0955fe.webp",
     "video": "assets/hero-preview-2.mp4",
+    "mobileVideo": "assets/hero-preview-2-mobile.mp4",
     "meta": "2026 · Magic Booth · Lisbon",
     "url": "/work/motel-x"
   },
   {
-    "title": "Stand Virtual — Fast & Furious Through Lisbon",
+    "title": "Stand Virtual: Fast & Furious Through Lisbon",
     "poster": "/media/w-standv-30a07c.webp",
     "video": "assets/hero-preview-3.mp4",
+    "mobileVideo": "assets/hero-preview-3-mobile.mp4",
     "meta": "2026 · Branded Campaign · Lisbon",
     "url": "/work/stand-virtual"
   },
   {
-    "title": "Delulu — Sofie Heyman",
+    "title": "Delulu: Sofie Heyman",
     "poster": "/media/w-delulu-1bed9d.webp",
     "video": "assets/hero-preview-4.mp4",
+    "mobileVideo": "assets/hero-preview-4-mobile.mp4",
     "meta": "2026 · Artist Collaboration · Lisbon",
     "url": "/work/delulu"
   },
   {
-    "title": "M. K. Čiurlionis — Trail of Angels",
+    "title": "M. K. Čiurlionis: Trail of Angels",
     "poster": "/media/ciur-10-142998.webp",
     "video": "assets/hero-preview-5.mp4",
+    "mobileVideo": "assets/hero-preview-5-mobile.mp4",
     "meta": "2026 · Animation & Film · RnA Studio, Lisbon",
     "url": "/work/m-k-ciurlionis-trail-of-angels"
   },
@@ -38,6 +43,7 @@
     "title": "Yard Episode",
     "poster": "/media/yrd-02-a97af2.webp",
     "video": "assets/hero-preview-6.mp4",
+    "mobileVideo": "assets/hero-preview-6-mobile.mp4",
     "meta": "2024 · Mapping & Live Visuals · Lisbon",
     "url": "/work/yard-episode"
   }

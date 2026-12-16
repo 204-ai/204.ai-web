@@ -210,7 +210,7 @@ function ServicePage({ service: s, index: i }: { service: Service; index: number
             </svg>
           </div>
         </Link>
-        <Pill to={servicePath(next)}>Next — {nextTitle} →</Pill>
+        <Pill to={servicePath(next)}>Next: {nextTitle} →</Pill>
       </section>
       {closer}
     </div>

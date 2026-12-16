@@ -79,7 +79,8 @@
 /* corner lines share one row so long ones wrap instead of overlapping (stacked on phones) */
 .metas {
   position: absolute;
-  top: calc(90 * var(--px));
+  z-index: 2;
+  top: calc(28 * var(--px));
   left: var(--side-pad);
   right: var(--side-pad);
   display: flex;
@@ -96,9 +97,9 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--paper);
-  opacity: 0.8;
   line-height: var(--lh-mono);
   font-weight: 400;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 18px rgb(0 0 0 / 0.75);
 }
 
 .metaTr {
@@ -181,11 +182,12 @@
 .logo {
   display: block;
   width: auto;
-  max-width: calc(150 * var(--px));
-  height: calc(26 * var(--px));
-  margin-bottom: calc(10 * var(--px));
+  max-width: calc(240 * var(--px));
+  height: calc(40 * var(--px));
+  margin-bottom: calc(14 * var(--px));
   object-fit: contain;
-  opacity: 0.9;
+  object-position: left center;
+  opacity: 0.95;
   filter: grayscale(1) brightness(1.6);
 }
 
@@ -468,15 +470,18 @@
 }
 
 .momentImgs {
-  display: grid;
-  grid-template-columns: 1.06fr 1fr;
+  display: flex;
+  gap: 4px;
   margin-top: calc(24 * var(--px));
 }
 
+/* whole photos side by side: widths follow each photo's shape (set inline), heights match */
 .momentImgs img {
   display: block;
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
-  height: clamp(240px, 34vw, 560px);
+  height: auto;
   object-fit: cover;
 }
 
@@ -571,11 +576,49 @@
     padding: 40px 0;
   }
 
-  .momentImgs {
-    grid-template-columns: 1fr;
-  }
-
   .creditList {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 600px) {
+  .momentImgs {
+    flex-direction: column;
+  }
+
+  .momentImgs img {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.artistLinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(14 * var(--px));
+  margin-left: calc(14 * var(--px));
+  vertical-align: baseline;
+}
+
+.artistLinks a {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(239 239 239 / 0.4);
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.artistLinks a:hover,
+.artistLinks a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.who .artistLinks {
+  display: flex;
+  margin: calc(10 * var(--px)) 0 0;
 }

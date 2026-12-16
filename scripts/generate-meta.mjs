@@ -168,7 +168,7 @@ for (const [from, to] of redirects) {
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Moved — ${esc(BRAND)}</title>
+<title>Moved | ${esc(BRAND)}</title>
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="${esc(canonical)}" />
 <meta http-equiv="refresh" content="0; url=${esc(href)}" />

@@ -6,7 +6,7 @@
   "logoUrl": "/media/204-white-3445d9.webp",
   "contact": {
     "email": "hello@204.ai",
-    "studio": "RnA Studio — R. Ferreira Lapa 12A, 1150-157 Lisboa, Portugal",
+    "studio": "RnA Studio: R. Ferreira Lapa 12A, 1150-157 Lisboa, Portugal",
     "instagram": "@204nocontent.ai",
     "instagramUrl": "https://www.instagram.com/204nocontent.ai/",
     "linkedin": "204-no-content",
@@ -20,7 +20,7 @@
       "work": "motel-x",
       "clip": "/media/feat-motelx-48007f.mp4",
       "poster": "/media/feat-motelx-0955fe.webp",
-      "title": "Motel X — Vinte Anos",
+      "title": "Motel X: Vinte Anos",
       "kind": "Magic Booth",
       "place": "Lisbon"
     },
@@ -28,7 +28,7 @@
       "work": "stand-virtual",
       "clip": "/media/hero-standv-9e091a.mp4",
       "poster": "/media/w-standv-30a07c.webp",
-      "title": "Stand Virtual — Fast & Furious Through Lisbon",
+      "title": "Stand Virtual: Fast & Furious Through Lisbon",
       "kind": "Branded Campaign",
       "place": "Lisbon"
     },
@@ -85,7 +85,7 @@
     {
       "n": "03",
       "label": "Build",
-      "body": "We shoot, generate, or construct — on screen or in the room."
+      "body": "We shoot, generate, or construct, on screen or in the room."
     },
     {
       "n": "04",
@@ -129,7 +129,7 @@
       "blurb": "A creative agency in Zug, Switzerland. We make films, immersive experiences and the tools that bring them to life."
     },
     "about": {
-      "lead": "Named after HTTP 204 — No Content: the visitor becomes the content. 204 is a human-first creative technology studio working at the intersection of AI, motion, identity and live environments — translating **human ideas** into responsive worlds."
+      "lead": "Named after HTTP 204, No Content: the visitor becomes the content. 204 is a human-first creative technology studio working at the intersection of AI, motion, identity and live environments, translating **human ideas** into responsive worlds."
     },
     "contact": {
       "lead": "The fastest way to start a conversation is a three-line email: who you are, what you're making, and when you need it by. **We read everything** and reply within two working days."
@@ -168,6 +168,12 @@
     "trade"
   ],
   "rnaStudioUrl": "https://www.rna-studio.com/",
+  "artistLinks": {
+    "Jas Black": [
+      { "label": "Website", "url": "https://jas.black/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/jas___black/" }
+    ]
+  },
   "trustedBy": [
     {
       "name": "Alan Watts Organization",

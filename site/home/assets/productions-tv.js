@@ -31,9 +31,10 @@
   if (!reduce) requestAnimationFrame(loop); else noise()
 
   function play(v) {
-    if (!v) return
+    if (!v || reduce || navigator.connection?.saveData || document.hidden) return
     if (!v.src && v.dataset.src) {
-      v.src = v.dataset.src
+      var mobile = matchMedia('(max-width: 700px)').matches
+      v.src = mobile && v.dataset.mobileSrc ? v.dataset.mobileSrc : v.dataset.src
       v.addEventListener('playing', function () { v.classList.add('is-ready') }, { once: true })
     }
     var p = v.play(); if (p && p.catch) p.catch(function () {})
@@ -85,6 +86,12 @@
     var v = cur >= 0 && chans[cur].querySelector('video.tv-media')
     if (visible) play(v); else if (v && v.src) v.pause()
   }, { threshold: 0.15 }).observe(screen)
+
+  document.addEventListener('visibilitychange', function () {
+    var v = cur >= 0 && chans[cur].querySelector('video.tv-media')
+    if (document.hidden && v) v.pause()
+    else if (visible && !filmDlg?.open) play(v)
+  })
 
   // jump to a channel: scroll to its slice of the zone
   function goTo(i) {

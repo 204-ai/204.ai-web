@@ -39,7 +39,7 @@ export function Work() {
           portfolio.
         </h1>
         <div className={`${styles.meta} r-up d-1`}>
-          <div className={`${styles.text} ${styles.hint}`}>{'// filter by practice — tap one or more below'}</div>
+          <div className={`${styles.text} ${styles.hint}`}>{'// filter by practice, tap one or more below'}</div>
           <div className={`${styles.text} ${styles.lead}`}>
             <Rich text={studio.copy.portfolio.lead} />
           </div>

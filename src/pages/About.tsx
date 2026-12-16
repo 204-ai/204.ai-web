@@ -103,9 +103,9 @@ export function About() {
           </div>
 
           <div className={styles.rna}>
-            <div className={styles.rnaLab}>/ rna studio — our lab in lisbon</div>
+            <div className={styles.rnaLab}>/ rna studio · our lab in lisbon</div>
             <p>
-              A hybrid studio and cultural platform where ideas are developed, tested and exhibited — workshops,
+              A hybrid studio and cultural platform where ideas are developed, tested and exhibited: workshops,
               installations and collaborative projects. Write to{' '}
               <a href={`mailto:${studio.contact.email}`}>{studio.contact.email}</a>
             </p>

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Pill } from '../components/ui/Pill'
 import { Rich } from '../components/ui/Rich'
 import { SecLab } from '../components/ui/SecLab'
@@ -41,7 +41,7 @@ type FieldKey = 'name' | 'org' | 'email'
 const FIELDS: Array<[FieldKey, string, string, string, boolean]> = [
   ['name', 'name', 'text', 'name', false],
   ['org', 'organisation', 'text', 'organization', false],
-  ['email', 'email — so we can get back to you', 'email', 'email', true],
+  ['email', 'email, so we can get back to you', 'email', 'email', true],
 ]
 
 /** v2 contact (prototype Contact): lead, contact rows, map, brief intake wired to the brief function. */
@@ -55,6 +55,28 @@ export function Contact() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   // settles once the injected script has loaded or failed; null until the first focus
   const captchaLoaded = useRef<Promise<void> | null>(null)
+
+  // Tabbing into the cross-origin badge can blur the window without matching :focus-within.
+  useEffect(() => {
+    if (!RECAPTCHA_KEY) return
+    let frame = 0
+    const revealBadge = () => {
+      frame = requestAnimationFrame(() => {
+        document.activeElement?.closest('.grecaptcha-badge')?.classList.add(styles.badgeFocused)
+      })
+    }
+    const resetBadge = () => {
+      cancelAnimationFrame(frame)
+      document.querySelector('.grecaptcha-badge')?.classList.remove(styles.badgeFocused)
+    }
+    window.addEventListener('blur', revealBadge)
+    document.addEventListener('focusin', resetBadge)
+    return () => {
+      window.removeEventListener('blur', revealBadge)
+      document.removeEventListener('focusin', resetBadge)
+      resetBadge()
+    }
+  }, [])
 
   const loadCaptcha = () => {
     if (!RECAPTCHA_KEY || captchaLoaded.current) return
@@ -81,7 +103,7 @@ export function Contact() {
   }
 
   const briefMailto = () => {
-    const subject = `Brief — ${brief.org || brief.name || 'new project'}`
+    const subject = `Brief: ${brief.org || brief.name || 'new project'}`
     const head = [
       `Name: ${brief.name}`,
       brief.org && `Organisation: ${brief.org}`,
@@ -232,7 +254,7 @@ export function Contact() {
                 </label>
                 {state === 'error' && (
                   <div className={styles.error} role="alert">
-                    ✕ couldn't send — try again or <a href={briefMailto()}>email us directly</a>
+                    ✕ couldn't send, try again or <a href={briefMailto()}>email us directly</a>
                   </div>
                 )}
                 <Pill wide solid type="submit" disabled={state === 'sending'}>

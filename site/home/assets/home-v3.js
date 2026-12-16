@@ -191,20 +191,45 @@
     driftAll()
   }
 
-  /* Trusted by: twelve logos first, the rest on Show more */
+  /* Trusted by: twelve logos first, the rest on Show more. Opening and closing both glide:
+     the list's height eases between sizes while the extra logos fade in or out in a short wave */
   var more = document.querySelector('[data-trust-more]')
   if (more) {
+    var list = document.getElementById('trust-logos'), busy = false
+    var resize = function (from) {
+      var to = list.offsetHeight
+      if (reduce || from === to || !list.animate) return
+      list.style.overflow = 'hidden'
+      list.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 650, easing: 'cubic-bezier(.65,0,.25,1)' })
+        .finished.then(function () { list.style.overflow = '' }, function () { list.style.overflow = '' })
+    }
     more.addEventListener('click', function () {
+      if (busy) return
       var open = more.getAttribute('aria-expanded') === 'true'
-      var extra = [].slice.call(document.querySelectorAll('#trust-logos [data-more]'))
-      extra.forEach(function (li, k) {
-        li.hidden = open
-        li.classList.toggle('is-new', !open)
-        li.style.setProperty('--i', k)
-      })
+      var extra = [].slice.call(list.querySelectorAll('[data-more]'))
       more.setAttribute('aria-expanded', String(!open))
       more.textContent = open ? 'Show more ↓' : 'Show less ↑'
-      if (open) document.getElementById('trusted-by').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      var from = list.offsetHeight
+      if (!open) {
+        extra.forEach(function (li, k) { li.classList.remove('is-leaving'); li.hidden = false; li.classList.add('is-new'); li.style.setProperty('--i', k) })
+        resize(from)
+        return
+      }
+      if (reduce) {
+        extra.forEach(function (li) { li.hidden = true; li.classList.remove('is-new') })
+        document.getElementById('trusted-by').scrollIntoView({ behavior: 'auto', block: 'start' })
+        return
+      }
+      busy = true
+      extra.forEach(function (li, k) { li.classList.remove('is-new'); li.style.setProperty('--i', extra.length - 1 - k); li.classList.add('is-leaving') })
+      var wait = 320 + Math.min(extra.length, 16) * 18
+      document.getElementById('trusted-by').scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setTimeout(function () {
+        var h = list.offsetHeight
+        extra.forEach(function (li) { li.hidden = true; li.classList.remove('is-leaving') })
+        resize(h)
+        busy = false
+      }, wait)
     })
   }
 

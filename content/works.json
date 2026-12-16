@@ -36,7 +36,7 @@
       "/media/mx-10-e35104.webp",
       "/media/mx-11-d37fdc.webp"
     ],
-    "logo": "/media/logo-motelx-7c1cb2.webp",
+    "logo": "/media/logo-wall-motelx-430e4d.webp",
     "lede": "Horror-festival guests became characters in a scary film and took the poster home.",
     "story": {
       "stats": [
@@ -66,17 +66,17 @@
       "mirror"
     ],
     "year": "2026",
-    "note": "Sofie Heyman — photobooth, mirror & augmented art",
+    "note": "Sofie Heyman: photobooth, mirror & augmented art",
     "media": {
       "still": "/media/w-delulu-1bed9d.webp",
       "focus": "center 22%"
     },
     "date": "19.02.2026",
     "body": [
-      "Within minutes of meeting, Milena had already decided to get Sofie Heyman flying with paint. Luckily, with the help of the talented aerial acrobat Jura Hau, the idea left the ground. Sofie had never worked with aerial silk before. Yet, with Jura's guidance, she found herself suspended in the air, painting while flying. Together, they improvised for the first time — using paint, bodies, movement, silk, and canvas as their medium — exploring gravity and everything in between. Discipline met desire. And then the shoot day arrived.",
-      "Behind the scenes, Milena was exploring another tension: digital versus analog — not as enemies, but as collaborators. At a time when technology is often framed as a replacement for handmade art, this project asks something softer: What if it simply supports it? What if real vision, real emotion, and real authorship still belong to the human hand?",
-      "Experimenting with broken technology, Milena dismantled a MacBook Pro screen and transformed its inner reflective layers into handmade analog filters — creating a literal “delulu” lens. Technology re-entered the physical world not as a machine, but as material. The shoot embraced simplicity: studio lamps, a handmade reflector, intuition. Petra behind the camera. Raquel shaping the light. Giovanni capturing the backstage pulse. Jura guiding the body in air. Milena as creative director and camerawoman, building the team that made flight possible.",
-      "Delulu is not just illusion. It is trust. It is chaos organized by vision. It is teamwork turning an idea into gravity-defying reality. Somewhere between dream and discipline, digital and dust, falling and flying — we found it. And that click is real."
+      "Within minutes of meeting, Milena had already decided to get Sofie Heyman flying with paint. Luckily, with the help of the talented aerial acrobat Jura Hau, the idea left the ground. Sofie had never worked with aerial silk before. Yet, with Jura's guidance, she found herself suspended in the air, painting while flying. Together, they improvised for the first time, using paint, bodies, movement, silk, and canvas as their medium, exploring gravity and everything in between. Discipline met desire. And then the shoot day arrived.",
+      "Behind the scenes, Milena was exploring another tension: digital versus analog, not as enemies, but as collaborators. At a time when technology is often framed as a replacement for handmade art, this project asks something softer: What if it simply supports it? What if real vision, real emotion, and real authorship still belong to the human hand?",
+      "Experimenting with broken technology, Milena dismantled a MacBook Pro screen and transformed its inner reflective layers into handmade analog filters, creating a literal “delulu” lens. Technology re-entered the physical world not as a machine, but as material. The shoot embraced simplicity: studio lamps, a handmade reflector, intuition. Petra behind the camera. Raquel shaping the light. Giovanni capturing the backstage pulse. Jura guiding the body in air. Milena as creative director and camerawoman, building the team that made flight possible.",
+      "Delulu is not just illusion. It is trust. It is chaos organized by vision. It is teamwork turning an idea into gravity-defying reality. Somewhere between dream and discipline, digital and dust, falling and flying, we found it. And that click is real."
     ],
     "credits": [
       {
@@ -130,7 +130,14 @@
     ],
     "wide": true,
     "lede": "Painter Sofie Heyman took to the aerial silks and painted while flying, for the very first time.",
-    "caseStudy": true
+    "caseStudy": true,
+    "story": {
+      "momentImages": [
+        "/media/del-12-6fa83f.webp",
+        "/media/del-08-679d05.webp",
+        "/media/del-06-2f8d1b.webp"
+      ]
+    }
   },
   {
     "title": "Stand Virtual",
@@ -150,7 +157,7 @@
     "date": "05.02.2026",
     "place": "Portugal",
     "products": "Magic Booth · branded campaign film",
-    "body": "For Stand Virtual's conference, themed “Back to the Future”, we created an action-packed opening film featuring cars from different eras racing through the streets of Lisbon, showcased in front of hundreds of people. Set with two side-screen videos matched and tailored to key events in the main video — along with a Magic Booth turning you into the future version of yourself, driving.",
+    "body": "For Stand Virtual's conference, themed “Back to the Future”, we created an action-packed opening film featuring cars from different eras racing through the streets of Lisbon, showcased in front of hundreds of people. Set with two side-screen videos matched and tailored to key events in the main video, along with a Magic Booth turning you into the future version of yourself, driving.",
     "youtube": [
       "S-ZSEsWukmU"
     ],
@@ -173,13 +180,13 @@
     "caseStudy": true
   },
   {
-    "title": "M. K. Čiurlionis — Trail of Angels",
+    "title": "M. K. Čiurlionis: Trail of Angels",
     "client": "Oniroco × RnA Studio",
     "practices": [
       "artistic"
     ],
     "year": "2026",
-    "note": "Dream Worlds — animation",
+    "note": "Dream Worlds: animation",
     "media": {
       "still": "/media/w-ciurlionis-8e7b81.webp"
     },
@@ -208,14 +215,14 @@
     "lede": "A dreamlike journey through the painted worlds of Lithuania’s great Symbolist, M. K. Čiurlionis."
   },
   {
-    "title": "NFC",
+    "title": "NFC: Moodscape",
     "client": "—",
     "practices": [
       "mirror",
       "custom"
     ],
     "year": "2026",
-    "note": "MOODSCAPE — immersive environment",
+    "note": "MOODSCAPE: immersive environment",
     "media": {
       "still": "/media/nfc-01-3cfd1c.webp"
     },
@@ -223,7 +230,7 @@
     "place": "Unicorn Factory, Lisbon",
     "products": "Immersive environment · AI installations · VR preview",
     "body": [
-      "MOODSCAPE was an immersive digital art environment by RnA Studio for NFC Summit 2026. We took over the basement of Unicorn Factory and turned it into a sensory world where AI, digital art, sound, architecture, and human interaction come together — a space to step away from the conference and into something else entirely.",
+      "MOODSCAPE was an immersive digital art environment by RnA Studio for NFC Summit 2026. We took over the basement of Unicorn Factory and turned it into a sensory world where AI, digital art, sound, architecture, and human interaction come together, a space to step away from the conference and into something else entirely.",
       "Visitors didn't just view the work, they moved through it. Interactive AI installations, generative artworks, audiovisual experiences, and community showcases from invited artists and collectives, alongside a preview of Trail of Angels, featuring the work of M. K. Čiurlionis."
     ],
     "gallery": [
@@ -244,7 +251,8 @@
     ],
     "logo": "/media/logo-nfc-602094.webp",
     "lede": "We turned the Unicorn Factory basement into a sensory world of AI, sound and digital art.",
-    "caseStudy": true
+    "caseStudy": true,
+    "slug": "nfc"
   },
   {
     "title": "Clarissa",
@@ -261,8 +269,8 @@
     "date": "2026",
     "products": "Animation · narrative series",
     "body": [
-      "204 was brought in to bring Clarissa back — the whip-smart, fourth-wall-breaking star of Nickelodeon's Clarissa Explains It All (1991–1994) — and finally give her the format she was built for. The original show's whole gimmick was Clarissa turning to the camera to explain her life straight to the audience; three decades later, we gave her an app to do exactly that, now as a two-way conversation instead of a monologue.",
-      "Talk to Clarissa and she explains her world in her own voice — the mismatched outfits, the bedroom, her running rivalry with her little brother Ferguson, all intact. Visitors can chat with her, dig into her history, and play through games and mysteries built around her universe. She's still working out the kinks — this is presented as her own personal project, in progress, imperfect on purpose."
+      "204 was brought in to bring Clarissa back, the whip-smart, fourth-wall-breaking star of Nickelodeon's Clarissa Explains It All (1991–1994), and finally give her the format she was built for. The original show's whole gimmick was Clarissa turning to the camera to explain her life straight to the audience; three decades later, we gave her an app to do exactly that, now as a two-way conversation instead of a monologue.",
+      "Talk to Clarissa and she explains her world in her own voice, the mismatched outfits, the bedroom, her running rivalry with her little brother Ferguson, all intact. Visitors can chat with her, dig into her history, and play through games and mysteries built around her universe. She's still working out the kinks, this is presented as her own personal project, in progress, imperfect on purpose."
     ],
     "collab": {
       "label": "In collaboration with",
@@ -285,13 +293,13 @@
       "augart"
     ],
     "year": "2025",
-    "note": "The Burst_ Book — Linz Museum",
+    "note": "The Burst_ Book: Linz Museum",
     "media": {
       "still": "/media/w-burst-c8ed97.webp"
     },
     "date": "04.02.2025",
     "place": "Austria",
-    "body": "For Burst_'s solo exhibition in Linz Museum, we introduced The Burst_ Book as an interactive art piece. Visitors could write their own prompt — anything from “Batman eating a banana” to their wildest imagined scenes — and watch it come to life, generated in Burst_'s signature style. The model was trained entirely on his body of work, so each co-created image felt like an extension of his visual universe. It was a playful, participatory piece that gave audiences a chance to think like the artist and see their ideas interpreted through his lens.",
+    "body": "For Burst_'s solo exhibition in Linz Museum, we introduced The Burst_ Book as an interactive art piece. Visitors could write their own prompt, anything from “Batman eating a banana” to their wildest imagined scenes, and watch it come to life, generated in Burst_'s signature style. The model was trained entirely on his body of work, so each co-created image felt like an extension of his visual universe. It was a playful, participatory piece that gave audiences a chance to think like the artist and see their ideas interpreted through his lens.",
     "gallery": [
       "/media/burst-01-1794fc.webp",
       "/media/burst-02-5941dd.webp",
@@ -310,7 +318,7 @@
     "practices": [
       "archival"
     ],
-    "year": "2025 – ongoing",
+    "year": "2025, ongoing",
     "note": "Archival restoration",
     "media": {
       "still": "/media/feat-alanwatts-c79fdb.webp",
@@ -318,7 +326,7 @@
     },
     "products": "Archival restoration · AI video",
     "body": [
-      "In an age where information accelerates beyond comprehension, archives risk becoming static relics — a museum of ideas frozen in time. But what if archives could breathe?",
+      "In an age where information accelerates beyond comprehension, archives risk becoming static relics, a museum of ideas frozen in time. But what if archives could breathe?",
       "Restoring archival video and audio from philosopher Alan Watts into a contemporary visual context, in collaboration with the Alan Watts Organization."
     ],
     "collab": {
@@ -351,13 +359,13 @@
       "visuals"
     ],
     "year": "2025",
-    "note": "Liminal Lens — live band visuals",
+    "note": "Liminal Lens: live band visuals",
     "media": {
       "still": "/media/w-tkeshii-af7ba2.webp"
     },
     "date": "2025",
     "place": "Georgia",
-    "body": "At TKESHII, we hosted workshops, DJ sets by our team member CIN, and a series of immersive visual performances. One of the highlights was a live collaborative piece created for a rock band using our Magic Mirror attachment, Liminal Lens, to generate evolving, real-time augmented visuals. The system responded intuitively to the band's presence, blurring the line between performer and projection. The result was an early example of a hybrid band-and-AI visual performance — mysterious, reactive, and unlike anything seen on stage before.",
+    "body": "At TKESHII, we hosted workshops, DJ sets by our team member CIN, and a series of immersive visual performances. One of the highlights was a live collaborative piece created for a rock band using our Magic Mirror attachment, Liminal Lens, to generate evolving, real-time augmented visuals. The system responded intuitively to the band's presence, blurring the line between performer and projection. The result was an early example of a hybrid band-and-AI visual performance, mysterious, reactive, and unlike anything seen on stage before.",
     "youtube": [
       "GUBqvaLPYC8"
     ],
@@ -387,7 +395,7 @@
     },
     "date": "2025",
     "place": "Portugal",
-    "body": "At Portugal Tech Week, we presented a series of installations exploring the evolving relationship between human expression and intelligent systems. Our Magic Mirror appeared as a living, responsive sculpture that reinterpreted each viewer's presence through real-time transformation — shifting from poetic to playful depending on the moment. We exhibited a dual augmented art piece that placed organic creation and AI-generated imagery side by side: one canvas unfolding an artist's gestures as living video, the other revealing an artificial system dreaming in the artist's visual language. Across the space, a dedicated screen showcased our experimental AI content, while an additional AR painting from BURST extended the experience into mixed reality. Together, these works formed a continuum between physical and digital creation, inviting guests to witness how perception, technology, and imagination co-produce new forms of art.",
+    "body": "At Portugal Tech Week, we presented a series of installations exploring the evolving relationship between human expression and intelligent systems. Our Magic Mirror appeared as a living, responsive sculpture that reinterpreted each viewer's presence through real-time transformation, shifting from poetic to playful depending on the moment. We exhibited a dual augmented art piece that placed organic creation and AI-generated imagery side by side: one canvas unfolding an artist's gestures as living video, the other revealing an artificial system dreaming in the artist's visual language. Across the space, a dedicated screen showcased our experimental AI content, while an additional AR painting from BURST extended the experience into mixed reality. Together, these works formed a continuum between physical and digital creation, inviting guests to witness how perception, technology, and imagination co-produce new forms of art.",
     "youtube": [
       "g4ajBUJtYRg"
     ],
@@ -422,9 +430,9 @@
     "place": "Natural History Museum, Lisbon",
     "products": "Interactive installation · live performance · short film",
     "body": [
-      "In collaboration with Barbara Veiga we created a custom short film blending AI and real footage that explored the four elements, offering a new perspective on Barbara's journey through nature. Using a variety of AI film creation techniques — including training a video model on Barbara — we crafted a narrative that bridged her body and the natural world through technology.",
+      "In collaboration with Barbara Veiga we created a custom short film blending AI and real footage that explored the four elements, offering a new perspective on Barbara's journey through nature. Using a variety of AI film creation techniques, including training a video model on Barbara, we crafted a narrative that bridged her body and the natural world through technology.",
       "As part of the exhibition opening, 204 presented a site-specific version of the Magic Mirror, trained on the same nature-inspired visuals featured in the video installation. During the live performance, Barbara danced in front of the mirror, her reflection transforming in real time into natural elements: ocean waves, wind textures, forest and fire.",
-      "After the performance, guests were invited to step into the mirror themselves — experiencing the transformation firsthand. Each participant became part of the environment, embodying the exhibition's central theme: surrendering to nature."
+      "After the performance, guests were invited to step into the mirror themselves, experiencing the transformation firsthand. Each participant became part of the environment, embodying the exhibition's central theme: surrendering to nature."
     ],
     "collab": {
       "label": "Artist collaboration",
@@ -473,8 +481,8 @@
     "practices": [
       "fashion"
     ],
-    "year": "2025 – ongoing",
-    "note": "Virtual outfitting — ongoing",
+    "year": "2025, ongoing",
+    "note": "Virtual outfitting: ongoing",
     "media": {
       "still": "/media/zeb-thumb2-acedc8.webp",
       "video": {
@@ -482,10 +490,10 @@
       },
       "focus": "50% 30%"
     },
-    "date": "2025 – ongoing",
+    "date": "2025, ongoing",
     "products": "Virtual outfitting · monthly retainer",
     "body": [
-      "An ongoing monthly retainer producing fashion shoots for Zeb's Shop the Look campaigns — the first batch alone was 32 looks. Given a moodboard for lighting and vibe, plus the models and styled outfits, we generate photoshoots that match their mood for that month. Real clothing, generative photoshoot.",
+      "An ongoing monthly retainer producing fashion shoots for Zeb's Shop the Look campaigns, the first batch alone was 32 looks. Given a moodboard for lighting and vibe, plus the models and styled outfits, we generate photoshoots that match their mood for that month. Real clothing, generative photoshoot.",
       "Consistent style across every output, with models, poses and shots approved by Zeb along the way, and every styled outfit generated true to its detail."
     ],
     "gallery": [
@@ -527,7 +535,7 @@
     "body": [
       "We traveled to the north of Portugal to help build a week-long festival for SensorIA, partnering with them to create daily installations and immersive experiences for their guests. Each day introduced a new performance or visual environment, designed to elevate the atmosphere and deepen audience engagement.",
       "One of the standout moments was Reggie Watts's special performance night, where we created a live-reactive visual backdrop. Using our Magic Mirror system, we mixed real-time video input of Reggie into evolving, AI-driven visuals that shifted with the energy of his set.",
-      "Another memorable evening featured our music puppets installation for Maz's performance: Dimi controlled the visual content while Val directed the movement, and throughout the show guests stepped into the Lucid Puppets booth to manipulate the visuals themselves — creating a collaborative, ever-changing performance space."
+      "Another memorable evening featured our music puppets installation for Maz's performance: Dimi controlled the visual content while Val directed the movement, and throughout the show guests stepped into the Lucid Puppets booth to manipulate the visuals themselves, creating a collaborative, ever-changing performance space."
     ],
     "collab": {
       "label": "Featured performance",
@@ -578,7 +586,7 @@
     "lede": "A surreal afterlife talent show where the dead return for one final performance."
   },
   {
-    "title": "1N — EEG Mirror",
+    "title": "1N: EEG Mirror",
     "client": "MuLabs × 204",
     "practices": [
       "mirror"
@@ -643,7 +651,7 @@
     },
     "date": "2025",
     "products": "Branded campaign · brand identity · packaging",
-    "body": "In an effort to showcase our creative thinking and advertising skills, we designed a hypothetical condom brand — brand book, condom wrappers and boxes, plus a campaign with posters and videos to market them. AI helped create the campaign videos and product images, but our designer built the entire brand. Using well-known buildings and finding subtle but clear ways of showcasing how one should use protection, we designed a marketing campaign and three example executions to advertise the product.",
+    "body": "In an effort to showcase our creative thinking and advertising skills, we designed a hypothetical condom brand, brand book, condom wrappers and boxes, plus a campaign with posters and videos to market them. AI helped create the campaign videos and product images, but our designer built the entire brand. Using well-known buildings and finding subtle but clear ways of showcasing how one should use protection, we designed a marketing campaign and three example executions to advertise the product.",
     "youtube": [
       "kLC9BqOVwOU",
       "HerOGLgpefU"
@@ -675,7 +683,7 @@
     "products": "Magic Mirror with touch features · Augmented art",
     "body": [
       "Bare to the Earth.",
-      "In a dim, enclosed space, nature reclaims its ground. Vibrant vines weave through flickering analog TVs, reflecting fragmented images of yourself — alien yet deeply human. Touch a VHS tape to uncover memories of an ancient future, transforming the visuals in real-time. Here, obsolescence comes alive — symbols of the past blend with AI to reveal the quiet strength of nature and the delicate vulnerability of humanity."
+      "In a dim, enclosed space, nature reclaims its ground. Vibrant vines weave through flickering analog TVs, reflecting fragmented images of yourself, alien yet deeply human. Touch a VHS tape to uncover memories of an ancient future, transforming the visuals in real-time. Here, obsolescence comes alive, symbols of the past blend with AI to reveal the quiet strength of nature and the delicate vulnerability of humanity."
     ],
     "youtube": [
       "sDOwyfIroWQ"
@@ -703,8 +711,8 @@
     },
     "date": "24–27.10.2024",
     "place": "Florida, USA",
-    "products": "Magic Mirror — Spirit Mirror",
-    "body": "Halloween got a whole lot spookier when we got involved. In Florida's famous Hulaween there's a lake named “Spirit Lake” known for being haunted — no one really knows what lives inside. This inspired us to create the Spirit Mirror, where participants can be transformed into the spirits we imagine live within it.",
+    "products": "Magic Mirror: Spirit Mirror",
+    "body": "Halloween got a whole lot spookier when we got involved. In Florida's famous Hulaween there's a lake named “Spirit Lake” known for being haunted, no one really knows what lives inside. This inspired us to create the Spirit Mirror, where participants can be transformed into the spirits we imagine live within it.",
     "gallery": [
       "/media/hul-01-2bf27a.webp",
       "/media/hul-02-49cb02.webp",
@@ -721,13 +729,13 @@
       "mirror"
     ],
     "year": "2024",
-    "note": "Magic touch — plant installation",
+    "note": "Magic touch: plant installation",
     "media": {
       "still": "/media/w-vagabond-00979d.webp"
     },
     "date": "11.10.2024",
     "place": "Portugal",
-    "body": "Making memories with plants through our magic touch installation — allowing you to connect with nature and interact with plant creatures, a puppetry show controlled by you, creating sensual visuals on the ceiling of the venue for all to enjoy. Mixed in with music and performance to create this enticing and ever-changing interactive environment. Be sure to catch the next Vagabond event to be truly blown away.",
+    "body": "Making memories with plants through our magic touch installation, allowing you to connect with nature and interact with plant creatures, a puppetry show controlled by you, creating sensual visuals on the ceiling of the venue for all to enjoy. Mixed in with music and performance to create this enticing and ever-changing interactive environment. Be sure to catch the next Vagabond event to be truly blown away.",
     "youtube": [
       "VVwLu2xbatY"
     ],
@@ -827,7 +835,7 @@
     },
     "date": "30.08–04.09.2024",
     "place": "Portugal",
-    "body": "Enter the Coven, where the eye is always watching you. We took over a corner of the festival, transforming it into a magical space filled with interactive installations, mesmerizing visuals, and immersive music. Dance with our AI mirror and transform into anything you imagine. Every installation offered something new to experience, blending art, technology, and sound into a journey that engaged all the senses — as well as our collaboration with other artists, elevating their shows with dance and visuals.",
+    "body": "Enter the Coven, where the eye is always watching you. We took over a corner of the festival, transforming it into a magical space filled with interactive installations, mesmerizing visuals, and immersive music. Dance with our AI mirror and transform into anything you imagine. Every installation offered something new to experience, blending art, technology, and sound into a journey that engaged all the senses, as well as our collaboration with other artists, elevating their shows with dance and visuals.",
     "youtube": [
       "E6_eQs-4GYQ"
     ],
@@ -905,14 +913,14 @@
       "immersive"
     ],
     "year": "2024",
-    "note": "Dome visuals — Android Jones",
+    "note": "Dome visuals: Android Jones",
     "media": {
       "still": "/media/tx-02-8217d5.webp"
     },
     "date": "05–09.04.2024",
     "place": "Texas, USA",
     "products": "Dome projection · live visuals",
-    "body": "Eclipses, festivals, big domes, visuals and sound — name a better combination. At Texas Eclipse festival, together with artist Android Jones, we projected large-scale visuals in the impressive dome, allowing viewers to be fully immersed in the visual journey. Presented in partnership with Chroma.",
+    "body": "Eclipses, festivals, big domes, visuals and sound, name a better combination. At Texas Eclipse festival, together with artist Android Jones, we projected large-scale visuals in the impressive dome, allowing viewers to be fully immersed in the visual journey. Presented in partnership with Chroma.",
     "collab": {
       "label": "Artist collaboration",
       "name": "Android Jones"
@@ -948,7 +956,7 @@
     "place": "Portugal",
     "products": "Stage visuals · mapping · live performance",
     "body": [
-      "For the Lisbon Insiders Awards, we led the full creative production for the event's visual content. This included the design and animation of the on-stage visuals used throughout the ceremony — from category intros to winner announcements.",
+      "For the Lisbon Insiders Awards, we led the full creative production for the event's visual content. This included the design and animation of the on-stage visuals used throughout the ceremony, from category intros to winner announcements.",
       "The second part of the night featured a live performance by resident artist Sofie Heyman, who also created the visuals for her own piece. She collaborated with MuLabs to integrate real-time effects and an avatar system using a Kinect sensor, allowing her movements to generate and manipulate visuals live during the performance. In addition, we handled the full stage and screen build for the event, delivering a complete visual and spatial experience."
     ],
     "collab": {
@@ -989,7 +997,7 @@
     },
     "place": "Portugal",
     "products": "Projection mapping · live visuals",
-    "body": "Dive into Yard Episodes, where we transformed Portugal's cliffs with stunning visuals again. This beach party was elevated by our advanced projection mapping, creating a captivating backdrop of lights and colours. Experience the seamless blend of nature and technology that made this event truly stand out. The theme? Jungle, Tulum vibes — to create the perfect beach feel.",
+    "body": "Dive into Yard Episodes, where we transformed Portugal's cliffs with stunning visuals again. This beach party was elevated by our advanced projection mapping, creating a captivating backdrop of lights and colours. Experience the seamless blend of nature and technology that made this event truly stand out. The theme? Jungle, Tulum vibes, to create the perfect beach feel.",
     "youtube": [
       "047k81V54mo"
     ],
@@ -1030,7 +1038,7 @@
     "date": "2024",
     "place": "Lisbon, Portugal",
     "products": "Magic Mirror · augmented art",
-    "body": "At Vibra, we reimagined the Magic Mirror as an immersive entryway into an old warehouse filled with art and sound. A thin layer of tulle fabric was suspended in the space, creating a semi-transparent screen. As people passed through, their movements triggered AI-generated reflections that appeared on and behind the fabric — ghostlike, shifting, alive. The layered mesh allowed multiple reflections to overlap, creating a dreamlike atmosphere. Set against the raw textures of the building, the installation transformed the entrance into a living portal, blurring the line between arrival and transformation.",
+    "body": "At Vibra, we reimagined the Magic Mirror as an immersive entryway into an old warehouse filled with art and sound. A thin layer of tulle fabric was suspended in the space, creating a semi-transparent screen. As people passed through, their movements triggered AI-generated reflections that appeared on and behind the fabric, ghostlike, shifting, alive. The layered mesh allowed multiple reflections to overlap, creating a dreamlike atmosphere. Set against the raw textures of the building, the installation transformed the entrance into a living portal, blurring the line between arrival and transformation.",
     "gallery": [
       "/media/vib-01-f9fa0d.webp",
       "/media/vib-02-6db90d.webp",
@@ -1087,7 +1095,7 @@
     },
     "date": "2024",
     "products": "Animation · music video",
-    "body": "Popular Faces is track three of Egotoxin, the thirteen-track, story-heavy album by Boss Moxi. The album is a fusion of rock, opera, spoken word and experimental jazz based in Yugen City — the fictional world in which the band reside. This world is further explored in the hand-drawn, 118-page graphic novel of the same name, which was born as a result of the music.",
+    "body": "Popular Faces is track three of Egotoxin, the thirteen-track, story-heavy album by Boss Moxi. The album is a fusion of rock, opera, spoken word and experimental jazz based in Yugen City, the fictional world in which the band reside. This world is further explored in the hand-drawn, 118-page graphic novel of the same name, which was born as a result of the music.",
     "collab": {
       "label": "Resident artist",
       "name": "Jas Black"
@@ -1185,13 +1193,13 @@
       "branded"
     ],
     "year": "2024",
-    "note": "Branded — perfume spot",
+    "note": "Branded: perfume spot",
     "media": {
       "still": "/media/w-venom-2feced.webp"
     },
     "date": "2024",
     "products": "Branded campaign · identity film",
-    "body": "We developed a full concept for a hypothetical perfume brand, crafting an identity film entirely from scratch — complete with narrative, visual language, and sound design. This piece explores themes of transformation, seduction, and embodied desire, using evocative imagery and atmosphere to bring the brand's essence to life.",
+    "body": "We developed a full concept for a hypothetical perfume brand, crafting an identity film entirely from scratch, complete with narrative, visual language, and sound design. This piece explores themes of transformation, seduction, and embodied desire, using evocative imagery and atmosphere to bring the brand's essence to life.",
     "youtube": [
       "l8mZr3Th5dI"
     ],
@@ -1255,7 +1263,7 @@
     "products": "Augmented art · interactive installation",
     "body": [
       "At ‘Wine From Another World’ we infused traditional elements with avant-garde technology, enriching cultural and sensory experiences. The event blended centurial architecture with cutting-edge digital artistry.",
-      "We teamed up with MuLabs to create two interactive installations for the launch of the new wine of Wines From Another World — elevating the wine-tasting experience through innovative technology and compelling narrative."
+      "We teamed up with MuLabs to create two interactive installations for the launch of the new wine of Wines From Another World, elevating the wine-tasting experience through innovative technology and compelling narrative."
     ],
     "collab": {
       "label": "Technical collaboration",
@@ -1283,7 +1291,7 @@
       "augart"
     ],
     "year": "2023",
-    "note": "Augmented art — Aurèce Vettier",
+    "note": "Augmented art: Aurèce Vettier",
     "media": {
       "still": "/media/w-mazarine-589574.webp"
     },
@@ -1292,7 +1300,7 @@
     "products": "Augmented art · projection mapping",
     "body": [
       "Take a classical painting and add an extra edge to bring it to life. Together with Aurèce Vettier we added new layers and brought the painting's story to life. With our special techniques and ComfyUI we are able to bring any painting to life.",
-      "204.no-content and Aurèce Vettier (FR) present “everything takes place as it did not exist (a transfiguration)” — a breakthrough piece where the painting serves as the physical vessel for an imaginative mapping projection. A journey evoking an inflection point in one's life, the passage from one world to another, surrounded by an imaginary but reassuring nature, a four-eyed black cat, and formidable atmospheric phenomena."
+      "204.no-content and Aurèce Vettier (FR) present “everything takes place as it did not exist (a transfiguration)”, a breakthrough piece where the painting serves as the physical vessel for an imaginative mapping projection. A journey evoking an inflection point in one's life, the passage from one world to another, surrounded by an imaginary but reassuring nature, a four-eyed black cat, and formidable atmospheric phenomena."
     ],
     "collab": {
       "label": "Artist collaboration",

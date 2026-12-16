@@ -17,11 +17,22 @@
   stopTimer()
   if(userPaused||!visible||document.hidden){video.pause();stopTimer();return}
   if(canAnimate()){
-   if(video.getAttribute('src')!==clips[index].video){video.src=clips[index].video;video.load()}
+   const clip=clips[index]
+   const source=matchMedia('(max-width: 700px)').matches && clip.mobileVideo || clip.video
+   if(video.getAttribute('src')!==source){video.src=source;video.load()}
    const requested=index
-   video.play().catch(error=>{if(error.name==='AbortError'||requested!==index||!visible||document.hidden)return;fallback=true;video.hidden=true;schedule()})
+   video.play().catch(error=>{if(error.name==='AbortError'||requested!==index||!visible||document.hidden)return;fallback=true;video.hidden=true;schedule();if(error.name==='NotAllowedError')retryOnTouch()})
   }else{video.pause();video.hidden=true;schedule()}
  }
+ /* iPad/iPhone in Low Power Mode refuse to start a clip by themselves: the first touch anywhere starts it */
+ let retryArmed=false
+ function retryOnTouch(){
+  if(retryArmed)return
+  retryArmed=true
+  const go=()=>{retryArmed=false;for(const t of ['pointerdown','touchend','keydown'])removeEventListener(t,go,true);if(!userPaused){fallback=false;playback()}}
+  for(const t of ['pointerdown','touchend','keydown'])addEventListener(t,go,{capture:true,passive:true})
+ }
+ video.muted=true;video.defaultMuted=true;video.playsInline=true;video.setAttribute('webkit-playsinline','')
  function select(next){
   stopTimer();video.pause();video.hidden=true;index=(next+clips.length)%clips.length
   const clip=clips[index]
