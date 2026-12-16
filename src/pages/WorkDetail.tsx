@@ -70,23 +70,6 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
   usePauseWhenHidden(clipRef, Boolean(clip))
 
   const still = w.media?.still
-  /* the muted film behind the hero only shows once YouTube says it is playing, so a blocked embed leaves the still in place */
-  const ytRef = useRef<HTMLIFrameElement>(null)
-  const [ytOn, setYtOn] = useState(false)
-  useEffect(() => {
-    setYtOn(false)
-    const onMsg = (e: MessageEvent) => {
-      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname) || e.source !== ytRef.current?.contentWindow) return
-      try {
-        const d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
-        if (d?.info?.playerState === 1 || (d?.event === 'onStateChange' && d.info === 1)) setYtOn(true)
-      } catch {
-        /* not a player message */
-      }
-    }
-    addEventListener('message', onMsg)
-    return () => removeEventListener('message', onMsg)
-  }, [w.slug])
   const [yt, ...moreReels] = w.youtube ?? []
   const body = Array.isArray(w.body) ? w.body : w.body ? [w.body] : [w.note]
   const open = (id: string) => {
@@ -131,20 +114,6 @@ function CasePage({ work: w, index: i }: { work: Work; index: number }) {
             playsInline
             preload="auto"
             style={w.media?.focus ? { objectPosition: w.media.focus } : undefined}
-          />
-        )}
-        {!clip && yt && ambient && (
-          /* no short clip of our own: the film itself plays muted behind the title; a click opens it with sound */
-          <iframe
-            key={yt}
-            ref={ytRef}
-            className={`${styles.ytBg} ${ytOn ? styles.ytOn : ''}`}
-            onLoad={() => ytRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: yt }), '*')}
-            src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`}
-            title=""
-            aria-hidden="true"
-            tabIndex={-1}
-            allow="autoplay; encrypted-media"
           />
         )}
         <div className={styles.scrim} />

@@ -6,6 +6,11 @@
   document.documentElement.classList.add('owl-js')
   var track = root.querySelector('[data-owl-track]')
   var all = [].slice.call(track.querySelectorAll('.owl-item'))
+  // All cards share a position before the first frame. Keep distant pictures out
+  // of layout so native lazy loading only fetches the opening sweep and neighbours.
+  all.forEach(function (el, i) {
+    if (i >= 5 && i < all.length - 3) el.querySelector('img').hidden = true
+  })
   var items = all.slice()
   var info = root.querySelector('[data-owl-info]')
   var meta = info.querySelector('.owl-meta'), title = info.querySelector('.owl-title'), text = info.querySelector('.owl-text'), more = info.querySelector('.owl-more')
@@ -15,12 +20,14 @@
   var pos = reduce ? 0 : -7, target = 0, shown = -1, alpha = reduce ? 1 : 0
   var started = false, last = performance.now(), idleSince = performance.now(), snapT = 0
   var drag = null, moved = false
+  var infoTimer = 0
 
   function wrap(d) { d = ((d % N) + N) % N; return d >= N / 2 ? d - N : d }
   function mod(i) { return ((i % N) + N) % N }
   function touch() { idleSince = performance.now() }
 
   function setInfo(i) {
+    clearTimeout(infoTimer)
     var el = items[i]
     if (!el) return
     var apply = function () {
@@ -34,7 +41,10 @@
       info.classList.remove('is-swap')
     }
     if (shown === -1 || reduce) apply()
-    else { info.classList.add('is-swap'); setTimeout(apply, 220) }
+    else {
+      info.classList.add('is-swap')
+      infoTimer = setTimeout(apply, 220)
+    }
     shown = i
   }
 
@@ -54,6 +64,7 @@
       var s = 0.6 + 0.4 * t
       var x = d * (sw + gap) + Math.sign(d) * Math.min(ad, 1) * (big - sw) / 2
       if (Math.abs(x) > half) { el.style.opacity = 0; return }
+      if (el.firstElementChild.hidden) el.firstElementChild.hidden = false
       el.style.opacity = alpha
       el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + s.toFixed(4) + ')'
       el.style.zIndex = String(100 - Math.round(ad * 2))
@@ -85,8 +96,9 @@
     if (e.key === 'ArrowLeft') { go(-1); e.preventDefault() }
   })
 
-  /* horizontal scroll anywhere; vertical wheel too while over the strip */
+  /* The service filters have their own horizontal scroll area. */
   root.addEventListener('wheel', function (e) {
+    if (e.target.closest('[data-owl-filter]')) return
     var overStrip = track.contains(e.target)
     var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (overStrip ? e.deltaY : 0)
     if (!dx) return

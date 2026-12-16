@@ -16,7 +16,7 @@ export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[]
   // short galleries repeat so the loop always has frames on both sides
   const reps = srcs.length >= 7 ? 1 : Math.ceil(7 / srcs.length)
   const list = Array.from({ length: reps }, () => srcs).flat()
-  const ars = Array.from({ length: reps }, () => srcs.map((_, i) => ratios?.[i] || 1.5)).flat()
+  const ratioKey = natural ? srcs.map((_, i) => ratios?.[i] || 1.5).join(',') : ''
   const N = list.length
   const reduce = usePrefersReducedMotion()
   const root = useRef<HTMLElement>(null)
@@ -26,7 +26,10 @@ export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[]
 
   useEffect(() => {
     const el = root.current!
-    const items = Array.from(track.current!.children) as HTMLElement[]
+    const trackEl = track.current!
+    const items = Array.from(trackEl.children) as HTMLElement[]
+    const baseRatios = ratioKey.split(',').map(Number)
+    const ars = items.map((_, i) => baseRatios[i % baseRatios.length])
     const s = state.current
     const wrap = (d: number) => {
       d = ((d % N) + N) % N
@@ -59,7 +62,7 @@ export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[]
       const c = mod(Math.round(s.pos))
       if (natural) {
         // each frame its own width; lay out around the two nearest whole positions and blend
-        const H = track.current!.clientHeight
+        const H = trackEl.clientHeight
         const maxW = el.clientWidth * 0.9
         const W = ars.map((r) => Math.min(H * r, maxW))
         items.forEach((it, i) => {
@@ -151,7 +154,7 @@ export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[]
       frame(t)
     })
 
-    const step = () => (natural ? track.current!.clientHeight * 0.35 : items[0].offsetWidth * 0.45)
+    const step = () => (natural ? trackEl.clientHeight * 0.35 : items[0].offsetWidth * 0.45)
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return // vertical scrolling stays the page's
       e.preventDefault()
@@ -181,17 +184,19 @@ export function CaseFrames({ srcs, ratios }: { srcs: string[]; ratios?: number[]
       s.idle = performance.now()
     }
     el.addEventListener('wheel', onWheel, { passive: false })
-    track.current!.addEventListener('pointerdown', onDown)
+    trackEl.addEventListener('pointerdown', onDown)
     addEventListener('pointermove', onMove)
     addEventListener('pointerup', onUp)
     return () => {
       cancelAnimationFrame(raf)
+      clearTimeout(snap)
       io.disconnect()
       el.removeEventListener('wheel', onWheel)
+      trackEl.removeEventListener('pointerdown', onDown)
       removeEventListener('pointermove', onMove)
       removeEventListener('pointerup', onUp)
     }
-  }, [N, reduce, natural, ars])
+  }, [N, reduce, natural, ratioKey])
 
   const go = (step: number) => {
     const s = state.current

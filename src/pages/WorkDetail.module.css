@@ -21,25 +21,6 @@
   filter: contrast(1.05);
 }
 
-/* the muted film behind the hero, sized to cover like the still (16:9 inside a wider or taller frame) */
-.ytBg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100%, 960px, calc(var(--hero-h, 540px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  height: auto;
-  translate: -50% -50%;
-  border: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-.ytOn {
-  opacity: 1;
-}
-
 /* the scrim sits above the type, as in the prototype (it fades the title's lower line);
    clicks pass through to the play button underneath */
 .scrim {
